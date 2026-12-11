@@ -10,9 +10,10 @@ Her derste 4 bölüm var:
 | ⭐ Test | Sesli okunan sorular, yıldızlı sonuç |
 | 🧪 Deney | Sanal deney ortamı ve görevler |
 
-Örnek dersler (4. sınıf Fen):
-- `dunya`: Dünyamızın Katmanları + gece-gündüz deneyi
-- `elektrik`: Ampul Nasıl Yanar? + elektrik devresi, iletken/yalıtkan deneyi
+Örnek dersler:
+- `dunya`: 4. sınıf Fen, Dünyamızın Katmanları + gece-gündüz deneyi
+- `elektrik`: 4. sınıf Fen, Ampul Nasıl Yanar? + elektrik devresi, iletken/yalıtkan deneyi
+- `cisimler`: 3. sınıf Matematik, Küpü Açalım Katlayalım (küp ↔ açınım) + yuvarlanma/kayma deneyi
 
 İlerleme (yıldız, rozet) çocuğun telefonunda saklanır. Hesap ve kişisel veri yoktur.
 

@@ -15,6 +15,7 @@ window.DERSLER = {
       ozet: "Dünyamız bir şeftaliye benzer: ince bir kabuk, kalın bir manto ve ortada sıcak bir çekirdek."
     },
     model: "dunya",
+    oyunMesaji: "Dünyayı ortada sen kur! En içten başla, sıradaki parçaya dokun.",
     parcalar: {
       ic_cekirdek: { ad: "İç Çekirdek", ipucu: "Dünya'nın tam ortasındaki, en sıcak ve katı top.", aciklama: "Dünya'nın en ortasındaki katmandır. Çok sıcaktır ama büyük basınç yüzünden katı hâldedir. Demir ve nikelden oluşur." },
       dis_cekirdek: { ad: "Dış Çekirdek", ipucu: "Ortadaki topu saran, sıvı hâldeki sıcak metal katman.", aciklama: "İç çekirdeği saran katmandır. Erimiş, yani sıvı hâldeki demir ve nikelden oluşur." },
@@ -45,6 +46,7 @@ window.DERSLER = {
       ozet: "Bir ampulün yanması için pil, kablo ve ampulün kapalı bir yol oluşturması gerekir."
     },
     model: "ampul",
+    oyunMesaji: "Ampulü ortada sen kur! Alttan başla, doğru parçaya dokun.",
     parcalar: {
       kontak: { ad: "Kontak Ucu", ipucu: "Ampulün en altındaki küçük metal nokta.", aciklama: "Ampulün en altındaki metal uçtur. Elektrik ampule buradan girer." },
       duy: { ad: "Vida (Duy Kısmı)", ipucu: "Ampulü yerine takmamızı sağlayan vidalı metal kısım.", aciklama: "Ampulü duya vidalamamızı sağlar. Metal olduğu için elektriği iletir." },
@@ -60,6 +62,39 @@ window.DERSLER = {
       { soru: "Hangisi elektriği iletir?", secenekler: ["Plastik cetvel", "Tahta kalem", "Metal kaşık"], dogru: 2 },
       { soru: "Pil sayısını artırırsak ampul nasıl yanar?", secenekler: ["Daha parlak", "Daha sönük", "Hiç yanmaz"], dogru: 0 },
       { soru: "Pilin iki ucunu doğrudan kabloyla bağlamak neden tehlikelidir?", secenekler: ["Ampul çok parlar", "Kısa devre olur, pil ısınır", "Hiçbir şey olmaz"], dogru: 1 }
+    ]
+  },
+
+  cisimler: {
+    sinif: "3. Sınıf Matematik",
+    unite: "Geometrik Cisimler ve Şekiller",
+    baslik: "Küpü Açalım, Katlayalım",
+    simge: "🎲",
+    renk: "#8e44c9",
+    kitapSayfasi: "Sayfa 96",
+    video: {
+      youtube: "",
+      mp4: "",
+      ozet: "Küp 6 eş kare yüzden oluşur. Küpü açınca yüzleri bir kâğıt üzerinde yan yana görürüz; buna küpün açınımı denir."
+    },
+    model: "kup",
+    oyunMesaji: "Küpü ortada sen katla! Tabandan başla, ipucundaki yüze dokun.",
+    parcalar: {
+      alt: { ad: "Taban (1 nokta)", ipucu: "Üzerinde 1 nokta olan kare: küpün tabanı.", aciklama: "Küpün alt yüzüdür. Küpün bütün yüzleri gibi bir karedir." },
+      on: { ad: "Ön yüz (2 nokta)", ipucu: "Üzerinde 2 nokta olan kare: küpün ön yüzü.", aciklama: "Küpün bize bakan yüzüdür. Karşısındaki arka yüzle aynı büyüklüktedir." },
+      sag: { ad: "Sağ yüz (3 nokta)", ipucu: "Üzerinde 3 nokta olan kare: küpün sağ yanı.", aciklama: "Küpün sağ yan yüzüdür. Zarlarda karşılıklı yüzlerdeki noktaların toplamı 7'dir: 3 ile 4 karşı karşıyadır." },
+      sol: { ad: "Sol yüz (4 nokta)", ipucu: "Üzerinde 4 nokta olan kare: küpün sol yanı.", aciklama: "Küpün sol yan yüzüdür. Sağ yüzün tam karşısındadır." },
+      arka: { ad: "Arka yüz (5 nokta)", ipucu: "Üzerinde 5 nokta olan kare: küpün arka yüzü.", aciklama: "Küpün arkada kalan yüzüdür. Ön yüzün karşısındadır: 2 + 5 = 7." },
+      ust: { ad: "Üst yüz (6 nokta)", ipucu: "Üzerinde 6 nokta olan kare: küpün kapağı.", aciklama: "Küpün üst yüzüdür. Tabanın karşısındadır: 1 + 6 = 7. Küpün 6 yüzü, 12 ayrıtı ve 8 köşesi vardır." }
+    },
+    deney: "yuvarlan",
+    test: [
+      { soru: "Küpün kaç yüzü vardır?", secenekler: ["4", "6", "8"], dogru: 1 },
+      { soru: "Küpün yüzleri hangi şekildedir?", secenekler: ["Üçgen", "Daire", "Kare"], dogru: 2 },
+      { soru: "Küpün kaç köşesi vardır?", secenekler: ["8", "6", "12"], dogru: 0 },
+      { soru: "Hangisi kolayca yuvarlanır?", secenekler: ["Küp", "Küre", "Kare prizma"], dogru: 1 },
+      { soru: "Konserve kutusu hangi geometrik cisme benzer?", secenekler: ["Silindir", "Küp", "Koni"], dogru: 0 },
+      { soru: "Küpün kaç ayrıtı (kenarı) vardır?", secenekler: ["6", "8", "12"], dogru: 2 }
     ]
   }
 };

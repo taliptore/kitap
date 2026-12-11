@@ -106,5 +106,48 @@ export const MODELLER = {
       kamera: { hedefY: 0.25, en: 5.4, boy: 6.8, topluEn: 2.2, topluBoy: 3.2 },
       arOlcek: 0.1
     };
+  },
+
+  // Küp ve açınımı: parçalar hem yer hem yön değiştirir ("don" = dönüş).
+  kup() {
+    const v = (x, y, z = 0) => new THREE.Vector3(x, y, z);
+    const e = (x, y, z = 0) => new THREE.Euler(x, y, z);
+    const K = 1.2, Y = K / 2, P = Math.PI;
+    const NOKTA = { 1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8] };
+    const RENK = { alt: "#3d8bfd", on: "#ff7a45", sag: "#2fb67c", sol: "#f5b700", arka: "#e2487a", ust: "#8e44c9" };
+    const SAYI = { alt: 1, on: 2, sag: 3, sol: 4, arka: 5, ust: 6 };
+
+    function yuz(id) {
+      const c = document.createElement("canvas");
+      c.width = c.height = 256;
+      const g = c.getContext("2d");
+      g.fillStyle = RENK[id]; g.fillRect(0, 0, 256, 256);
+      g.strokeStyle = "rgba(255,255,255,.85)"; g.lineWidth = 10; g.strokeRect(12, 12, 232, 232);
+      g.fillStyle = "#fff";
+      for (const n of NOKTA[SAYI[id]]) {
+        g.beginPath(); g.arc(64 + (n % 3) * 64, 64 + Math.floor(n / 3) * 64, 22, 0, P * 2); g.fill();
+      }
+      const t = new THREE.CanvasTexture(c);
+      t.colorSpace = THREE.SRGBColorSpace;
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(K, K),
+        new THREE.MeshStandardMaterial({ map: t, side: THREE.DoubleSide, roughness: 0.6 }));
+      m.add(new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry), new THREE.LineBasicMaterial({ color: 0x1d2a3a })));
+      return m;
+    }
+    const sira = ["alt", "on", "sag", "arka", "sol", "ust"];
+    const nesneler = Object.fromEntries(sira.map(id => [id, yuz(id)]));
+    return {
+      sira, nesneler,
+      toplu: { alt: v(0, -Y), ust: v(0, Y), on: v(0, 0, Y), arka: v(0, 0, -Y), sol: v(-Y, 0), sag: v(Y, 0) },
+      // Haç biçimli açınım
+      dagitik: { on: v(0, -1.95), alt: v(0, -0.65), arka: v(0, 0.65), ust: v(0, 1.95), sol: v(-1.3, -0.65), sag: v(1.3, -0.65) },
+      don: {
+        toplu: { alt: e(P / 2, 0), ust: e(-P / 2, 0), on: e(0, 0), arka: e(0, P), sol: e(0, -P / 2), sag: e(0, P / 2) },
+        dagitik: {}
+      },
+      oyunYerleri: [v(-2.3, 1.6), v(2.3, 1.6), v(-2.3, 0), v(2.3, 0), v(-2.3, -1.6), v(2.3, -1.6)],
+      kamera: { hedefY: 0, en: 5.8, boy: 6.4, topluEn: 2.4, topluBoy: 2.4 },
+      arOlcek: 0.1
+    };
   }
 };

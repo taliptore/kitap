@@ -44,12 +44,16 @@ export function baslat(kap, dersId, ders) {
   const kok = new THREE.Group();
   scene.add(kok);
   const parcalar = {};
+  // İsteğe bağlı dönüşler: model.don.toplu / model.don.dagitik (Euler)
+  const donus = (hal, id) => new THREE.Quaternion().setFromEuler(model.don?.[hal]?.[id] || new THREE.Euler());
+  const Q = Object.fromEntries(model.sira.map(id => [id, { toplu: donus("toplu", id), dagitik: donus("dagitik", id) }]));
   for (const id of model.sira) {
     const n = model.nesneler[id];
     n.traverse(o => (o.userData.parcaId = id));
     n.position.copy(model.toplu[id]);
+    n.quaternion.copy(Q[id].toplu);
     kok.add(n);
-    parcalar[id] = { nesne: n, hedef: model.toplu[id].clone(), olcek: 1 };
+    parcalar[id] = { nesne: n, hedef: model.toplu[id].clone(), hedefQ: Q[id].toplu.clone(), olcek: 1 };
   }
 
   function boyutla() {
@@ -73,6 +77,7 @@ export function baslat(kap, dersId, ders) {
     if (!calisiyor) return;
     for (const p of Object.values(parcalar)) {
       p.nesne.position.lerp(p.hedef, 0.14);
+      p.nesne.quaternion.slerp(p.hedefQ, 0.14);
       const s = THREE.MathUtils.lerp(p.nesne.scale.x, p.olcek, 0.2);
       p.nesne.scale.setScalar(s);
     }
@@ -88,7 +93,10 @@ export function baslat(kap, dersId, ders) {
   let secili = null;
   kaydirici.addEventListener("input", () => {
     const t = kaydirici.value / 100;
-    for (const id of model.sira) parcalar[id].hedef.lerpVectors(model.toplu[id], model.dagitik[id], t);
+    for (const id of model.sira) {
+      parcalar[id].hedef.lerpVectors(model.toplu[id], model.dagitik[id], t);
+      parcalar[id].hedefQ.slerpQuaternions(Q[id].toplu, Q[id].dagitik, t);
+    }
   });
 
   function sec(id) {
@@ -108,9 +116,8 @@ export function baslat(kap, dersId, ders) {
     modDugme.textContent = "🔍 İncele moduna dön";
     incelePanel.classList.add("gizli"); oyunPanel.classList.remove("gizli");
     const yerler = [...model.oyunYerleri].sort(() => Math.random() - 0.5);
-    model.sira.forEach((id, i) => { parcalar[id].hedef.copy(yerler[i]); parcalar[id].olcek = 1; });
-    mesaj.textContent = "Dünyayı ortada sen kur! En içten başla, sıradaki parçaya dokun.";
-    if (ders.model === "ampul") mesaj.textContent = "Ampulü ortada sen kur! Alttan başla, doğru parçaya dokun.";
+    model.sira.forEach((id, i) => { parcalar[id].hedef.copy(yerler[i]); parcalar[id].hedefQ.copy(Q[id].dagitik); parcalar[id].olcek = 1; });
+    mesaj.textContent = ders.oyunMesaji || "Ortada sen kur! İpucundaki parçaya dokun.";
     siradakiIpucu();
   }
   function siradakiIpucu() {
@@ -125,6 +132,7 @@ export function baslat(kap, dersId, ders) {
     if (model.sira.indexOf(id) < adim) return;
     if (id === beklenen) {
       parcalar[id].hedef.copy(model.toplu[id]);
+      parcalar[id].hedefQ.copy(Q[id].toplu);
       adim++;
       if (adim === model.sira.length) {
         mesaj.textContent = "🎉 Harika! Hepsini doğru yerleştirdin!";
@@ -174,6 +182,7 @@ export function baslat(kap, dersId, ders) {
         const id = model.sira[i];
         c.scale.setScalar(1);
         c.position.lerpVectors(model.toplu[id], model.dagitik[id], t);
+        c.quaternion.slerpQuaternions(Q[id].toplu, Q[id].dagitik, t);
       });
       const sar = new THREE.Group();
       sar.add(kopya); sar.scale.setScalar(model.arOlcek);
