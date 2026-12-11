@@ -149,5 +149,49 @@ export const MODELLER = {
       kamera: { hedefY: 0, en: 5.8, boy: 6.4, topluEn: 2.4, topluBoy: 2.4 },
       arOlcek: 0.1
     };
+  },
+
+  // Trafik lambası: direk dağınıkken yatar ("don").
+  lamba() {
+    const v = (x, y, z = 0) => new THREE.Vector3(x, y, z);
+    const e = (x, y, z = 0) => new THREE.Euler(x, y, z);
+    const direk = new THREE.Group();
+    direk.add(new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.09, 2.6, 24),
+      new THREE.MeshStandardMaterial({ color: 0x9aa3ad, metalness: 0.6, roughness: 0.4 })));
+    const ayak = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.26, 0.1, 24),
+      new THREE.MeshStandardMaterial({ color: 0x6b737c, metalness: 0.5, roughness: 0.5 }));
+    ayak.position.y = -1.3; direk.add(ayak);
+
+    const govde = new THREE.Group();
+    const kutu = new THREE.Mesh(new THREE.BoxGeometry(0.7, 1.9, 0.4), new THREE.MeshStandardMaterial({ color: 0x23272d, roughness: 0.7 }));
+    const cerceve = new THREE.Mesh(new THREE.BoxGeometry(0.78, 1.98, 0.3), new THREE.MeshStandardMaterial({ color: 0xf2c200, roughness: 0.6 }));
+    cerceve.position.z = -0.08;
+    govde.add(cerceve, kutu);
+    for (const y of [0.6, 0, -0.6]) { // lambaların takılacağı yuvalar
+      const yuva = new THREE.Mesh(new THREE.CircleGeometry(0.24, 32), new THREE.MeshStandardMaterial({ color: 0x0b0d10, roughness: 1 }));
+      yuva.position.set(0, y, 0.201); govde.add(yuva);
+    }
+
+    function isik(renk) {
+      const g = new THREE.Group();
+      const top = new THREE.Mesh(new THREE.SphereGeometry(0.22, 32, 20),
+        new THREE.MeshStandardMaterial({ color: renk, emissive: renk, emissiveIntensity: 1.1, roughness: 0.3 }));
+      top.scale.z = 0.45; g.add(top);
+      const siper = new THREE.Mesh(new THREE.CylinderGeometry(0.27, 0.27, 0.26, 32, 1, true, Math.PI / 2, Math.PI),
+        new THREE.MeshStandardMaterial({ color: 0x15181c, side: THREE.DoubleSide, roughness: 0.8 }));
+      siper.rotation.x = Math.PI / 2; siper.position.z = 0.12; g.add(siper);
+      return g;
+    }
+    const kirmizi = isik(0xff3b30), sari = isik(0xffc400), yesil = isik(0x2ed15a);
+    return {
+      sira: ["direk", "govde", "yesil", "sari", "kirmizi"],
+      nesneler: { direk, govde, yesil, sari, kirmizi },
+      toplu: { direk: v(0, -1.0), govde: v(0, 1.25), yesil: v(0, 0.65, 0.22), sari: v(0, 1.25, 0.22), kirmizi: v(0, 1.85, 0.22) },
+      dagitik: { direk: v(0, -2.3), govde: v(-0.8, 0.6), yesil: v(0.9, -0.3, 0.22), sari: v(0.9, 0.6, 0.22), kirmizi: v(0.9, 1.5, 0.22) },
+      don: { toplu: {}, dagitik: { direk: e(0, 0, Math.PI / 2) } },
+      oyunYerleri: [v(-1.9, 1.7), v(1.9, 1.7), v(-1.9, 0.1), v(1.9, 0.1), v(-1.9, -1.5), v(1.9, -1.5)],
+      kamera: { hedefY: 0.1, en: 6.6, boy: 5.6, topluEn: 1.6, topluBoy: 4.8 },
+      arOlcek: 0.12
+    };
   }
 };

@@ -96,5 +96,37 @@ window.DERSLER = {
       { soru: "Konserve kutusu hangi geometrik cisme benzer?", secenekler: ["Silindir", "Küp", "Koni"], dogru: 0 },
       { soru: "Küpün kaç ayrıtı (kenarı) vardır?", secenekler: ["6", "8", "12"], dogru: 2 }
     ]
+  },
+
+  trafik: {
+    sinif: "4. Sınıf Trafik Güvenliği",
+    unite: "Trafikte Güvenli Yaya",
+    baslik: "Işıklarda Güvenle Geçelim",
+    simge: "🚦",
+    renk: "#d63a2f",
+    kitapSayfasi: "Sayfa 22",
+    video: {
+      youtube: "",
+      mp4: "",
+      ozet: "Trafik ışıkları sürücülere ve yayalara ne zaman duracaklarını, ne zaman geçeceklerini söyler. Yaya ışığı yeşil yanınca önce sola, sonra sağa bakar, yaya geçidinden karşıya geçeriz."
+    },
+    model: "lamba",
+    oyunMesaji: "Trafik lambasını ortada sen kur! Aşağıdan başla, ipucundaki parçaya dokun.",
+    parcalar: {
+      direk: { ad: "Direk", ipucu: "Lambayı yukarıda tutan uzun, gri çubuk.", aciklama: "Trafik lambasını yüksekte tutar. Böylece ışıklar uzaktan bile görülür." },
+      govde: { ad: "Lamba Gövdesi", ipucu: "Üç lambanın içine yerleştiği siyah kutu.", aciklama: "Lambaları yağmurdan ve güneşten korur. Siyah renkli olması ışıkların daha iyi görünmesini sağlar." },
+      yesil: { ad: "Yeşil Işık", ipucu: "En alttaki lamba: GEÇ demek.", aciklama: "Yeşil ışık yanınca sürücüler yola devam eder. Yaya ışığı yeşilken yayalar sola ve sağa bakarak geçer." },
+      sari: { ad: "Sarı Işık", ipucu: "Ortadaki lamba: HAZIRLAN demek.", aciklama: "Sarı ışık, ışığın değişmek üzere olduğunu bildirir. Sürücüler yavaşlar ve durmaya hazırlanır." },
+      kirmizi: { ad: "Kırmızı Işık", ipucu: "En üstteki lamba: DUR demek.", aciklama: "Kırmızı ışık yanınca araçlar durur. En önemli uyarı olduğu için en üsttedir; böylece herkes onu kolayca görür." }
+    },
+    deney: "karsiya",
+    test: [
+      { soru: "Kırmızı ışık ne anlama gelir?", secenekler: ["Geç", "Dur", "Hızlan"], dogru: 1 },
+      { soru: "Sarı ışık ne anlama gelir?", secenekler: ["Hazırlan", "Koş", "Dur ve bekleme"], dogru: 0 },
+      { soru: "Karşıya geçerken nereden geçmeliyiz?", secenekler: ["Arabaların arasından", "Yaya geçidinden", "Kavşağın ortasından"], dogru: 1 },
+      { soru: "Yaya ışığı yeşil yandığında ilk ne yaparız?", secenekler: ["Hemen koşarız", "Önce sola, sonra sağa bakarız", "Telefonumuza bakarız"], dogru: 1 },
+      { soru: "Yaya ışığı yanıp sönmeye başladıysa ne yaparız?", secenekler: ["Yeni geçişe başlamayız, bekleriz", "Hızla koşarak geçeriz", "Yolun ortasında dururuz"], dogru: 0 },
+      { soru: "Trafik lambasında en üstteki ışık hangi renktir?", secenekler: ["Yeşil", "Sarı", "Kırmızı"], dogru: 2 }
+    ]
   }
 };

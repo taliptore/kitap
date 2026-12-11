@@ -14,6 +14,7 @@ Her derste 4 bölüm var:
 - `dunya`: 4. sınıf Fen, Dünyamızın Katmanları + gece-gündüz deneyi
 - `elektrik`: 4. sınıf Fen, Ampul Nasıl Yanar? + elektrik devresi, iletken/yalıtkan deneyi
 - `cisimler`: 3. sınıf Matematik, Küpü Açalım Katlayalım (küp ↔ açınım) + yuvarlanma/kayma deneyi
+- `trafik`: 4. sınıf Trafik Güvenliği, Işıklarda Güvenle Geçelim (3B trafik lambası) + yaya geçidi simülasyonu
 
 İlerleme (yıldız, rozet) çocuğun telefonunda saklanır. Hesap ve kişisel veri yoktur.
 
