@@ -1,0 +1,205 @@
+// 3B parçala-birleştir ve AR.
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { GLTFExporter } from "three/addons/exporters/GLTFExporter.js";
+import { MODELLER } from "./modeller.js";
+import { el, oku, ilerlemeYaz, tebrik } from "./ortak.js";
+
+export function baslat(kap, dersId, ders) {
+  const model = MODELLER[ders.model]();
+  const bilgiler = ders.parcalar;
+
+  // --- Arayüz ---
+  const sahneKutu = el("div", { class: "sahne" });
+  const ipucu = el("div", { class: "sahne-ipucu" }, "Parmağınla çevir · iki parmakla yakınlaş · bir parçaya dokun");
+  sahneKutu.append(ipucu);
+  const kaydirici = el("input", { type: "range", min: "0", max: "100", value: "0", class: "kaydirici", "aria-label": "Parçala" });
+  const bilgiKutu = el("div", { class: "bilgi" }, el("span", { class: "soluk" }, "Bir parçaya dokun, adını ve görevini öğren."));
+  const mesaj = el("div", { class: "oyun-mesaj" });
+  const incelePanel = el("div", {},
+    el("div", { style: "display:flex;justify-content:space-between;font-weight:800;margin-top:10px" }, el("span", {}, "🧱 Birleşik"), el("span", {}, "Parçalı 💥")),
+    kaydirici, bilgiKutu);
+  const oyunPanel = el("div", { class: "gizli" }, mesaj, el("div", { class: "bilgi", id: "oyun-ipucu" }));
+  const modDugme = el("button", { class: "dugme", onclick: () => (oyunda ? inceleModu() : oyunModu()) }, "🎮 Birleştirme oyunu");
+  const arDugme = el("button", { class: "dugme ikincil", onclick: arAc }, "📱 AR'da gör");
+
+  kap.append(el("div", { class: "kart" },
+    el("h2", {}, "Parçala, incele, birleştir"),
+    sahneKutu, incelePanel, oyunPanel,
+    el("div", { class: "dugmeler", style: "margin-top:12px" }, modDugme, arDugme)));
+
+  // --- Sahne ---
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  sahneKutu.prepend(renderer.domElement);
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x334466, 1.6));
+  const gunes = new THREE.DirectionalLight(0xffffff, 2.2);
+  gunes.position.set(3, 4, 5); scene.add(gunes);
+  const controls = new OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true; controls.enablePan = false;
+  controls.target.set(0, model.kamera.hedefY, 0);
+
+  const kok = new THREE.Group();
+  scene.add(kok);
+  const parcalar = {};
+  for (const id of model.sira) {
+    const n = model.nesneler[id];
+    n.traverse(o => (o.userData.parcaId = id));
+    n.position.copy(model.toplu[id]);
+    kok.add(n);
+    parcalar[id] = { nesne: n, hedef: model.toplu[id].clone(), olcek: 1 };
+  }
+
+  function boyutla() {
+    const w = sahneKutu.clientWidth, h = sahneKutu.clientHeight;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    const t = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * 2;
+    const d = Math.max(model.kamera.boy / t, model.kamera.en / (t * camera.aspect)) * 1.08;
+    camera.position.set(d * 0.18, model.kamera.hedefY + d * 0.22, d);
+    const dt = Math.max(model.kamera.topluBoy / t, model.kamera.topluEn / (t * camera.aspect)) * 1.08;
+    enYakin = Math.min(d / dt, 2.6);
+    camera.updateProjectionMatrix();
+  }
+  let enYakin = 1, yakinlik = 1, oyunda = false, adim = 0; // birleşikken modele yaklaş
+  const ro = new ResizeObserver(boyutla);
+  ro.observe(sahneKutu);
+  boyutla();
+
+  let calisiyor = true;
+  (function dongu() {
+    if (!calisiyor) return;
+    for (const p of Object.values(parcalar)) {
+      p.nesne.position.lerp(p.hedef, 0.14);
+      const s = THREE.MathUtils.lerp(p.nesne.scale.x, p.olcek, 0.2);
+      p.nesne.scale.setScalar(s);
+    }
+    const hedefZoom = oyunda ? 1 : THREE.MathUtils.lerp(enYakin, 1, kaydirici.value / 100);
+    yakinlik = THREE.MathUtils.lerp(yakinlik, hedefZoom, 0.12);
+    if (Math.abs(camera.zoom - yakinlik) > 1e-4) { camera.zoom = yakinlik; camera.updateProjectionMatrix(); }
+    controls.update();
+    renderer.render(scene, camera);
+    requestAnimationFrame(dongu);
+  })();
+
+  // --- İncele modu ---
+  let secili = null;
+  kaydirici.addEventListener("input", () => {
+    const t = kaydirici.value / 100;
+    for (const id of model.sira) parcalar[id].hedef.lerpVectors(model.toplu[id], model.dagitik[id], t);
+  });
+
+  function sec(id) {
+    secili = id;
+    for (const [k, p] of Object.entries(parcalar)) p.olcek = k === id ? 1.12 : 1;
+    const b = bilgiler[id];
+    bilgiKutu.innerHTML = "";
+    bilgiKutu.append(el("b", {}, b.ad), el("div", {}, b.aciklama),
+      el("button", { class: "dugme kucuk ikincil", style: "margin-top:8px", onclick: () => oku(`${b.ad}. ${b.aciklama}`) }, "🔊 Dinle"));
+    oku(b.ad);
+  }
+
+  // --- Oyun modu ---
+
+  function oyunModu() {
+    oyunda = true; adim = 0;
+    modDugme.textContent = "🔍 İncele moduna dön";
+    incelePanel.classList.add("gizli"); oyunPanel.classList.remove("gizli");
+    const yerler = [...model.oyunYerleri].sort(() => Math.random() - 0.5);
+    model.sira.forEach((id, i) => { parcalar[id].hedef.copy(yerler[i]); parcalar[id].olcek = 1; });
+    mesaj.textContent = "Dünyayı ortada sen kur! En içten başla, sıradaki parçaya dokun.";
+    if (ders.model === "ampul") mesaj.textContent = "Ampulü ortada sen kur! Alttan başla, doğru parçaya dokun.";
+    siradakiIpucu();
+  }
+  function siradakiIpucu() {
+    const id = model.sira[adim];
+    const k = oyunPanel.querySelector("#oyun-ipucu");
+    k.innerHTML = "";
+    k.append(el("b", {}, `${adim + 1}. parça`), el("div", {}, bilgiler[id].ipucu),
+      el("button", { class: "dugme kucuk ikincil", style: "margin-top:8px", onclick: () => oku(bilgiler[id].ipucu) }, "🔊 Dinle"));
+  }
+  function oyunDokun(id) {
+    const beklenen = model.sira[adim];
+    if (model.sira.indexOf(id) < adim) return;
+    if (id === beklenen) {
+      parcalar[id].hedef.copy(model.toplu[id]);
+      adim++;
+      if (adim === model.sira.length) {
+        mesaj.textContent = "🎉 Harika! Hepsini doğru yerleştirdin!";
+        oyunPanel.querySelector("#oyun-ipucu").innerHTML = "<b>Tamamlandı</b>Şimdi AR'da masana koyabilir ya da testi çözebilirsin.";
+        oku("Harika! Hepsini doğru yerleştirdin!");
+        tebrik(); ilerlemeYaz(dersId, "parcala", true);
+      } else {
+        mesaj.textContent = `✅ Doğru: ${bilgiler[id].ad}`;
+        oku(`Doğru! ${bilgiler[id].ad}`);
+        siradakiIpucu();
+      }
+    } else {
+      mesaj.textContent = `Bu ${bilgiler[id].ad}. Tekrar dene!`;
+      mesaj.classList.remove("sarsil"); void mesaj.offsetWidth; mesaj.classList.add("sarsil");
+      parcalar[id].olcek = 0.85; setTimeout(() => (parcalar[id].olcek = 1), 250);
+    }
+  }
+  function inceleModu() {
+    oyunda = false;
+    modDugme.textContent = "🎮 Birleştirme oyunu";
+    incelePanel.classList.remove("gizli"); oyunPanel.classList.add("gizli");
+    kaydirici.dispatchEvent(new Event("input"));
+  }
+
+  // --- Dokunma (sürüklemeyi dokunmadan ayır) ---
+  const ray = new THREE.Raycaster(), fare = new THREE.Vector2();
+  let basla = null;
+  renderer.domElement.addEventListener("pointerdown", e => (basla = { x: e.clientX, y: e.clientY }));
+  renderer.domElement.addEventListener("pointerup", e => {
+    if (!basla || Math.hypot(e.clientX - basla.x, e.clientY - basla.y) > 8) return;
+    const r = renderer.domElement.getBoundingClientRect();
+    fare.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+    ray.setFromCamera(fare, camera);
+    const vur = ray.intersectObjects(kok.children, true).find(v => v.object.visible);
+    if (!vur) return;
+    const id = vur.object.userData.parcaId;
+    oyunda ? oyunDokun(id) : sec(id);
+  });
+
+  // --- AR ---
+  async function arAc() {
+    arDugme.disabled = true; arDugme.textContent = "Hazırlanıyor…";
+    try {
+      const kopya = kok.clone(true);
+      const t = oyunda ? 0 : kaydirici.value / 100;
+      kopya.children.forEach((c, i) => {
+        const id = model.sira[i];
+        c.scale.setScalar(1);
+        c.position.lerpVectors(model.toplu[id], model.dagitik[id], t);
+      });
+      const sar = new THREE.Group();
+      sar.add(kopya); sar.scale.setScalar(model.arOlcek);
+      const kutu = new THREE.Box3().setFromObject(sar);
+      kopya.position.y -= kutu.min.y / model.arOlcek; // modeli zemine oturt
+      const veri = await new GLTFExporter().parseAsync(sar, { binary: true });
+      const url = URL.createObjectURL(new Blob([veri], { type: "model/gltf-binary" }));
+      const mv = document.getElementById("ar-model");
+      mv.src = url;
+      mv.alt = ders.baslik;
+      document.getElementById("ar-perde").classList.add("acik");
+      document.getElementById("ar-kapat").onclick = () => {
+        document.getElementById("ar-perde").classList.remove("acik");
+        URL.revokeObjectURL(url);
+      };
+      document.getElementById("ar-not").textContent = mv.canActivateAR === false
+        ? "Bu cihazda AR açılmıyor; modeli burada çevirerek inceleyebilirsin."
+        : "Telefonunu masaya ya da yere doğrult.";
+    } catch (h) {
+      alert("AR modeli hazırlanamadı: " + h.message);
+    } finally {
+      arDugme.disabled = false; arDugme.textContent = "📱 AR'da gör";
+    }
+  }
+
+  return () => {
+    calisiyor = false; ro.disconnect(); controls.dispose(); renderer.dispose();
+  };
+}

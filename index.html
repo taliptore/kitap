@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kitabım Canlanıyor</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/dersler.js"></script>
+</head>
+<body>
+  <header class="ust" style="padding-bottom:30px">
+    <div class="sar">
+      <div class="kucuk">Karekodlu etkinlikler</div>
+      <h1>📚 Kitabım Canlanıyor</h1>
+      <div class="rozetler"><span class="rozet">🎬 Video</span><span class="rozet">🧩 3B ve AR</span><span class="rozet">⭐ Test</span><span class="rozet">🧪 Deney</span></div>
+    </div>
+  </header>
+  <main class="sar">
+    <div class="ders-listesi" id="liste"></div>
+    <p class="soluk" style="text-align:center;font-size:14px">Kitabındaki karekodu telefonunun kamerasıyla okut, etkinlik kendiliğinden açılır.</p>
+  </main>
+  <script type="module">
+    import { el, ilerlemeOku } from "./js/ortak.js";
+    const ilerleme = ilerlemeOku();
+    const liste = document.getElementById("liste");
+    for (const [id, d] of Object.entries(window.DERSLER)) {
+      const i = ilerleme[id] || {};
+      const rozet = [i.parcala && "🧩", i.test && "⭐".repeat(i.test), i.deney && "🧪"].filter(Boolean).join(" ");
+      liste.append(el("a", { class: "kart ders-kart", href: `ders.html?k=${id}` },
+        el("div", { class: "s", style: `background:${d.renk}22` }, d.simge),
+        el("div", {},
+          el("div", { class: "soluk", style: "font-size:14px;font-weight:700" }, `${d.sinif} · ${d.kitapSayfasi}`),
+          el("div", { style: "font-size:21px;font-weight:800" }, d.baslik),
+          el("div", { class: "soluk", style: "font-size:15px" }, d.unite + (rozet ? "  ·  " + rozet : "")))));
+    }
+  </script>
+</body>
+</html>

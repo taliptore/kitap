@@ -1,0 +1,59 @@
+// Küçük yardımcılar: ilerleme kaydı, sesli okuma, öğe oluşturma.
+const ANAHTAR = "kk_ilerleme";
+
+export function ilerlemeOku() {
+  try { return JSON.parse(localStorage.getItem(ANAHTAR)) || {}; } catch { return {}; }
+}
+export function ilerlemeYaz(dersId, alan, deger) {
+  const t = ilerlemeOku();
+  t[dersId] = t[dersId] || {};
+  if (alan === "test") deger = Math.max(deger, t[dersId].test || 0);
+  t[dersId][alan] = deger;
+  localStorage.setItem(ANAHTAR, JSON.stringify(t));
+  document.dispatchEvent(new CustomEvent("ilerleme"));
+}
+
+let turkceSes = null;
+function sesBul() {
+  const sesler = speechSynthesis.getVoices();
+  turkceSes = sesler.find(s => s.lang && s.lang.toLowerCase().startsWith("tr")) || null;
+}
+if ("speechSynthesis" in window) {
+  sesBul();
+  speechSynthesis.onvoiceschanged = sesBul;
+}
+export function oku(metin) {
+  if (!("speechSynthesis" in window)) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(metin);
+  u.lang = "tr-TR";
+  if (turkceSes) u.voice = turkceSes;
+  u.rate = 0.92;
+  speechSynthesis.speak(u);
+}
+
+export function el(etiket, ozellik = {}, ...cocuklar) {
+  const e = document.createElement(etiket);
+  for (const [k, v] of Object.entries(ozellik)) {
+    if (k === "class") e.className = v;
+    else if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
+    else if (k === "html") e.innerHTML = v;
+    else e.setAttribute(k, v);
+  }
+  for (const c of cocuklar.flat()) if (c != null) e.append(c);
+  return e;
+}
+
+export function tebrik(kap) {
+  const s = ["🎉", "⭐", "🌟", "✨", "🎈"];
+  for (let i = 0; i < 18; i++) {
+    const p = el("span", { class: "konfeti" }, s[i % s.length]);
+    p.style.cssText = `position:fixed;left:${Math.random() * 100}vw;top:-40px;font-size:${22 + Math.random() * 18}px;z-index:60;transition:transform ${1.4 + Math.random()}s ease-in, opacity 2s;pointer-events:none`;
+    document.body.append(p);
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      p.style.transform = `translateY(${window.innerHeight + 80}px) rotate(${Math.random() * 360}deg)`;
+      p.style.opacity = "0.2";
+    }));
+    setTimeout(() => p.remove(), 2600);
+  }
+}

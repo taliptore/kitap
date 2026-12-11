@@ -1,0 +1,52 @@
+# Kitabım Canlanıyor: karekodlu ders etkinlikleri
+
+Kitaptaki karekod okutulunca telefonun tarayıcısında ilgili ders açılır. Uygulama indirmeye gerek yoktur.
+Her derste 4 bölüm var:
+
+| Bölüm | Ne yapar |
+|---|---|
+| 🎬 İzle | Dersin videosu (YouTube veya mp4) |
+| 🧩 Parçala | 3B model: kaydırıcıyla parçala, parçaya dokunup adını dinle, birleştirme oyunu, **AR ile masaya yerleştir** |
+| ⭐ Test | Sesli okunan sorular, yıldızlı sonuç |
+| 🧪 Deney | Sanal deney ortamı ve görevler |
+
+Örnek dersler (4. sınıf Fen):
+- `dunya`: Dünyamızın Katmanları + gece-gündüz deneyi
+- `elektrik`: Ampul Nasıl Yanar? + elektrik devresi, iletken/yalıtkan deneyi
+
+İlerleme (yıldız, rozet) çocuğun telefonunda saklanır. Hesap ve kişisel veri yoktur.
+
+## Dosyalar
+- `js/dersler.js`: **tüm içerik burada**: başlık, video, parça açıklamaları, test soruları
+- `js/modeller.js`: 3B modeller
+- `js/deney-*.js`: sanal deneyler
+- `karekod.html`: karekod üretici (PNG indir / yazdır)
+
+## Yeni ders eklemek
+1. `js/dersler.js` içine yeni bir kayıt ekleyin (örnekleri kopyalayın).
+2. 3B model için `js/modeller.js` içine bir model yazın ya da var olanı kullanın.
+3. Deney için `js/deney-<ad>.js` dosyası ekleyin ve derste `deney: "<ad>"` yazın.
+
+## Video eklemek
+`dersler.js` içinde `video.youtube` alanına YouTube video kimliğini yazın
+(ör. `https://youtu.be/AbC123xyz` için `"AbC123xyz"`). Video "Liste dışı" olabilir.
+
+## Yayınlamak (ücretsiz, GitHub Pages)
+1. github.com'da yeni bir **herkese açık** depo açın (ör. `kitap`).
+2. Bu klasördeki tüm dosyaları depoya yükleyin ("Add file → Upload files").
+3. Settings → Pages → Branch: `main`, klasör `/ (root)` → Save.
+4. Birkaç dakika sonra site şu adreste açılır: `https://<kullanıcı-adınız>.github.io/kitap/`
+5. `https://<kullanıcı-adınız>.github.io/kitap/karekod.html` sayfasını açın, karekodları indirip kitaba koyun.
+
+Karekodlar `ders.html?k=dunya` gibi sabit adreslere gider. İçeriği sonradan değiştirseniz de
+basılı karekodlar çalışmaya devam eder.
+
+> AR için site **https** üzerinden açılmalıdır (GitHub Pages bunu sağlar).
+> Android'de Chrome + Google Play Hizmetleri (AR), iPhone'da Safari gerekir. AR desteklemeyen
+> telefonlarda model ekranda 3B olarak gösterilir.
+
+## Bilgisayarda denemek
+```powershell
+python -m http.server 8080 --directory D:\clode\karekod-kitap
+```
+Sonra tarayıcıda `http://localhost:8080` adresini açın.

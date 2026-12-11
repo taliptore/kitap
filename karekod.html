@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Karekod Üretici</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+  <script src="js/dersler.js"></script>
+  <style>
+    .izgara { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+    .qr { text-align: center; break-inside: avoid; }
+    .qr canvas { width: 100%; max-width: 220px; }
+    .qr .adres { font-size: 11px; color: var(--soluk); word-break: break-all; }
+    input[type=text] { width: 100%; font: inherit; padding: 10px; border-radius: 10px; border: 2px solid #d6e6fa; }
+  </style>
+</head>
+<body>
+  <main class="sar">
+    <div class="kart yazdirma-yok">
+      <h2>🔳 Kitap için karekod üret</h2>
+      <p class="soluk">Siteyi yayınladığınız adresi yazın. Her karekod ilgili dersi açar. Karekodu PNG olarak indirip kitap sayfasına yerleştirin.</p>
+      <label>Sitenin adresi<br><input type="text" id="taban"></label>
+      <p><label><input type="checkbox" id="bolumler"> Her bölüm için ayrı karekod (video, parçala, test, deney)</label></p>
+      <div class="dugmeler"><button class="dugme" id="uret">Karekodları üret</button><button class="dugme ikincil" onclick="print()">🖨 Yazdır</button></div>
+    </div>
+    <div class="izgara" id="izgara"></div>
+  </main>
+  <script>
+    const taban = document.getElementById("taban");
+    taban.value = location.href.replace(/karekod\.html.*$/, "");
+    const BOLUMLER = { video: "🎬 İzle", parcala: "🧩 Parçala", test: "⭐ Test", deney: "🧪 Deney" };
+
+    function ciz(adres, ust, alt) {
+      const qr = qrcode(0, "M");
+      qr.addData(adres); qr.make();
+      const n = qr.getModuleCount(), k = 10, kenar = 4 * k, yazi = 70;
+      const c = document.createElement("canvas");
+      c.width = n * k + kenar * 2; c.height = n * k + kenar * 2 + yazi;
+      const g = c.getContext("2d");
+      g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height);
+      g.fillStyle = "#000";
+      for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (qr.isDark(y, x)) g.fillRect(kenar + x * k, kenar + y * k, k, k);
+      g.textAlign = "center"; g.fillStyle = "#1d2a3a";
+      g.font = "bold 28px sans-serif"; g.fillText(ust, c.width / 2, n * k + kenar + 34);
+      g.font = "20px sans-serif"; g.fillText(alt, c.width / 2, n * k + kenar + 62);
+      return c;
+    }
+
+    document.getElementById("uret").onclick = () => {
+      let t = taban.value.trim();
+      if (!t.endsWith("/")) t += "/";
+      const izgara = document.getElementById("izgara");
+      izgara.innerHTML = "";
+      const coklu = document.getElementById("bolumler").checked;
+      for (const [id, d] of Object.entries(window.DERSLER)) {
+        const liste = coklu ? Object.entries(BOLUMLER) : [[null, "Okut ve öğren!"]];
+        for (const [b, etiket] of liste) {
+          const adres = `${t}ders.html?k=${id}` + (b ? `&s=${b}` : "");
+          const c = ciz(adres, d.baslik, etiket);
+          const indir = document.createElement("a");
+          indir.textContent = "PNG indir"; indir.className = "yazdirma-yok";
+          indir.download = `karekod-${id}${b ? "-" + b : ""}.png`;
+          indir.href = c.toDataURL("image/png");
+          const kutu = document.createElement("div");
+          kutu.className = "kart qr";
+          kutu.append(c, Object.assign(document.createElement("div"), { className: "adres", textContent: adres }), indir);
+          izgara.append(kutu);
+        }
+      }
+    };
+    document.getElementById("uret").click();
+  </script>
+</body>
+</html>

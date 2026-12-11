@@ -1,0 +1,110 @@
+// 3B modeller. Her parça kendi merkezinde kurulur; "toplu" birleşik hâldeki yeri,
+// "dagitik" incele modundaki yeri, "oyunYerleri" oyunda parçaların dağıldığı yerlerdir.
+import * as THREE from "three";
+
+function rastgele(tohum) {
+  return () => ((tohum = (tohum * 16807) % 2147483647) / 2147483647);
+}
+
+function dunyaDokusu() {
+  const c = document.createElement("canvas");
+  c.width = 512; c.height = 256;
+  const g = c.getContext("2d");
+  g.fillStyle = "#2a7fd4"; g.fillRect(0, 0, 512, 256);
+  const r = rastgele(7);
+  for (let i = 0; i < 26; i++) {
+    const x = r() * 512, y = 40 + r() * 176, s = 14 + r() * 38;
+    g.fillStyle = r() > 0.35 ? "#3fa34d" : "#b98d4f";
+    g.beginPath();
+    for (let k = 0; k < 9; k++) {
+      const a = (k / 9) * Math.PI * 2, rr = s * (0.6 + r() * 0.6);
+      g.lineTo(x + Math.cos(a) * rr * 1.4, y + Math.sin(a) * rr);
+    }
+    g.fill();
+  }
+  g.fillStyle = "#f4f8ff"; g.fillRect(0, 0, 512, 16); g.fillRect(0, 240, 512, 16);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+
+const kesik = (r, renk, yan = THREE.DoubleSide) => new THREE.Mesh(
+  new THREE.SphereGeometry(r, 64, 40, 0, Math.PI * 1.5),
+  new THREE.MeshStandardMaterial({ color: renk, roughness: 0.75, side: yan })
+);
+
+export const MODELLER = {
+  dunya() {
+    const v = (x, y, z = 0) => new THREE.Vector3(x, y, z);
+    const ic = new THREE.Mesh(new THREE.SphereGeometry(0.34, 48, 32),
+      new THREE.MeshStandardMaterial({ color: 0xffe07a, emissive: 0xffb300, emissiveIntensity: 0.6, roughness: 0.4 }));
+    const dis = kesik(0.6, 0xff9a3c);
+    const manto = kesik(0.9, 0xd2502f);
+    const kabuk = new THREE.Group();
+    const dokulu = new THREE.Mesh(new THREE.SphereGeometry(1.0, 64, 40, 0, Math.PI * 1.5),
+      new THREE.MeshStandardMaterial({ map: dunyaDokusu(), roughness: 0.8 }));
+    const kabukIc = kesik(0.985, 0x8a5a33, THREE.BackSide);
+    kabuk.add(dokulu, kabukIc);
+    for (const m of [dis, manto, dokulu, kabukIc]) m.rotation.y = Math.PI * 0.8;
+    return {
+      sira: ["ic_cekirdek", "dis_cekirdek", "manto", "kabuk"],
+      nesneler: { ic_cekirdek: ic, dis_cekirdek: dis, manto, kabuk },
+      toplu: { ic_cekirdek: v(0, 0), dis_cekirdek: v(0, 0), manto: v(0, 0), kabuk: v(0, 0) },
+      dagitik: { ic_cekirdek: v(-2.95, 0), dis_cekirdek: v(-1.7, 0), manto: v(0.1, 0), kabuk: v(2.3, 0) },
+      oyunYerleri: [v(-2.5, 1.35), v(2.5, 1.35), v(-2.5, -1.35), v(2.5, -1.35)],
+      kamera: { hedefY: 0, en: 7.4, boy: 4.8, topluEn: 2.4, topluBoy: 2.4 },
+      arOlcek: 0.15
+    };
+  },
+
+  ampul() {
+    const v = (x, y, z = 0) => new THREE.Vector3(x, y, z);
+    const metal = new THREE.MeshStandardMaterial({ color: 0xc9cdd4, metalness: 0.9, roughness: 0.3 });
+    const pirinc = new THREE.MeshStandardMaterial({ color: 0xd9a53b, metalness: 0.85, roughness: 0.35 });
+    const cam = new THREE.MeshStandardMaterial({ color: 0xdff2ff, transparent: true, opacity: 0.28, roughness: 0.05, side: THREE.DoubleSide, depthWrite: false });
+
+    const kontak = new THREE.Group();
+    kontak.add(new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.26, 0.12, 32), new THREE.MeshStandardMaterial({ color: 0x222222, roughness: 0.9 })));
+    const uc = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.08, 24), pirinc);
+    uc.position.y = -0.09; kontak.add(uc);
+
+    const duy = new THREE.Group();
+    duy.add(new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.3, 0.6, 40), metal));
+    for (let i = 0; i < 4; i++) {
+      const dis = new THREE.Mesh(new THREE.TorusGeometry(0.35 - i * 0.012, 0.035, 10, 40), metal);
+      dis.rotation.x = Math.PI / 2; dis.position.y = 0.2 - i * 0.14; duy.add(dis);
+    }
+
+    const teller = new THREE.Group();
+    const ayak = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.16, 0.5, 20), cam.clone());
+    ayak.material.opacity = 0.5; ayak.position.y = -0.35; teller.add(ayak);
+    for (const x of [-0.22, 0.22]) {
+      const t = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.8, 8), metal);
+      t.position.set(x * 0.6, 0.22, 0); t.rotation.z = -x * 0.5; teller.add(t);
+    }
+
+    class Sarmal extends THREE.Curve {
+      getPoint(t, h = new THREE.Vector3()) {
+        const a = t * Math.PI * 2 * 9;
+        return h.set(-0.25 + t * 0.5, Math.sin(a) * 0.045 + Math.sin(t * Math.PI) * 0.06, Math.cos(a) * 0.045);
+      }
+    }
+    const flaman = new THREE.Mesh(new THREE.TubeGeometry(new Sarmal(), 300, 0.012, 6),
+      new THREE.MeshStandardMaterial({ color: 0xffb347, emissive: 0xff8c1a, emissiveIntensity: 1.4 }));
+
+    const fanus = new THREE.Group();
+    fanus.add(new THREE.Mesh(new THREE.SphereGeometry(0.85, 48, 32), cam));
+    const boyun = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.36, 0.55, 40, 1, true), cam);
+    boyun.position.y = -0.82; fanus.add(boyun);
+
+    return {
+      sira: ["kontak", "duy", "teller", "flaman", "fanus"],
+      nesneler: { kontak, duy, teller, flaman, fanus },
+      toplu: { kontak: v(0, -0.71), duy: v(0, -0.35), teller: v(0, 0.55), flaman: v(0, 1.08), fanus: v(0, 1.05) },
+      dagitik: { kontak: v(0, -2.0), duy: v(0, -1.15), teller: v(-1.6, 0.5), flaman: v(1.6, 0.9), fanus: v(0, 2.3) },
+      oyunYerleri: [v(-2.1, 2.0), v(2.1, 2.0), v(-2.1, -0.9), v(2.1, -0.9), v(0, -2.3)],
+      kamera: { hedefY: 0.25, en: 5.4, boy: 6.8, topluEn: 2.2, topluBoy: 3.2 },
+      arOlcek: 0.1
+    };
+  }
+};
