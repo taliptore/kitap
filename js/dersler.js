@@ -38,7 +38,8 @@ window.DERSLER = {
     unite: "Basit Elektrik Devreleri",
     baslik: "Ampul Nasıl Yanar?",
     simge: "💡",
-    renk: "#f2a516",
+    renk: "#17324d",
+    rehber: "elektrik", // rehberli ders metinleri: js/rehber-elektrik.js
     kitapSayfasi: "Sayfa 48",
     video: {
       youtube: "",
@@ -48,7 +49,7 @@ window.DERSLER = {
     model: "ampul",
     oyunMesaji: "Ampulü ortada sen kur! Alttan başla, doğru parçaya dokun.",
     parcalar: {
-      kontak: { ad: "Kontak Ucu", ipucu: "Ampulün en altındaki küçük metal nokta.", aciklama: "Ampulün en altındaki metal uçtur. Elektrik ampule buradan girer." },
+      kontak: { ad: "Kontak Ucu", ipucu: "Ampulün en altındaki küçük metal nokta.", aciklama: "Ampulün en altındaki metal uçtur. Ampul devreye buradan ve vidalı kısmından bağlanır." },
       duy: { ad: "Vida (Duy Kısmı)", ipucu: "Ampulü yerine takmamızı sağlayan vidalı metal kısım.", aciklama: "Ampulü duya vidalamamızı sağlar. Metal olduğu için elektriği iletir." },
       teller: { ad: "Bağlantı Telleri", ipucu: "Elektriği yukarıdaki ince tele taşıyan iki çubuk.", aciklama: "Elektriği alt kısımdan flamana taşıyan iki ince teldir." },
       flaman: { ad: "Flaman (Telcik)", ipucu: "Isınınca parlayıp ışık veren kıvrımlı ince tel.", aciklama: "Çok ince ve kıvrımlı bir teldir. Üzerinden elektrik geçince ısınır ve parlayarak ışık verir." },
@@ -59,8 +60,8 @@ window.DERSLER = {
       { soru: "Ampulün ışık veren kısmı hangisidir?", secenekler: ["Cam fanus", "Flaman", "Vida"], dogru: 1 },
       { soru: "Devrede anahtar açıksa ne olur?", secenekler: ["Ampul yanar", "Ampul yanmaz", "Pil biter"], dogru: 1 },
       { soru: "Basit bir elektrik devresinde enerji kaynağı hangisidir?", secenekler: ["Pil", "Ampul", "Kablo"], dogru: 0 },
-      { soru: "Hangisi elektriği iletir?", secenekler: ["Plastik cetvel", "Tahta kalem", "Metal kaşık"], dogru: 2 },
-      { soru: "Pil sayısını artırırsak ampul nasıl yanar?", secenekler: ["Daha parlak", "Daha sönük", "Hiç yanmaz"], dogru: 0 },
+      { soru: "Ampulü devreye bağlamak için içine taktığımız parça hangisidir?", secenekler: ["Anahtar", "Pil", "Duy"], dogru: 2 },
+      { soru: "Ampul, elektrik enerjisini neye dönüştürür?", secenekler: ["Işığa ve ısıya", "Yalnızca sese", "Pile"], dogru: 0 },
       { soru: "Pilin iki ucunu doğrudan kabloyla bağlamak neden tehlikelidir?", secenekler: ["Ampul çok parlar", "Kısa devre olur, pil ısınır", "Hiçbir şey olmaz"], dogru: 1 }
     ]
   },

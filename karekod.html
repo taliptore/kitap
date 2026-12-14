@@ -6,7 +6,7 @@
   <title>Karekod Üretici</title>
   <link rel="stylesheet" href="css/style.css">
   <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
-  <script src="js/dersler.js"></script>
+  <script src="js/dersler.js?v=5"></script>
   <style>
     .izgara { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
     .qr { text-align: center; break-inside: avoid; }
@@ -54,7 +54,7 @@
       izgara.innerHTML = "";
       const coklu = document.getElementById("bolumler").checked;
       for (const [id, d] of Object.entries(window.DERSLER)) {
-        const liste = coklu ? Object.entries(BOLUMLER) : [[null, "Okut ve öğren!"]];
+        const liste = coklu ? Object.entries(d.rehber ? { ...BOLUMLER, video: "Ders" } : BOLUMLER) : [[null, "Okut ve öğren!"]];
         for (const [b, etiket] of liste) {
           const adres = `${t}ders.html?k=${id}` + (b ? `&s=${b}` : "");
           const c = ciz(adres, d.baslik, etiket);

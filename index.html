@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Kitabım Canlanıyor</title>
   <link rel="stylesheet" href="css/style.css">
-  <script src="js/dersler.js"></script>
+  <script src="js/dersler.js?v=5"></script>
 </head>
 <body>
   <header class="ust" style="padding-bottom:30px">
@@ -25,7 +25,7 @@
     const liste = document.getElementById("liste");
     for (const [id, d] of Object.entries(window.DERSLER)) {
       const i = ilerleme[id] || {};
-      const rozet = [i.parcala && "🧩", i.test && "⭐".repeat(i.test), i.deney && "🧪"].filter(Boolean).join(" ");
+      const rozet = [i.ders && "Ders tamam", i.parcala && "🧩", i.test && "⭐".repeat(i.test), i.deney && "🧪"].filter(Boolean).join(" ");
       liste.append(el("a", { class: "kart ders-kart", href: `ders.html?k=${id}` },
         el("div", { class: "s", style: `background:${d.renk}22` }, d.simge),
         el("div", {},

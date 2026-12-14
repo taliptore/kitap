@@ -17,7 +17,12 @@ function baslat() {
   document.title = ders.baslik;
   document.documentElement.style.setProperty("--ana", ders.renk);
   document.getElementById("d-sinif").textContent = `${ders.sinif} · ${ders.unite}`;
-  document.getElementById("d-baslik").textContent = `${ders.simge} ${ders.baslik}`;
+  document.getElementById("d-baslik").textContent = ders.rehber ? ders.baslik : `${ders.simge} ${ders.baslik}`;
+  if (ders.rehber) { // rehberli derste ilk sekme dersin kendisidir, ötekiler serbest çalışmadır
+    document.body.classList.add("rehberli");
+    const ad = { video: "Ders", parcala: "3B ampul", test: "Ek test", deney: "Atölye" };
+    document.querySelectorAll(".sekme").forEach(b => (b.textContent = ad[b.dataset.s]));
+  }
   rozetleriGoster();
   document.addEventListener("ilerleme", rozetleriGoster);
 
@@ -30,6 +35,7 @@ function rozetleriGoster() {
   const i = ilerlemeOku()[dersId] || {};
   const r = document.getElementById("d-rozetler");
   r.innerHTML = "";
+  if (ders.rehber) return; // ilerleme dersin içinde gösterilir
   if (i.parcala) r.append(el("span", { class: "rozet" }, "🧩 Birleştirdi"));
   if (i.test) r.append(el("span", { class: "rozet" }, "⭐".repeat(i.test)));
   if (i.deney) r.append(el("span", { class: "rozet" }, "🧪 Deney tamam"));
@@ -49,11 +55,12 @@ async function ac(bolum, gecmis = true) {
   const kap = el("div");
   icerik.append(kap);
 
-  if (bolum === "video") return videoGoster(kap);
-  const yol = { parcala: "./parcala.js", test: "./test.js", deney: `./deney-${ders.deney}.js` }[bolum];
+  if (bolum === "video" && !ders.rehber) return videoGoster(kap);
+  const yol = { video: "./rehber.js", parcala: "./parcala.js", test: "./test.js", deney: `./deney-${ders.deney}.js` }[bolum];
   const modul = await import(yol);
   if (!kap.isConnected) return; // bu arada başka sekmeye geçildi
-  durdur = modul.baslat(kap, dersId, ders) || null;
+  const kapat = (await modul.baslat(kap, dersId, ders)) || null;
+  if (kap.isConnected) durdur = kapat; else kapat?.();
 }
 
 function videoGoster(kap) {

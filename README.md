@@ -52,3 +52,15 @@ basılı karekodlar çalışmaya devam eder.
 python -m http.server 8080 --directory D:\clode\karekod-kitap
 ```
 Sonra tarayıcıda `http://localhost:8080` adresini açın.
+
+## Rehberli ders (örnek: elektrik)
+
+`ders.html?k=elektrik` altı adımlı rehberli dersi açar: Soru, Tahmin, Deney, Açıklama, Uygula, Çıkış.
+Eski `&s=video` bağlantısı da aynı derse gider. Öğretmen sayfası: `ogretmen.html?k=elektrik`.
+
+- Bütün metinler ve sorular: `js/rehber-elektrik.js`
+- Akış kodu: `js/rehber.js`, devre çizimi: `js/devre-gorsel.js`, görünüm: `css/rehber.css`
+- Derste `rehber: "elektrik"` alanı (`js/dersler.js`) rehberli dersi açar.
+- Gerçek ses eklemek için açıklama metinlerini okuyup `ses/` klasörüne kaydedin, sonra ilgili sahneye `ses: "ses/elektrik-1.mp3"` yazın. Ses yoksa telefonun kendi sesi kullanılır.
+- Çocuğun ilerlemesi yalnızca kendi telefonunda saklanır. Ders bittikten 3 gün sonra üç soruluk tekrar çıkar.
+- Dosya değiştirince HTML'lerdeki `?v=5` sayısını artırın; telefonlar eski sürümü göstermesin.

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Öğretmen sayfası</title>
+  <link rel="stylesheet" href="css/style.css?v=5">
+  <link rel="stylesheet" href="css/rehber.css?v=5">
+  <script src="js/dersler.js?v=5"></script>
+</head>
+<body class="ogretmen">
+  <main id="sayfa"></main>
+  <script type="module">
+    import { el } from "./js/ortak.js";
+    const sayfa = document.getElementById("sayfa");
+    const id = new URLSearchParams(location.search).get("k") || "elektrik";
+    const ders = window.DERSLER[id];
+    if (!ders?.rehber) {
+      sayfa.append(el("h1", {}, "Bu dersin öğretmen sayfası yok"), el("a", { href: "index.html" }, "Tüm dersler"));
+    } else {
+      const R = (await import(`./js/rehber-${ders.rehber}.js`)).default, O = R.ogretmen;
+      document.title = `${ders.baslik} · Öğretmen sayfası`;
+      const liste = (ad, ogeler) => [el("h2", {}, ad), el("ul", {}, ogeler.map(x => el("li", {}, x)))];
+      const tablo = (baslik, satirlar) => el("div", { class: "tablo" }, el("table", {},
+        el("thead", {}, el("tr", {}, baslik.map(b => el("th", { scope: "col" }, b)))),
+        el("tbody", {}, satirlar.map(s => el("tr", {}, s.map(h => el("td", {}, h)))))));
+      const harf = i => "ABC"[i];
+      sayfa.append(
+        el("p", { class: "yazdirma-yok" }, el("a", { href: `ders.html?k=${id}` }, "Dersi aç")),
+        el("h1", {}, "Öğretmen sayfası: " + ders.baslik),
+        el("p", {}, `${O.kazanim.unite}. Süre yaklaşık ${R.sureDk} dakika. Öğrenciler tek başına ya da ikişerli çalışabilir.`),
+        el("div", { class: "r-sira yazdirma-yok" }, el("button", { class: "r-ikincil", onclick: () => print() }, "Yazdır")),
+        el("h2", {}, "Öğrenme çıktısı"),
+        el("p", {}, el("b", {}, O.kazanim.kod + ". "), O.kazanim.metin + ". ", el("a", { href: O.kazanim.kaynak }, "MEB sayfası")),
+        el("p", {}, O.kazanim.not),
+        el("h2", {}, "Dersin akışı"),
+        tablo(["Adım", "Süre", "Sizin için"], R.adimlar.map((a, i) => [a, O.sureler[i], O.ogretmenNotu[i]])),
+        el("h2", {}, "Sık görülen yanılgılar"),
+        tablo(["Öğrencinin düşüncesi", "Ne yapabilirsiniz?"], O.yanilgilar),
+        ...liste("Sınıfta sorabileceğiniz sorular", O.sorular),
+        el("h2", {}, "Gerçek malzemeyle yapmak isterseniz"), el("p", {}, O.malzeme), el("p", {}, el("b", {}, "Güvenlik: "), O.guvenlik),
+        el("h2", {}, "Ders işe yaradı mı?"),
+        el("p", {}, "Aşağıdaki üç soruyu dersten hemen önce sözlü ya da kâğıtta sorun. Öğrenciler aynı soruları dersin sonunda telefonda çözer. İki sonucu karşılaştırın."),
+        el("ol", {}, R.cikis.sorular.map(q => el("li", {}, q.soru, el("br"), q.secenekler.map((s, i) => `${harf(i)}) ${s}`).join("  ")))),
+        el("p", {}, "Doğru cevaplar: " + R.cikis.sorular.map((q, i) => `${i + 1}-${harf(q.dogru)}`).join(", ") + ". Sonuçlar yalnızca öğrencinin telefonunda kalır, size gönderilmez."));
+    }
+  </script>
+</body>
+</html>
