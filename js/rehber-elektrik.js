@@ -116,7 +116,7 @@ export default {
       kod: "FB.4.6.1", metin: "Basit bir elektrik devresi kurmaya ilişkin bilimsel olarak sorgulayabilme",
       unite: "4. sınıf, 6. ünite: Elektrik ve Enerji Kaynakları",
       kaynak: "https://tymm.meb.gov.tr/fen-bilimleri-dersi/unite/364",
-      not: "Metin, Türkiye Yüzyılı Maarif Modeli sayfasından alınmıştır. Sınıfınızda bu yıl uygulanan programla ve kitabınızın sayfasıyla karşılaştırın."
+      not: "Türkiye Yüzyılı Maarif Modeli öğretim programı. Ders, bu çıktının b, ç ve d maddelerine dayanır: devre modeli kurma, verileri yorumlama, çalışmayan devreye kanıta dayalı çözüm üretme."
     },
     sureler: ["1 dk", "1 dk", "4 dk", "2 dk", "2 dk", "2 dk"],
     ogretmenNotu: [

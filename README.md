@@ -63,4 +63,4 @@ Eski `&s=video` bağlantısı da aynı derse gider. Öğretmen sayfası: `ogretm
 - Derste `rehber: "elektrik"` alanı (`js/dersler.js`) rehberli dersi açar.
 - Gerçek ses eklemek için açıklama metinlerini okuyup `ses/` klasörüne kaydedin, sonra ilgili sahneye `ses: "ses/elektrik-1.mp3"` yazın. Ses yoksa telefonun kendi sesi kullanılır.
 - Çocuğun ilerlemesi yalnızca kendi telefonunda saklanır. Ders bittikten 3 gün sonra üç soruluk tekrar çıkar.
-- Dosya değiştirince HTML'lerdeki `?v=5` sayısını artırın; telefonlar eski sürümü göstermesin.
+- Dosya değiştirince HTML'lerdeki `?v=` sayısını artırın; telefonlar eski sürümü göstermesin.
