@@ -6,7 +6,7 @@ import { devreOlustur } from "./devre-gorsel.js";
 const GUN = 24 * 60 * 60 * 1000;
 
 export async function baslat(kap, dersId, ders) {
-  const R = (await import(`./rehber-${ders.rehber}.js`)).default;
+  const R = (await import(`./rehber-${ders.rehber}.js${new URL(import.meta.url).search}`)).default;
   const ANAHTAR = `kk_rehber_${dersId}`;
   let kayit = { adim: 0, enUzak: 0 };
   try { kayit = { ...kayit, ...JSON.parse(localStorage.getItem(ANAHTAR)) }; } catch { /* kayıt yok */ }

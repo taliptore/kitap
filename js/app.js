@@ -57,7 +57,7 @@ async function ac(bolum, gecmis = true) {
 
   if (bolum === "video" && !ders.rehber) return videoGoster(kap);
   const yol = { video: "./rehber.js", parcala: "./parcala.js", test: "./test.js", deney: `./deney-${ders.deney}.js` }[bolum];
-  const modul = await import(yol);
+  const modul = await import(yol + new URL(import.meta.url).search);
   if (!kap.isConnected) return; // bu arada başka sekmeye geçildi
   const kapat = (await modul.baslat(kap, dersId, ders)) || null;
   if (kap.isConnected) durdur = kapat; else kapat?.();
