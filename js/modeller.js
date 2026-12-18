@@ -193,5 +193,95 @@ export const MODELLER = {
       kamera: { hedefY: 0.1, en: 6.6, boy: 5.6, topluEn: 1.6, topluBoy: 4.8 },
       arOlcek: 0.12
     };
+  },
+
+  miknatis() {
+    const v = (x, y, z = 0) => new THREE.Vector3(x, y, z);
+    function kutupDokusu(harf, renk) {
+      const c = document.createElement("canvas");
+      c.width = 256; c.height = 256;
+      const g = c.getContext("2d");
+      g.fillStyle = renk; g.fillRect(0, 0, 256, 256);
+      g.fillStyle = "#ffffff";
+      g.font = "bold 130px sans-serif";
+      g.textAlign = "center"; g.textBaseline = "middle";
+      g.fillText(harf, 128, 132);
+      const t = new THREE.CanvasTexture(c);
+      t.colorSpace = THREE.SRGBColorSpace;
+      return t;
+    }
+    const kuzey = new THREE.Mesh(
+      new THREE.BoxGeometry(1.15, 0.56, 0.42),
+      new THREE.MeshStandardMaterial({ map: kutupDokusu("N", "#d93829"), roughness: 0.45, metalness: 0.25 })
+    );
+    const guney = new THREE.Mesh(
+      new THREE.BoxGeometry(1.15, 0.56, 0.42),
+      new THREE.MeshStandardMaterial({ map: kutupDokusu("S", "#2563eb"), roughness: 0.45, metalness: 0.25 })
+    );
+
+    const alan = new THREE.Group();
+    const alanMat = new THREE.MeshStandardMaterial({
+      color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 0.7,
+      transparent: true, opacity: 0.5, roughness: 0.2
+    });
+    for (const [ry, r] of [[0, 1.35], [Math.PI / 3, 1.45], [-Math.PI / 3, 1.45]]) {
+      const halka = new THREE.Mesh(new THREE.TorusGeometry(r, 0.025, 10, 64), alanMat);
+      halka.scale.set(1.05, 0.65, 1);
+      halka.rotation.x = ry;
+      alan.add(halka);
+    }
+
+    const civi = new THREE.Group();
+    const metal = new THREE.MeshStandardMaterial({ color: 0xb8c2cc, metalness: 0.9, roughness: 0.25 });
+    const govde = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.04, 0.85, 20), metal);
+    govde.rotation.z = Math.PI / 2;
+    const bas = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.13, 0.07, 24), metal);
+    bas.rotation.z = Math.PI / 2; bas.position.x = 0.44;
+    const uc = new THREE.Mesh(new THREE.ConeGeometry(0.04, 0.18, 20), metal);
+    uc.rotation.z = Math.PI / 2; uc.position.x = -0.5;
+    civi.add(govde, bas, uc);
+
+    return {
+      sira: ["kuzey", "guney", "alan", "civi"],
+      nesneler: { kuzey, guney, alan, civi },
+      toplu: { kuzey: v(-0.58, 0), guney: v(0.58, 0), alan: v(0, 0), civi: v(-1.68, 0) },
+      dagitik: { kuzey: v(-1.6, 0.9), guney: v(1.6, 0.9), alan: v(0, -1.15), civi: v(-2.4, -0.5) },
+      oyunYerleri: [v(-2.2, 1.3), v(2.2, 1.3), v(-2.2, -1.3), v(2.2, -1.3)],
+      kamera: { hedefY: 0, en: 6.4, boy: 4.8, topluEn: 4.6, topluBoy: 2.8 },
+      arOlcek: 0.14
+    };
+  },
+
+  gunes_sistemi() {
+    const v = (x, y, z = 0) => new THREE.Vector3(x, y, z);
+    const gunes = new THREE.Mesh(
+      new THREE.SphereGeometry(0.92, 48, 32),
+      new THREE.MeshStandardMaterial({ color: 0xff9f1c, emissive: 0xff6b00, emissiveIntensity: 1.3, roughness: 0.4 })
+    );
+    const dunya = new THREE.Mesh(
+      new THREE.SphereGeometry(0.46, 48, 32),
+      new THREE.MeshStandardMaterial({ map: dunyaDokusu(), roughness: 0.55 })
+    );
+    const ay = new THREE.Mesh(
+      new THREE.SphereGeometry(0.22, 32, 24),
+      new THREE.MeshStandardMaterial({ color: 0xb8bdc6, roughness: 0.92 })
+    );
+    const yorunge = new THREE.Group();
+    const o1 = new THREE.Mesh(
+      new THREE.TorusGeometry(1.95, 0.018, 10, 80),
+      new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 0.8, transparent: true, opacity: 0.55 })
+    );
+    o1.rotation.x = Math.PI / 2;
+    yorunge.add(o1);
+
+    return {
+      sira: ["gunes", "yorunge", "dunya", "ay"],
+      nesneler: { gunes, yorunge, dunya, ay },
+      toplu: { gunes: v(0, 0, 0), yorunge: v(0, 0, 0), dunya: v(1.95, 0, 0), ay: v(2.77, 0, 0) },
+      dagitik: { gunes: v(-2.1, 0.2, 0), yorunge: v(0, -1.55, 0), dunya: v(0.95, 0.2, 0), ay: v(2.45, 0.2, 0) },
+      oyunYerleri: [v(-2.3, 1.3), v(0, -1.7), v(2.1, 1.3), v(2.3, -1.1)],
+      kamera: { hedefY: 0, en: 7.2, boy: 5.2, topluEn: 5.8, topluBoy: 3.4 },
+      arOlcek: 0.11
+    };
   }
 };

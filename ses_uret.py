@@ -12,6 +12,16 @@ SAHNELER = {
     "dunya-2": "Yer kabuğunun altında en kalın katman olan Manto yer alır. Yanardağlardan çıkan lav buradan gelir.",
     "dunya-3": "Daha derinde erimiş demir ve nikelden oluşan sıvı Dış Çekirdek bulunur.",
     "dunya-4": "En merkezde ise çok sıcak ama muazzam basınç nedeniyle katı hâldeki İç Çekirdek yer alır.",
+    "miknatis-1": "Her mıknatısın iki kutbu vardır: Kuzey ve Güney. Çekim gücü en çok bu iki uçta yoğundur.",
+    "miknatis-2": "Zıt kutuplar birbirini çeker. Aynı kutuplar ise birbirini iter.",
+    "miknatis-3": "Mıknatıs her metali çekmez! Yalnızca demir, nikel ve kobalt içeren maddeleri çeker; bakır, alüminyum, tahta ve plastiği çekmez.",
+    "miknatis-4": "Bir mıknatısı ortadan ikiye kırsan bile tek kutuplu parça oluşmaz; her yeni parça yine hem kuzey hem güney kutuplu küçük bir mıknatıs olur.",
+    "miknatis-5": "Günlük hayatta pusulada, hoparlörde ve hızlı trenlerde mıknatıs kullanılır. Ancak güçlü mıknatıslar telefonlara ve banka kartlarına zarar verebilir.",
+    "gunes-1": "Güneş ısı ve ışık kaynağımız olan dev bir yıldızdır. Çapı Dünya'nın çapının yaklaşık yüz dokuz katıdır.",
+    "gunes-2": "Dünya kendi etrafında yirmi dört saatte, Güneş'in etrafında ise üç yüz altmış beş gün altı saatte dolanır.",
+    "gunes-3": "Ay Dünya'nın doğal uydusudur. Kendi ışığı yoktur; Güneş'ten aldığı ışığı yansıttığı için Yeni Ay, İlk Dördün, Dolunay ve Son Dördün evreleri oluşur.",
+    "gunes-4": "Güneş Tutulması'nda Ay, Güneş ile Dünya arasına girer. Ay çok küçük olmasına rağmen bize çok yakın olduğu için Güneş'i kapatabilir.",
+    "gunes-5": "Ay Tutulması'nda ise Dünya, Güneş ile Ay arasına girer. Dünya'nın gölgesi Dolunay evresindeki Ay'ın üzerine düşer ve Ay kızıl bir renk alır.",
 }
 
 

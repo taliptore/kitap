@@ -134,5 +134,75 @@ window.DERSLER = {
       { soru: "Yaya ışığı yanıp sönmeye başladıysa ne yaparız?", secenekler: ["Yeni geçişe başlamayız, bekleriz", "Hızla koşarak geçeriz", "Yolun ortasında dururuz"], dogru: 0 },
       { soru: "Trafik lambasında en üstteki ışık hangi renktir?", secenekler: ["Yeşil", "Sarı", "Kırmızı"], dogru: 2 }
     ]
+  },
+
+  miknatis: {
+    sinif: "4. Sınıf Fen Bilimleri",
+    unite: "Kuvvetin Etkileri",
+    baslik: "Mıknatıs Neyi Çeker, Neden İter?",
+    simge: "🧲",
+    renk: "#c83232",
+    rehber: "miknatis", // rehberli ders metinleri: js/rehber-miknatis.js
+    parcalaAd: "3B Mıknatıs",
+    deneyAd: "Mıknatıs Atölyesi",
+    kitapSayfasi: "Sayfa 74",
+    video: {
+      youtube: "",
+      mp4: "",
+      ozet: "Mıknatısın N ve S olmak üzere iki kutbu vardır. Zıt kutuplar birbirini çeker, aynı kutuplar iter; yalnızca demir, nikel ve kobalt içeren maddeleri çeker."
+    },
+    model: "miknatis",
+    glb: "modeller/miknatis.glb",
+    oyunMesaji: "Mıknatısı ortada sen kur! Kuzey kutbundan başla, ipucundaki parçaya dokun.",
+    parcalar: {
+      kuzey: { ad: "Kuzey Kutbu (N)", ipucu: "Kırmızı renkli, üzerinde N yazan mıknatıs ucu.", aciklama: "Mıknatısın Kuzey (North) kutbudur. Çekme ve itme gücü bu uçta çok yoğundur." },
+      guney: { ad: "Güney Kutbu (S)", ipucu: "Mavi renkli, üzerinde S yazan diğer mıknatıs ucu.", aciklama: "Mıknatısın Güney (South) kutbudur. Zıt kutup olan N kutbunu çeker, başka bir S kutbunu iter." },
+      alan: { ad: "Manyetik Alan", ipucu: "Mıknatısın etrafını saran görünmez etki halkaları.", aciklama: "Mıknatısın dokunmadan etki edebildiği bölgedir. Cisimler bu alana girince itme veya çekme kuvveti hisseder." },
+      civi: { ad: "Demir Çivi", ipucu: "Mıknatısın ucuna hızla yapışan gri metal çivi.", aciklama: "Demirden yapıldığı için mıknatıs tarafından güçlüce çekilir." }
+    },
+    deney: "miknatis",
+    test: [
+      { soru: "Mıknatıs aşağıdaki maddelerden hangisini çeker?", secenekler: ["Tahta kaşık", "Demir çivi", "Plastik cetvel"], dogru: 1 },
+      { soru: "Bakır tel metal olmasına rağmen mıknatıs onu çeker mi?", secenekler: ["Evet, tüm metalleri çeker", "Hayır, mıknatıs bakırı çekmez", "Yalnızca ısınınca çeker"], dogru: 1 },
+      { soru: "İki mıknatısın N ve S kutupları yaklaştırılırsa ne olur?", secenekler: ["Birbirini çeker", "Birbirini iter", "Hareket etmez"], dogru: 0 },
+      { soru: "İki mıknatısın S ve S kutupları yaklaştırılırsa ne olur?", secenekler: ["Birbirini çeker", "Birbirini iter", "Yapışır"], dogru: 1 },
+      { soru: "Bir mıknatıs ikiye kırılırsa her parça nasıl olur?", secenekler: ["Tek kutuplu olur", "Hem N hem S kutuplu yeni bir mıknatıs olur", "Mıknatıslığını kaybeder"], dogru: 1 },
+      { soru: "Aşağıdakilerden hangisinde mıknatıs bulunur?", secenekler: ["Pusula", "Silgi", "Cam bardak"], dogru: 0 }
+    ]
+  },
+
+  gunes: {
+    sinif: "5. Sınıf Fen Bilimleri",
+    unite: "Gökyüzündeki Komşularımız ve Biz",
+    baslik: "Güneş, Dünya ve Ay: Tutulmalar",
+    simge: "🌑",
+    renk: "#1d3557",
+    rehber: "gunes", // rehberli ders metinleri: js/rehber-gunes.js
+    parcalaAd: "3B Uzay & AR",
+    deneyAd: "Tutulma Labı",
+    kitapSayfasi: "Sayfa 16",
+    video: {
+      youtube: "",
+      mp4: "",
+      ozet: "Güneş, Dünya ve Ay aynı doğrultuya geldiğinde Güneş ve Ay tutulmaları oluşur. 3B modelde ve Canlı AR'da gök cisimlerini yakından incele!"
+    },
+    model: "gunes_sistemi",
+    glb: "modeller/gunes_sistemi.glb",
+    oyunMesaji: "Güneş, Dünya ve Ay sistemini ortada sen kur! Merkezdeki yıldızla başla, ipucundaki parçaya dokun.",
+    parcalar: {
+      gunes: { ad: "Güneş", ipucu: "Sistemin merkezindeki dev, parlayan ısı ve ışık kaynağı yıldız.", aciklama: "Sistemimizin merkezindeki dev yıldızdır. Dünya'ya ısı ve ışık verir; çapı Dünya'dan yaklaşık 109 kat büyüktür." },
+      yorunge: { ad: "Yörünge Halkaları", ipucu: "Dünya'nın ve Ay'ın uzayda izlediği mavi-altın dolanma yolları.", aciklama: "Dünya Güneş etrafında 365 gün 6 saatte, Ay ise Dünya etrafında yaklaşık 27,3 günde dolanır." },
+      dunya: { ad: "Dünya", ipucu: "Üzerinde mavi okyanuslar, yeşil kıtalar ve beyaz bulutlar olan gezegenimiz.", aciklama: "Üzerinde yaşam bulunan gezegenimizdir. Kendi etrafında dönerek gece-gündüzü, Güneş etrafında dolanarak mevsimleri oluşturur." },
+      ay: { ad: "Ay (Kraterli Uydu)", ipucu: "Üzeri meteor kraterleriyle kaplı, Dünya'nın etrafında dolanan gri uydu.", aciklama: "Dünya'nın tek doğal uydusudur. Kendi ışığı yoktur, Güneş ışığını yansıtır. Güneş ile Dünya arasına girince Güneş Tutulması olur." }
+    },
+    deney: "tutulma",
+    test: [
+      { soru: "Güneş Tutulması sırasında ortada hangi gök cismi bulunur?", secenekler: ["Dünya", "Ay", "Güneş"], dogru: 1 },
+      { soru: "Ay Tutulması Ay'ın hangi evresinde gerçekleşir?", secenekler: ["Yeni Ay", "İlk Dördün", "Dolunay"], dogru: 2 },
+      { soru: "Güneş Tutulması Ay'ın hangi evresinde gerçekleşir?", secenekler: ["Yeni Ay", "Dolunay", "Son Dördün"], dogru: 0 },
+      { soru: "Ay neden geceleri parlak görünür?", secenekler: ["Kendi ışığını ürettiği için", "Güneş'ten aldığı ışığı yansıttığı için", "Atmosferi parladığı için"], dogru: 1 },
+      { soru: "Güneş tutulmasına nasıl bakılmalıdır?", secenekler: ["Çıplak gözle", "Dürbünle", "Özel filtreli tutulma gözlüğüyle"], dogru: 2 },
+      { soru: "Dünya'nın gölgesi Ay'ın üzerine düştüğünde hangi olay gerçekleşir?", secenekler: ["Ay Tutulması", "Güneş Tutulması", "Gelgit"], dogru: 0 }
+    ]
   }
 };

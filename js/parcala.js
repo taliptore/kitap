@@ -2,11 +2,28 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { GLTFExporter } from "three/addons/exporters/GLTFExporter.js";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { MODELLER } from "./modeller.js";
 import { el, oku, ilerlemeYaz, tebrik } from "./ortak.js";
 
-export function baslat(kap, dersId, ders) {
+export async function baslat(kap, dersId, ders) {
   const model = MODELLER[ders.model]();
+  if (ders.glb) {
+    try {
+      const gltf = await new GLTFLoader().loadAsync(ders.glb + new URL(import.meta.url).search);
+      for (const id of model.sira) {
+        const bulunan = gltf.scene.getObjectByName(id);
+        if (bulunan) {
+          bulunan.position.set(0, 0, 0);
+          bulunan.rotation.set(0, 0, 0);
+          model.nesneler[id] = bulunan;
+        }
+      }
+    } catch (e) {
+      console.warn("GLB yüklenemedi, yerleşik 3B model kullanılıyor:", e);
+    }
+  }
   const bilgiler = ders.parcalar;
 
   // --- Arayüz ---
@@ -21,18 +38,79 @@ export function baslat(kap, dersId, ders) {
     kaydirici, bilgiKutu);
   const oyunPanel = el("div", { class: "gizli" }, mesaj, el("div", { class: "bilgi", id: "oyun-ipucu" }));
   const modDugme = el("button", { class: "dugme", onclick: () => (oyunda ? inceleModu() : oyunModu()) }, "🎮 Birleştirme oyunu");
+  const kameraDugme = el("button", { class: "dugme ikincil", onclick: kameraToggle }, "📷 Canlı AR");
   const arDugme = el("button", { class: "dugme ikincil", onclick: arAc }, "📱 AR'da gör");
 
   kap.append(el("div", { class: "kart" },
     el("h2", {}, "Parçala, incele, birleştir"),
     sahneKutu, incelePanel, oyunPanel,
-    el("div", { class: "dugmeler", style: "margin-top:12px" }, modDugme, arDugme)));
+    el("div", { class: "dugmeler", style: "margin-top:12px" }, modDugme, kameraDugme, arDugme)));
+
+  // --- Dokunma ses/titreşim geri bildirimi ---
+  let sesCtx = null;
+  function dokunmaEfekti() {
+    try { navigator.vibrate?.(18); } catch {}
+    try {
+      sesCtx = sesCtx || new (window.AudioContext || window.webkitAudioContext)();
+      const osc = sesCtx.createOscillator(), g = sesCtx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(520, sesCtx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(880, sesCtx.currentTime + 0.07);
+      g.gain.setValueAtTime(0.08, sesCtx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, sesCtx.currentTime + 0.09);
+      osc.connect(g); g.connect(sesCtx.destination);
+      osc.start(); osc.stop(sesCtx.currentTime + 0.09);
+    } catch {}
+  }
+
+  // --- Canlı Kamera Etkileşimli AR (Android + iOS + Tablet) ---
+  let kameraAkis = null, kameraVideo = null;
+  function kameraKapat() {
+    if (kameraAkis) { kameraAkis.getTracks().forEach(t => t.stop()); kameraAkis = null; }
+    if (kameraVideo) { kameraVideo.remove(); kameraVideo = null; }
+    sahneKutu.style.background = "";
+    kameraDugme.textContent = "📷 Canlı AR";
+    ipucu.textContent = "Parmağınla çevir · iki parmakla yakınlaş · bir parçaya dokun";
+  }
+  async function kameraToggle() {
+    if (kameraAkis) { kameraKapat(); return; }
+    if (!navigator.mediaDevices?.getUserMedia) {
+      alert("Bu tarayıcıda canlı kamera erişimi desteklenmiyor.");
+      return;
+    }
+    kameraDugme.disabled = true; kameraDugme.textContent = "Kamera açılıyor…";
+    try {
+      kameraAkis = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: { ideal: "environment" } }, audio: false
+      });
+      kameraVideo = el("video", {
+        autoplay: "", playsinline: "", muted: "",
+        style: "position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;border-radius:inherit"
+      });
+      kameraVideo.srcObject = kameraAkis;
+      sahneKutu.style.background = "#000";
+      renderer.domElement.style.position = "relative";
+      renderer.domElement.style.zIndex = "1";
+      sahneKutu.prepend(kameraVideo);
+      kameraDugme.textContent = "✖ Kamerayı kapat";
+      ipucu.textContent = "📷 Canlı AR aktif: masanın üstünde dokun, parçala ve birleştir!";
+    } catch (e) {
+      kameraKapat();
+      alert("Kamera açılamadı (izin gerekli veya HTTPS ortamında deneyin): " + e.message);
+    } finally {
+      kameraDugme.disabled = false;
+    }
+  }
 
   // --- Sahne ---
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.1;
   sahneKutu.prepend(renderer.domElement);
   const scene = new THREE.Scene();
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
   const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
   scene.add(new THREE.HemisphereLight(0xffffff, 0x334466, 1.6));
   const gunes = new THREE.DirectionalLight(0xffffff, 2.2);
@@ -169,6 +247,7 @@ export function baslat(kap, dersId, ders) {
     const vur = ray.intersectObjects(kok.children, true).find(v => v.object.visible);
     if (!vur) return;
     const id = vur.object.userData.parcaId;
+    dokunmaEfekti();
     oyunda ? oyunDokun(id) : sec(id);
   });
 
@@ -209,6 +288,7 @@ export function baslat(kap, dersId, ders) {
   }
 
   return () => {
+    kameraKapat();
     calisiyor = false; ro.disconnect(); controls.dispose(); renderer.dispose();
   };
 }
