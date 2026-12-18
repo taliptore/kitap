@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DARK ARCHIVE // Belgesel Üretim Stüdyosu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <!-- Üst Kontrol Çubuğu -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-seal">DA</div>
+      <div>
+        <div class="brand-title">DARK ARCHIVE <span class="brand-divider">//</span> STÜDYO</div>
+        <div class="brand-sub">16:9 Uzun Metraj Belgesel &amp; 9:16 Shorts Huni Otomasyon Motoru</div>
+      </div>
+    </div>
+
+    <div class="status-cluster">
+      <div class="status-pill" id="pill-ffmpeg" title="FFmpeg Kurgu Motoru">
+        <span class="dot"></span>
+        <span class="pill-text">FFmpeg Kontrol Ediliyor...</span>
+      </div>
+      <div class="status-pill" id="pill-encoder" title="Donanım / Yazılım Video Kodlayıcı">
+        <span class="pill-mono" id="txt-encoder">--</span>
+      </div>
+      <div class="status-pill" id="pill-model" title="Otomatik Keşfedilen Güncel Gemini Modeli">
+        <span class="pill-mono" id="txt-active-model">gemini-3.8-flash</span>
+      </div>
+      <button class="status-pill btn-pill" id="btn-preview-bgm" title="Prosedürel Karanlık Arşiv Ambiyansını Dinle">
+        <span>♫ Ambiyans Dinle</span>
+      </button>
+      <button class="status-pill btn-pill" id="btn-toggle-apikey" title="Google Girişi &amp; Otomatik Gemini Bağlantısı">
+        <span class="dot" id="dot-apikey"></span>
+        <span id="txt-apikey">Google Bağlantısı</span>
+      </button>
+      <button class="btn-outline-sm" id="btn-selftest" title="API anahtarı olmadan 3 katmanlı FFmpeg motorunu test et">
+        ⚙ FFmpeg Testi
+      </button>
+    </div>
+  </header>
+
+  <audio id="bgm-preview-audio" preload="none"></audio>
+
+  <!-- Google Girişi & Otomatik API Bağlantı Paneli -->
+  <section class="apikey-banner hidden" id="apikey-drawer">
+    <div class="apikey-inner-grid">
+      <div class="auth-col">
+        <span class="panel-kicker">1. GOOGLE HESABI İLE OTOMATİK BAĞLANTI</span>
+        <p class="auth-desc">
+          Google hesabınızla giriş yaparak Gemini API anahtarınızı ve hesabınızdaki en güncel modeli (<code>gemini-3.8-flash</code>) otomatik tanımlayın.
+        </p>
+        <div class="google-btn-row">
+          <!-- Sıfır kurulum gerektiren AI Studio + Otomatik Pano Yakalayıcı -->
+          <button type="button" class="btn-google" id="btn-aistudio-auto">
+            <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+            <span>Google AI Studio'dan Otomatik Al</span>
+          </button>
+
+          <!-- Resmi Google OAuth 2.0 Akışı -->
+          <button type="button" class="btn-google-dark" id="btn-google-oauth">
+            <svg width="16" height="16" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+            <span>Google ile Giriş Yap (OAuth 2.0)</span>
+          </button>
+
+          <button type="button" class="btn-outline-sm" id="btn-adc-detect" title="Bilgisayardaki Google Cloud / ADC oturumunu algıla">
+            Yerel Google Oturumunu Algıla
+          </button>
+        </div>
+        <div id="auto-capture-hint" class="capture-hint hidden">
+          ● Otomatik Yakalama Aktif: Açılan Google AI Studio sayfasında Google ile giriş yapıp anahtarı kopyaladığınız anda bu pencereye döndüğünüzde anahtarınız <strong>otomatik algılanıp kaydedilecektir</strong>.
+        </div>
+      </div>
+
+      <div class="auth-col">
+        <span class="panel-kicker">2. MEVCUT ANAHTARI YAPIŞTIR (ANINDA OTOMATİK TANIR)</span>
+        <p class="auth-desc">
+          Anahtarınızı yapıştırdığınız anda güncel modeller (<code>gemini-3.8-flash</code>) otomatik taranır ve kaydedilir.
+        </p>
+        <div class="apikey-form">
+          <input type="password" id="input-apikey" placeholder="AIzaSy... (Yapıştırdığınız an otomatik kaydedilir)" autocomplete="off" />
+          <button class="btn-brass" id="btn-save-apikey">Doğrula ve Kaydet</button>
+        </div>
+        <div id="connected-account-bar" class="connected-bar hidden"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ana Çalışma Düzeni -->
+  <main class="workspace">
+    <!-- Sol Sütun: Üretim Komuta Masası & Arşiv Dosyaları -->
+    <aside class="sidebar">
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-kicker">YENİ DOSYA AÇ</span>
+          <h2>Belgesel Üretim Emri</h2>
+        </div>
+
+        <label class="field-label" for="input-topic">Araştırma / Gizem Konusu</label>
+        <textarea
+          id="input-topic"
+          rows="3"
+          placeholder="Örn: 1954 Ankara Yeraltı Haritası ve Mühürlenen Sığınak Arşivi"
+        >1954 Ankara Yeraltı Haritası ve Kayıp Arşiv Dosyası</textarea>
+
+        <div class="topic-chips">
+          <span class="chip-hint">Hazır Konu Fikirleri:</span>
+          <button type="button" class="chip" data-topic="1954 Ankara Yeraltı Haritası ve Kayıp Arşiv Dosyası">1954 Ankara Haritası</button>
+          <button type="button" class="chip" data-topic="1929 Topkapı Harita Dairesi ve Piri Reis Notlarındaki Kayıp Sayfa">Piri Reis Kayıp Sayfa</button>
+          <button type="button" class="chip" data-topic="1961 Karaköy Limanına Gece Yarısı Demirleyen Mürettebatsız Şilep">1961 Karaköy Hayalet Şilep</button>
+          <button type="button" class="chip" data-topic="1947 Uludağ Meteoroloji İstasyonunun Kapanan Son Telsiz Kaydı">1947 Uludağ Telsiz Kaydı</button>
+        </div>
+
+        <div class="form-grid">
+          <div>
+            <label class="field-label" for="select-preset">Bölüm Ölçeği</label>
+            <select id="select-preset">
+              <option value="full">Tam Belgesel (8-10 Dk • 4 Perde • ~52 Sahne)</option>
+              <option value="standard">Standart Bölüm (4-5 Dk • 4 Perde • ~28 Sahne)</option>
+              <option value="quick">Hızlı Pilot (1.5-2 Dk • 2 Perde • ~8 Sahne)</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="field-label" for="select-mode">Çalışma Akışı</label>
+            <select id="select-mode">
+              <option value="full_pipeline">Tam Otomatik (Senaryo + Ses + Görsel + MP4)</option>
+              <option value="script_only">Önce Senaryoyu Üret (İncele &amp; Düzenle)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div>
+            <label class="field-label" for="select-gemini-model">Gemini Modeli</label>
+            <select id="select-gemini-model">
+              <option value="auto">Otomatik En Güncel (gemini-3.8-flash)</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="field-label" for="select-voice">Dış Ses (Edge-TTS)</label>
+            <select id="select-voice">
+              <option value="tr-TR-AhmetNeural">Ahmet Neural (Tok Belgesel)</option>
+              <option value="tr-TR-EmelNeural">Emel Neural (Anlatıcı)</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="field-label" for="input-bgm-vol">Arka Plan Ambiyans Seviyesi: <span id="lbl-bgm-vol">16%</span></label>
+          <input type="range" id="input-bgm-vol" min="0" max="40" value="16" />
+        </div>
+
+        <label class="checkbox-row">
+          <input type="checkbox" id="chk-nvenc" checked />
+          <span>Donanım hızlandırmalı kodlama (NVIDIA NVENC varsa kullan)</span>
+        </label>
+
+        <button class="btn-brass btn-block" id="btn-start-production">
+          ▶ BELGESEL ÜRETİMİNİ BAŞLAT
+        </button>
+      </div>
+
+      <!-- Üretilmiş Arşiv Projeleri Listesi -->
+      <div class="panel projects-panel">
+        <div class="panel-header row-between">
+          <div>
+            <span class="panel-kicker">ARŞİV KUTULARI</span>
+            <h2>Projeler</h2>
+          </div>
+          <button class="btn-icon" id="btn-refresh-projects" title="Listeyi Yenile">↻</button>
+        </div>
+        <div id="projects-list" class="projects-list">
+          <div class="empty-muted">Henüz üretilmiş bir arşiv dosyası yok.</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Sağ Ana Sahne -->
+    <section class="stage">
+      <!-- Canlı Üretim Telemetrisi -->
+      <div class="panel telemetry-panel hidden" id="telemetry-panel">
+        <div class="telemetry-top">
+          <div>
+            <span class="panel-kicker" id="job-kicker">CANLI BORU HATTI</span>
+            <h3 id="job-title">Üretim Hazırlanıyor...</h3>
+          </div>
+          <div class="telemetry-pct" id="job-pct">0%</div>
+        </div>
+
+        <div class="progress-track">
+          <div class="progress-fill" id="job-bar" style="width: 0%"></div>
+        </div>
+
+        <div class="stage-steps" id="stage-steps">
+          <div class="step-item" data-step="script">1. 4-Perde Senaryo</div>
+          <div class="step-item" data-step="assets">2. TTS &amp; 16:9 Flux</div>
+          <div class="step-item" data-step="render">3. FFmpeg Sahne Kurgu</div>
+          <div class="step-item" data-step="mastering">4. Sidechain &amp; -14 LUFS</div>
+          <div class="step-item" data-step="shorts">5. 9:16 Shorts Hunisi</div>
+        </div>
+
+        <div class="log-console" id="job-logs"></div>
+      </div>
+
+      <!-- Boş Durum Karşılama Ekranı -->
+      <div class="panel hero-empty" id="empty-stage">
+        <div class="hero-badge">DARK ARCHIVE // MİMARİ v2.1</div>
+        <h1>8–10 Dakikalık 16:9 Sinematik Belgesel &amp; Shorts Hunisi</h1>
+        <p>
+          Tek bir araştırma konusundan 4 perdeli uzun metraj senaryo, milisaniye kilitli Türkçe seslendirme,
+          1920×1080 arşiv görselleri, sarsıntısız 4K <code>zoompan</code> kamera hareketleri, otomatik konuşma altı
+          müzik kısma (<code>sidechaincompress</code>), <code>-14 LUFS</code> YouTube ses standardı ve dikey Shorts
+          keşfet kesiti üretir.
+        </p>
+        <div class="arch-cards">
+          <div class="arch-card">
+            <span class="arch-num">AŞAMA 01</span>
+            <h4>Otomatik Gemini 3.8 Motoru</h4>
+            <p>Hesabınızdaki aktif modelleri (<code>gemini-3.8-flash</code> vb.) otomatik algılar ve 4 perdeli ~1.300 kelimelik senaryo yazar.</p>
+          </div>
+          <div class="arch-card">
+            <span class="arch-num">AŞAMA 02</span>
+            <h4>Edge-TTS &amp; 16:9 Flux</h4>
+            <p>Her sahnenin gerçek ses süresi <code>ffprobe</code> ile ölçülür; sahne süresi sese milimetrik kilitlenir.</p>
+          </div>
+          <div class="arch-card">
+            <span class="arch-num">AŞAMA 03</span>
+            <h4>3-Katmanlı FFmpeg Render</h4>
+            <p>NVIDIA NVENC hızlandırmalı bölüm birleştirme, YouTube mid-roll reklam noktaları ve 9:16 Shorts çıktısı.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Seçili Proje İnceleme & İzleme Alanı -->
+      <div class="project-view hidden" id="project-view">
+        <div class="project-banner">
+          <div>
+            <div class="project-meta-top">
+              <span class="mono-tag" id="proj-id-badge">da_project</span>
+              <span class="mono-tag" id="proj-stats-badge">0 sahne • 0 kelime</span>
+            </div>
+            <h1 id="proj-title">Proje Başlığı</h1>
+            <p id="proj-summary" class="proj-summary"></p>
+          </div>
+          <div class="project-actions">
+            <button class="btn-brass" id="btn-render-project">🎬 Varlıkları Üret &amp; Videoyu Render Et</button>
+          </div>
+        </div>
+
+        <div class="tabs">
+          <button class="tab active" data-tab="tab-screening">🎬 İzleme Odası &amp; YouTube Paketi</button>
+          <button class="tab" data-tab="tab-storyboard">🗂 4-Perde Senaryo &amp; Sahne Panosu</button>
+        </div>
+
+        <!-- SEKME 1: İzleme Odası -->
+        <div class="tab-pane active" id="tab-screening">
+          <div id="no-video-callout" class="callout-box hidden">
+            <div>
+              <strong>Bu projenin senaryosu hazır, video kurgusu henüz oluşturulmadı.</strong>
+              <p>Sahneleri "4-Perde Senaryo &amp; Sahne Panosu" sekmesinden inceleyebilir veya sağ üstteki <em>Varlıkları Üret &amp; Videoyu Render Et</em> düğmesiyle MP4 üretimini başlatabilirsiniz.</p>
+            </div>
+          </div>
+
+          <div class="players-grid" id="players-grid">
+            <div class="panel player-card">
+              <div class="card-head">
+                <div>
+                  <span class="panel-kicker">ANA YAYIN ÇIKTISI (1920×1080 • 16:9)</span>
+                  <h3>Master Belgesel</h3>
+                </div>
+                <a id="dl-master" class="btn-outline-sm" href="#" download>⬇ MP4 İndir</a>
+              </div>
+              <video id="video-master" controls preload="metadata" class="video-16x9"></video>
+            </div>
+
+            <div class="panel player-card shorts-card">
+              <div class="card-head">
+                <div>
+                  <span class="panel-kicker">KEŞFET HUNİSİ (1080×1920 • 9:16)</span>
+                  <h3>Shorts Kesiti</h3>
+                </div>
+                <a id="dl-shorts" class="btn-outline-sm" href="#" download>⬇ Shorts İndir</a>
+              </div>
+              <video id="video-shorts" controls preload="metadata" class="video-9x16"></video>
+            </div>
+          </div>
+
+          <!-- YouTube Studio Yayın Manifestosu -->
+          <div class="panel manifest-panel" id="manifest-panel">
+            <div class="card-head">
+              <div>
+                <span class="panel-kicker">YOUTUBE STUDIO YAYIN PAKETİ</span>
+                <h3>Zaman Damgaları &amp; Mid-Roll Reklam Noktaları</h3>
+              </div>
+              <button class="btn-outline-sm" id="btn-copy-chapters">📋 Zaman Damgalarını Kopyala</button>
+            </div>
+
+            <div class="manifest-grid">
+              <div>
+                <label class="field-label">YouTube Açıklama Bölümleri (Chapters)</label>
+                <pre class="mono-box" id="txt-yt-chapters">00:00 Giriş</pre>
+              </div>
+              <div>
+                <label class="field-label">Önerilen Doğal Mid-Roll Reklam Molaları</label>
+                <div id="midroll-badges" class="midroll-list"></div>
+
+                <label class="field-label" style="margin-top:14px;">YouTube Studio Yükleme Kontrol Listesi</label>
+                <ul class="checklist">
+                  <li>✓ Çocuklara Özel Mi: <strong>Hayır</strong></li>
+                  <li>✓ Değiştirilmiş / Sentetik İçerik Bildirimi: <strong>Evet</strong></li>
+                  <li>✓ Shorts "İlgili Video" Bağlantısı: <strong>16:9 Master Belgesel'e bağla</strong></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SEKME 2: 4-Perde Senaryo ve Sahne Panosu -->
+        <div class="tab-pane" id="tab-storyboard">
+          <div id="storyboard-container" class="storyboard-container"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Google OAuth 2.0 İstemci Kurulum Modalı -->
+  <div class="modal-backdrop hidden" id="oauth-setup-modal">
+    <div class="modal-card">
+      <div class="card-head">
+        <div>
+          <span class="panel-kicker">GOOGLE OAUTH 2.0 KURULUMU</span>
+          <h3>Google ile Giriş Yapılandırması</h3>
+        </div>
+        <button class="btn-icon" id="btn-close-oauth-modal">✕</button>
+      </div>
+      <p class="auth-desc" style="margin-bottom:10px;">
+        Google'ın yerel uygulamalarda resmi <strong>Google ile Giriş Yap</strong> penceresini açması için Google Cloud Console'dan aldığınız <code>client_secret.json</code> içeriğini aşağıya yapıştırın (veya dosya seçin).<br/>
+        <strong>Yetkili Yönlendirme URI'si (Redirect URI):</strong> <code id="lbl-redirect-uri">http://127.0.0.1:8080/api/auth/google/callback</code>
+      </p>
+      <div style="display:flex; gap:8px; margin-bottom:10px;">
+        <a href="https://console.cloud.google.com/apis/credentials/oauthclient" target="_blank" rel="noopener" class="btn-outline-sm">↗ Google Cloud OAuth Oluştur</a>
+        <label class="btn-outline-sm" style="cursor:pointer;">
+          📂 JSON Dosyası Yükle
+          <input type="file" id="file-oauth-json" accept=".json" class="hidden" />
+        </label>
+      </div>
+
+      <label class="field-label">client_secret.json İçeriği (veya Client ID / Secret)</label>
+      <textarea id="input-oauth-json" rows="4" placeholder='{"web":{"client_id":"...apps.googleusercontent.com","client_secret":"..."}}'></textarea>
+
+      <div class="form-grid">
+        <div>
+          <label class="field-label">Veya Doğrudan Client ID</label>
+          <input type="text" id="input-oauth-cid" placeholder="123456...apps.googleusercontent.com" />
+        </div>
+        <div>
+          <label class="field-label">Client Secret</label>
+          <input type="password" id="input-oauth-csec" placeholder="GOCSPX-..." />
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn-outline-sm" id="btn-cancel-oauth-modal">İptal</button>
+        <button class="btn-brass" id="btn-save-oauth-and-login">Kaydet ve Google ile Giriş Yap</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sahne Düzenleme Modalı -->
+  <div class="modal-backdrop hidden" id="scene-modal">
+    <div class="modal-card">
+      <div class="card-head">
+        <div>
+          <span class="panel-kicker" id="modal-scene-kicker">BÖLÜM 1 // SAHNE 1</span>
+          <h3>Sahne Düzenleyici</h3>
+        </div>
+        <button class="btn-icon" id="btn-close-modal">✕</button>
+      </div>
+
+      <label class="field-label">Türkçe Dış Seslendirme Metni (TTS)</label>
+      <textarea id="edit-tts-text" rows="3"></textarea>
+
+      <div class="form-grid">
+        <div>
+          <label class="field-label">Sol Alt Arşiv Damgası</label>
+          <input type="text" id="edit-stamp" placeholder="ANKARA // KASIM 1954" />
+        </div>
+        <div>
+          <label class="field-label">FFmpeg Kamera Hareketi</label>
+          <select id="edit-camera">
+            <option value="zoom_in_slow">zoom_in_slow (Yavaş Yakınlaşma)</option>
+            <option value="zoom_out_reveal">zoom_out_reveal (Genişleyen Açılış)</option>
+            <option value="pan_left_to_right">pan_left_to_right (Soldan Sağa Pan)</option>
+            <option value="pan_right_to_left">pan_right_to_left (Sağdan Sola Pan)</option>
+            <option value="zoom_upper_focus">zoom_upper_focus (Üst Odak Yakınlaşma)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <div>
+          <label class="field-label">Sahne Ses Efekti (SFX)</label>
+          <select id="edit-sfx">
+            <option value="none">none (Yok)</option>
+            <option value="paper_dossier_slide">paper_dossier_slide (Dosya Sürtünmesi)</option>
+            <option value="typewriter_stamp">typewriter_stamp (Daktilo / Mühür)</option>
+            <option value="reel_projector_click">reel_projector_click (16mm Projektör)</option>
+            <option value="deep_sub_boom">deep_sub_boom (Derin Alt Frekans Vurgu)</option>
+            <option value="radio_static_burst">radio_static_burst (Kısa Dalga Parazit)</option>
+            <option value="camera_shutter_vintage">camera_shutter_vintage (Arşiv Deklanşör)</option>
+          </select>
+        </div>
+        <div class="regen-checks">
+          <label class="checkbox-row">
+            <input type="checkbox" id="chk-regen-audio" />
+            <span>Sesi yeniden sentezle</span>
+          </label>
+          <label class="checkbox-row">
+            <input type="checkbox" id="chk-regen-image" />
+            <span>16:9 görseli yeniden üret</span>
+          </label>
+        </div>
+      </div>
+
+      <label class="field-label">16:9 Görsel Üretim Komutu (İngilizce Flux Prompt)</label>
+      <textarea id="edit-img-prompt" rows="3"></textarea>
+
+      <div class="modal-footer">
+        <button class="btn-outline-sm" id="btn-cancel-modal">İptal</button>
+        <button class="btn-brass" id="btn-save-scene">Kaydet ve Güncelle</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

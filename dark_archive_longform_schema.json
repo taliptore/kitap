@@ -1,0 +1,204 @@
+{
+  "schema_version": "2.0.0",
+  "ai_studio_system_instructions": {
+    "stage_1_blueprint_instruction": "Sen 'Dark Archive' adlı araştırmacı tarih, gizem ve kayıp arşiv belgeselleri üreten kıdemli bir belgesel yönetmeni ve baş senaristsin.\n\nGÖREVİN:\nVerilen konuyu toplam 8 ila 10 dakika (480-600 saniye, toplam ~1.200-1.360 Türkçe kelime) sürecek, izleyiciyi son saniyeye kadar ekranda tutan 4 Perdeli (4-Act) sinematik bir belgesel iskeletine dönüştürmek.\n\nKURALLAR:\n1. project_id alanı yalnızca küçük İngilizce harf, rakam ve alt çizgi içermelidir (ör. 'da_1954_ankara_arsivi'). Boşluk, Türkçe karakter veya noktalama işareti KULLANMA.\n2. Belgesel tam olarak 4 bölümden (act_number: 1, 2, 3, 4) oluşmalıdır:\n   - Bölüm 1 (Kanca & Mühürlü Dosya): Olayın en çarpıcı anomalisiyle doğrudan konuya gir, 'Merhaba arkadaşlar' gibi klişe girişler ASLA kullanma. Hedef: 125-145 saniye, 300-340 kelime. place_mid_roll_after_act: true.\n   - Bölüm 2 (İzler, Belgeler ve Kronoloji): Tarihsel arka planı, tanık ifadelerini, haritaları veya resmi kayıtları derinleştir. Hedef: 125-150 saniye, 300-340 kelime. place_mid_roll_after_act: true.\n   - Bölüm 3 (Kırılma Noktası ve Çelişkiler): Resmi anlatıdaki boşlukları, kaybolan kanıtları ve en yüksek gerilim noktasını işle. Hedef: 125-150 saniye, 300-340 kelime. place_mid_roll_after_act: true.\n   - Bölüm 4 (Karanlıkta Kalan Sonuç ve Miras): Tüm parçaları birleştir, çözülmemiş son soruyu bırak ve kalıcı bir etkiyle kapat. Hedef: 115-140 saniye, 280-320 kelime. place_mid_roll_after_act: false.\n3. production_anchors içindeki style_anchor ve era_subject_anchor alanlarını İNGİLİZCE olarak yaz. style_anchor; karanlık arşiv belgeseli estetiğini (35mm archival film grain, chiaroscuro lighting, desaturated cold slate and muted sepia tones, photorealistic cinematic 16:9 documentary still) sabitlemelidir.\n4. narrator_voice varsayılan olarak 'tr-TR-AhmetNeural' olmalıdır.",
+    "stage_2_chapter_scenes_instruction": "Sen 'Dark Archive' belgesel serisinin sahne yönetmeni ve metin yazarısın.\n\nGÖREVİN:\nSana verilen bölüm (Act) hedeflerine ve önceki bölüm bağlamına sadık kalarak, bu bölüm için 12 ila 15 adet kesintisiz akışa sahip sahne (scenes) üretmek.\n\nKRİTİK KURALLAR:\n1. SÜRE VE KELİME DENGESİ: Bölüm boyunca toplam 300-350 Türkçe kelimeye ulaşmak için HER SAHNENİN tts_text alanı 22 ila 28 kelimelik akıcı, edebi, soğukkanlı ve merak uyandıran Türkçe dış ses metninden oluşmalıdır. Çok kısa (5-10 kelimelik) sahneler YAZMA.\n2. ANLATIM DİLİ: Abartılı YouTuber dili yerine ciddi, arşivci, soğukkanlı araştırmacı gazeteci üslubu kullan. Rakamları ve yılları seslendirmede doğal okunacak şekilde açık ve net yaz.\n3. GÖRSEL PROMPT (image_prompt_16_9): Tamamen İNGİLİZCE yazılmalıdır. Verilen 'Zorunlu Görsel Stil Çapası' ve 'Zorunlu Dönem ve Konu Çapası' ifadelerini sahnenin somut kompozisyonuyla birleştir. Görsel içinde yazı/metin olmamalıdır; geniş açı 16:9 sinematik kompozisyon betimle.\n4. KAMERA HAREKETİ ÇEŞİTLİLİĞİ: Ardışık iki sahnede aynı ffmpeg_camera_preset değerini tekrarlama; sahnenin duygusuna göre zoom_in_slow, zoom_out_reveal, pan_left_to_right, pan_right_to_left ve zoom_upper_focus arasında dengeli geçiş yap.\n5. ARŞİV DAMGASI (archival_stamp_tr): Sahnelerin yaklaşık yarısında sol alt köşede belirecek kısa, büyük harfli Türkçe yer/tarih/dosya damgası ver (ör. 'ANKARA // KASIM 1954', 'DOSYA NO: 44-B // GİZLİ'). Diğer sahnelerde boş string ('') bırak. Köşeli parantez veya noktalı virgül KULLANMA.\n6. SES EFEKTİ (sfx_cue): Yalnızca atmosferi güçlendirecek kritik geçiş sahnelerinde uygun efekti seç, diğer sahnelerde 'none' kullan.\n7. TTS HIZ VE TON: tts_rate için '-4%', '-5%' veya '-3%'; tts_pitch için '-3Hz', '-4Hz' veya '-2Hz' formatını (başında + veya - işaretiyle) kullan."
+  },
+  "stage_1_blueprint_response_schema": {
+    "type": "OBJECT",
+    "properties": {
+      "project_id": {
+        "type": "STRING",
+        "description": "Dosya sistemine uygun benzersiz proje kimliği, örn: da_1954_ankara_arsivi"
+      },
+      "episode_title_tr": {
+        "type": "STRING",
+        "description": "YouTube için yüksek tıklama oranlı, merak uyandıran Türkçe belgesel başlığı"
+      },
+      "youtube_summary_tr": {
+        "type": "STRING",
+        "description": "YouTube video açıklaması için 2-3 cümlelik etkileyici Türkçe özet"
+      },
+      "core_topic": {
+        "type": "STRING",
+        "description": "Belgeselin odaklandığı ana tarihsel veya araştırmacı gizem konusu"
+      },
+      "production_anchors": {
+        "type": "OBJECT",
+        "properties": {
+          "style_anchor": {
+            "type": "STRING",
+            "description": "Tüm sahnelerde görsel bütünlüğü koruyan İngilizce sinematik stil çapası"
+          },
+          "era_subject_anchor": {
+            "type": "STRING",
+            "description": "Dönem mimarisi, kıyafet, atmosfer ve mekan bütünlüğünü sağlayan İngilizce konu çapası"
+          },
+          "narrator_voice": {
+            "type": "STRING",
+            "description": "Edge-TTS ses modeli adı, varsayılan tr-TR-AhmetNeural"
+          },
+          "seed": {
+            "type": "INTEGER",
+            "description": "Görsel tutarlılık için 8 haneli sabit tam sayı tohum değeri"
+          },
+          "negative_prompt": {
+            "type": "STRING",
+            "description": "Görsel üretimde istenmeyen unsurları engelleyen İngilizce negatif prompt"
+          }
+        },
+        "required": [
+          "style_anchor",
+          "era_subject_anchor",
+          "narrator_voice",
+          "seed",
+          "negative_prompt"
+        ]
+      },
+      "acts": {
+        "type": "ARRAY",
+        "description": "4 perdeli belgesel bölüm listesi",
+        "items": {
+          "type": "OBJECT",
+          "properties": {
+            "act_number": {
+              "type": "INTEGER",
+              "description": "Perde numarası (1, 2, 3 veya 4)"
+            },
+            "chapter_title_tr": {
+              "type": "STRING",
+              "description": "Bölüm kartında ve YouTube zaman damgasında görünecek Türkçe başlık"
+            },
+            "narrative_goal": {
+              "type": "STRING",
+              "description": "Bu perdede işlenecek somut kanıtlar, olay örgüsü ve anlatı hedefi"
+            },
+            "open_loop_cliffhanger": {
+              "type": "STRING",
+              "description": "İzleyiciyi bir sonraki perdeye bağlayan merak kancası"
+            },
+            "target_duration_sec": {
+              "type": "INTEGER",
+              "description": "Hedeflenen bölüm süresi (saniye cinsinden, örn. 135)"
+            },
+            "target_word_count": {
+              "type": "INTEGER",
+              "description": "Hedeflenen Türkçe kelime sayısı (örn. 320)"
+            },
+            "place_mid_roll_after_act": {
+              "type": "BOOLEAN",
+              "description": "Bu perde sonunda doğal YouTube mid-roll reklam molası verilip verilmeyeceği"
+            }
+          },
+          "required": [
+            "act_number",
+            "chapter_title_tr",
+            "narrative_goal",
+            "open_loop_cliffhanger",
+            "target_duration_sec",
+            "target_word_count",
+            "place_mid_roll_after_act"
+          ]
+        }
+      }
+    },
+    "required": [
+      "project_id",
+      "episode_title_tr",
+      "youtube_summary_tr",
+      "core_topic",
+      "production_anchors",
+      "acts"
+    ]
+  },
+  "stage_2_chapter_scenes_response_schema": {
+    "type": "OBJECT",
+    "properties": {
+      "act_number": {
+        "type": "INTEGER",
+        "description": "Mevcut perde numarası"
+      },
+      "chapter_title_tr": {
+        "type": "STRING",
+        "description": "Bölümün Türkçe başlığı"
+      },
+      "chapter_summary_for_next_act": {
+        "type": "STRING",
+        "description": "Sonraki perdenin tekrara düşmeden devam etmesini sağlayacak 2-3 cümlelik özet"
+      },
+      "scenes": {
+        "type": "ARRAY",
+        "description": "Bu perdeyi oluşturan 12-15 adet sıralı belgesel sahnesi",
+        "items": {
+          "type": "OBJECT",
+          "properties": {
+            "scene_index": {
+              "type": "INTEGER",
+              "description": "Perde içi 1'den başlayan sıralı sahne numarası"
+            },
+            "tts_text": {
+              "type": "STRING",
+              "description": "22-28 kelimelik Türkçe belgesel dış seslendirme metni"
+            },
+            "tts_rate": {
+              "type": "STRING",
+              "description": "Edge-TTS konuşma hızı, örn. -4%"
+            },
+            "tts_pitch": {
+              "type": "STRING",
+              "description": "Edge-TTS ses tonu, örn. -3Hz"
+            },
+            "image_prompt_16_9": {
+              "type": "STRING",
+              "description": "Stil ve dönem çapalarını içeren detaylı İngilizce 16:9 sinematik görsel üretim komutu"
+            },
+            "archival_stamp_tr": {
+              "type": "STRING",
+              "description": "Sol alt köşede belirecek kısa Türkçe arşiv damgası veya boş string"
+            },
+            "ffmpeg_camera_preset": {
+              "type": "STRING",
+              "enum": [
+                "zoom_in_slow",
+                "zoom_out_reveal",
+                "pan_left_to_right",
+                "pan_right_to_left",
+                "zoom_upper_focus"
+              ],
+              "description": "16:9 sarsıntısız kamera hareketi ön ayarı"
+            },
+            "sfx_cue": {
+              "type": "STRING",
+              "enum": [
+                "none",
+                "paper_dossier_slide",
+                "typewriter_stamp",
+                "reel_projector_click",
+                "deep_sub_boom",
+                "radio_static_burst",
+                "camera_shutter_vintage"
+              ],
+              "description": "Sahne başlangıcında duyulacak hafif atmosferik ses efekti"
+            }
+          },
+          "required": [
+            "scene_index",
+            "tts_text",
+            "tts_rate",
+            "tts_pitch",
+            "image_prompt_16_9",
+            "archival_stamp_tr",
+            "ffmpeg_camera_preset",
+            "sfx_cue"
+          ]
+        }
+      }
+    },
+    "required": [
+      "act_number",
+      "chapter_title_tr",
+      "chapter_summary_for_next_act",
+      "scenes"
+    ]
+  }
+}

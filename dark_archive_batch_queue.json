@@ -1,0 +1,196 @@
+{
+  "queue_name": "Dark Archive — İlk 5 Belgesel Gece Üretim Kuyruğu",
+  "created_at": "2026-11-16",
+  "runner_settings": {
+    "cooldown_between_episodes_sec": 25,
+    "max_retries_per_step": 6,
+    "initial_backoff_sec": 15,
+    "cleanup_intermediate_clips": true,
+    "min_free_disk_gb": 4.0,
+    "thumbnail_resolution": [1280, 720],
+    "thumbnail_max_bytes": 2000000
+  },
+  "episodes": [
+    {
+      "queue_id": "ep_01_1914_ayastefanos_bobin",
+      "priority": 1,
+      "topic": "14 Kasım 1914 Ayastefanos Rus Abidesi Yıkımı ve Kayıp İlk Film Bobini",
+      "verified_archival_facts": "18 Aralık 1898'de İstanbul Kalitarya'da (Şenlikköy) açılan Rus mezar-kilise anıtı, 14 Kasım 1914'te yıkılırken Fuat Uzkınay tarafından kayda alındı. Aralık 1914'te Sirkeci Ali Efendi Sineması'nda Moskof Heykelinin Tahribi adıyla dört gün gösterildi; son kopyasının 1941 civarında kaybolduğu düşünülüyor ve bugün hiçbir arşivde tek bir film karesi bulunmuyor.",
+      "reference_sources": [
+        "https://tr.wikipedia.org/wiki/Ayastefanos_Rus_Abidesi",
+        "https://en.wikipedia.org/wiki/Demolition_of_the_Monument_at_San_Stefano"
+      ],
+      "pinned_comment_tr": "Sizce 1914'te çekilen bu ilk film bobini 1941'den sonra bir depoda çürüyüp yok mu oldu, yoksa o gün kamerada hiç banyo edilememiş boş bir şerit mi vardı? Görüşünüzü aşağıya yazın.",
+      "ab_thumbnails": [
+        {
+          "variant": "A",
+          "angle": "Merak_Boslugu",
+          "youtube_title_tr": "Türk Sinemasının İlk Filmi Neden Hiçbir Arşivde Yok?",
+          "overlay_text_tr": "KAYIP BOBİN 1914",
+          "accent_hex": "#D4AF37",
+          "flux_prompt_16_9": "Dark archival 1914 photograph aesthetic, rusty empty 35mm nitrate film canister open on an oak desk beside a faded sepia postcard of a Russian Orthodox monument tower in smoke, dramatic tungsten spotlight, high contrast 16:9 YouTube thumbnail composition, clean composition, text-free, no labels, no watermarks"
+        },
+        {
+          "variant": "B",
+          "angle": "Karsit_Gorus",
+          "youtube_title_tr": "Çekildiği Söylenen Ama Kimsenin Görmediği O Kayıt",
+          "overlay_text_tr": "4 GÜN SONRA SİLİNDİ",
+          "accent_hex": "#E03E3E",
+          "flux_prompt_16_9": "Split composition 16:9 cinematic dark documentary thumbnail, left side antique hand-cranked 1914 wooden cinema camera in rain, right side dark empty archive vault shelf with a glowing red wax seal, moody chiaroscuro shadows, clean composition, text-free, no labels, no watermarks"
+        },
+        {
+          "variant": "C",
+          "angle": "Ekstrem_Sonuc",
+          "youtube_title_tr": "14 Kasım 1914: İstanbul'da Yıkılan Anıtın Hayalet Kaydı",
+          "overlay_text_tr": "SON KOPYA NEREDE?",
+          "accent_hex": "#F59E0B",
+          "flux_prompt_16_9": "Extreme close-up of gloved archivist hands holding a burned transparent 35mm film strip reflecting a collapsing stone bell tower in 1914 Constantinople, cold desaturated blue and amber contrast, 16:9 widescreen, clean composition, text-free, no labels, no watermarks"
+        }
+      ]
+    },
+    {
+      "queue_id": "ep_02_1955_mv_joyita",
+      "priority": 2,
+      "topic": "1955 MV Joyita Vakası: Saat 10:25'te Duran Batmayan Gemide Kaybolan 25 Kişi",
+      "verified_archival_facts": "Ekim 1955'te Güney Pasifik'te 25 yolcu ve mürettebatla kaybolan MV Joyita beş hafta sonra yarı yatık halde boş bulundu. Mantar kaplı gövdesi nedeniyle batması neredeyse imkansızken jeneratöre bağlı elektrikli saatler 10:25'te durmuştu, güvertede neşter ve kan lekeli dört sargı bezi içeren bir doktor çantası kalmış, seyir defteri ve can salları kaybolmuştu.",
+      "reference_sources": [
+        "https://en.wikipedia.org/wiki/MV_Joyita"
+      ],
+      "pinned_comment_tr": "Batması imkansız olan bir gemiyi gece 22:25'te açık okyanusta terk ettiren şey sizce neydi: güvertedeki kanlı sargı bezleriyle bağlantılı bir olay mı, yoksa yanlış telsiz sinyali paniği mi?",
+      "ab_thumbnails": [
+        {
+          "variant": "A",
+          "angle": "Merak_Boslugu",
+          "youtube_title_tr": "Batmayan Gemiyi Gece Yarısı Neden Terk Ettiler?",
+          "overlay_text_tr": "25 KİŞİ YOK",
+          "accent_hex": "#E03E3E",
+          "flux_prompt_16_9": "1955 wooden merchant vessel listing heavily to port side in dark moonlit Pacific Ocean, eerie warm cabin lights still glowing inside empty wheelhouse, stormy nocturnal atmosphere, high contrast cinematic 16:9 thumbnail, clean composition, text-free, no labels, no watermarks"
+        },
+        {
+          "variant": "B",
+          "angle": "Celiski_Uyari",
+          "youtube_title_tr": "Güvertede Tek Bir Çanta Kaldı, Mürettebat Sır Oldu",
+          "overlay_text_tr": "SAAT 10:25'TE DURDU",
+          "accent_hex": "#D4AF37",
+          "flux_prompt_16_9": "Split focal 16:9 dark mystery thumbnail, foreground vintage brass ship electric clock hands stopped on wet wooden deck beside a weathered leather medical bag, misty empty ocean horizon in background, dramatic rim lighting, clean composition, text-free, no labels, no watermarks"
+        },
+        {
+          "variant": "C",
+          "angle": "Ekstrem_Sonuc",
+          "youtube_title_tr": "5 Hafta Başıboş Sürüklendi: Pasifik'in En Tuhaf Gemisi",
+          "overlay_text_tr": "BATMASI İMKANSIZDI",
+          "accent_hex": "#38BDF8",
+          "flux_prompt_16_9": "Low angle dramatic shot of an abandoned mid-century white wooden ship drifting silently in deep teal ocean water, broken wheelhouse window, heavy shadows, 35mm documentary film look, 16:9 widescreen, clean composition, text-free, no labels, no watermarks"
+        }
+      ]
+    },
+    {
+      "queue_id": "ep_03_1966_vintem_kursun_maskeler",
+      "priority": 3,
+      "topic": "20 Ağustos 1966 Vintem Tepesi Kurşun Maskeler Vakası ve Çözülemeyen Pusula",
+      "verified_archival_facts": "20 Ağustos 1966'da Brezilya Niterói'deki Vintém Tepesi'nde iki elektronik teknisyeni Manoel Pereira da Cruz ve Miguel José Viana takım elbiseleri, su geçirmez yağmurlukları ve gözlerini örten el yapımı kurşun maskelerle ölü bulundu. Son kez saatlerine bakarken gergin halde görüldüler; geciken otopsi yüzünden toksikolojik analiz yapılamadı ve ölüm nedenleri belirlenemedi.",
+      "reference_sources": [
+        "https://en.wikipedia.org/wiki/Lead_masks_case"
+      ],
+      "pinned_comment_tr": "İki elektronik teknisyeninin yağmurlu bir tepede takım elbise ve el yapımı kurşun göz maskeleriyle beklediği şey sizce tehlikeli bir deney miydi, yoksa üçüncü bir kişinin kurduğu bir tuzak mı?",
+      "ab_thumbnails": [
+        {
+          "variant": "A",
+          "angle": "Merak_Boslugu",
+          "youtube_title_tr": "Neden Kurşun Maske Takıp O Tepeye Çıktılar?",
+          "overlay_text_tr": "SAAT 18:30 NOTU",
+          "accent_hex": "#D4AF37",
+          "flux_prompt_16_9": "1960s archival crime-scene documentary style, two crude hand-cut grey lead eye masks resting on wet grass on a foggy Brazilian hilltop at dusk beside a crumpled notebook and raincoats, high contrast moody lighting, 16:9, clean composition, text-free, no labels, no watermarks"
+        },
+        {
+          "variant": "B",
+          "angle": "Celiski_Uyari",
+          "youtube_title_tr": "Polisin Hâlâ Çözemediği İki Teknisyenin Son Randevusu",
+          "overlay_text_tr": "GÖZLERİNİ KORUDULAR",
+          "accent_hex": "#E03E3E",
+          "flux_prompt_16_9": "Two silhouetted men in 1960s dark suits and transparent raincoats standing on a misty hill looking up at an unseen bright glow in heavy overcast clouds, noir investigative documentary aesthetic, 16:9 widescreen, clean composition, text-free, no labels, no watermarks"
+        },
+        {
+          "variant": "C",
+          "angle": "Ekstrem_Sonuc",
+          "youtube_title_tr": "20 Ağustos 1966: Vintém Tepesi'ndeki Şifreli Pusula",
+          "overlay_text_tr": "HİÇBİR İZ BULUNAMADI",
+          "accent_hex": "#F59E0B",
+          "flux_prompt_16_9": "Extreme close-up of a vintage 1966 wristwatch and a bent grey metal eye-shield under a police flashlight beam in pouring rain, shallow depth of field, gritty Kodak Tri-X contrast, 16:9, clean composition, text-free, no labels, no watermarks"
+        }
+      ]
+    },
+    {
+      "queue_id": "ep_04_1972_oklo_reaktoru",
+      "priority": 4,
+      "topic": "Mayıs 1972 Pierrelatte Uranyum Soruşturması ve Gabon Oklo Doğal Nükleer Reaktörü",
+      "verified_archival_facts": "Mayıs 1972'de Fransa Pierrelatte uranyum zenginleştirme tesisinde yapılan rutin kütle spektrometrisinde Uranyum-235 oranı normal %0,7202 yerine %0,7171 çıkınca Fransız Atom Enerjisi Komiserliği (CEA) gizli sızıntı şüphesiyle soruşturma başlattı. Araştırma sonunda Gabon'daki Oklo madeninde yaklaşık 1,5 milyar yıl önce yüz binlerce yıl boyunca kendiliğinden çalışmış 16 doğal nükleer fisyon reaktörü keşfedildi.",
+      "reference_sources": [
+        "https://www.chemeurope.com/en/encyclopedia/Natural_nuclear_fission_reactor.html"
+      ],
+      "pinned_comment_tr": "Fizikçi Paul Kuroda 1956'da doğada kendi kendine çalışan bir nükleer reaktör olabileceğini öngördüğünde kimse ihtimal vermemişti; sizce yeraltında henüz keşfedilmemiş başka benzer jeolojik anomaliler var mıdır?",
+      "ab_thumbnails": [
+        {
+          "variant": "A",
+          "angle": "Merak_Boslugu",
+          "youtube_title_tr": "Fransa'yı Alarma Geçiren Kayıp Uranyum Nereye Gitti?",
+          "overlay_text_tr": "%0,0031 EKSİK",
+          "accent_hex": "#EAB308",
+          "flux_prompt_16_9": "1972 French nuclear laboratory control room in cold fluorescent shadows, scientist in white lab coat staring in disbelief at an analog spectrometer dial beside a glowing yellow uranium ore sample in a glass cylinder, 16:9 cinematic, clean composition, text-free, no labels, no watermarks"
+        },
+        {
+          "variant": "B",
+          "angle": "Karsit_Gorus",
+          "youtube_title_tr": "İnsanlıktan Önce Çalışan Nükleer Reaktörün Sırrı",
+          "overlay_text_tr": "1,5 MİLYAR YILLIK",
+          "accent_hex": "#38BDF8",
+          "flux_prompt_16_9": "Dramatic underground cavern cross-section showing ancient dark sandstone rock veins glowing with subtle golden-blue light as groundwater trickles down, moody scientific documentary art, 16:9 widescreen, clean composition, text-free, no labels, no watermarks"
+        },
+        {
+          "variant": "C",
+          "angle": "Ekstrem_Sonuc",
+          "youtube_title_tr": "Mayıs 1972: Laboratuvarda Başlayan En Tuhaf Soruşturma",
+          "overlay_text_tr": "DOĞANIN REAKTÖRÜ",
+          "accent_hex": "#E03E3E",
+          "flux_prompt_16_9": "Close-up of a vintage 1970s radiation meter needle beside a raw black-and-yellow mineral rock from Gabon on a steel inspection table, high contrast thriller lighting, 16:9, clean composition, text-free, no labels, no watermarks"
+        }
+      ]
+    },
+    {
+      "queue_id": "ep_05_1951_pont_saint_esprit",
+      "priority": 5,
+      "topic": "15 Ağustos 1951 Pont-Saint-Esprit Lanetli Ekmek Vakası ve Soruşturma Arşivi",
+      "verified_archival_facts": "15 Ağustos 1951'de Güney Fransa'daki Pont-Saint-Esprit kasabasında fırıncı Roch Briand'ın ekmeğinden yiyen 250'den fazla kişi ağır halüsinasyonlar gördü, 50 kişi akıl hastanelerine yatırıldı ve 7 kişi hayatını kaybetti. Aynı evde ekmeği yiyen 5 kişi hastalanıp peksimet yiyen 2 kişiye hiçbir şey olmazken, resmi raporlar çavdar mahmuzu (Claviceps purpurea) mantarını işaret etti ancak cıva ve kimyasal kirlenme tartışmaları yıllarca sürdü.",
+      "reference_sources": [
+        "https://en.wikipedia.org/wiki/1951_Pont-Saint-Esprit_mass_poisoning"
+      ],
+      "pinned_comment_tr": "Aynı sofrada ekmek yiyen beş kişinin hastalanıp peksimet yiyen iki kişinin sağlam kaldığı 1951 Pont-Saint-Esprit vakası sizce yalnızca bozuk çavdar unu muydu, yoksa daha karmaşık bir kimyasal kirlenme mi?",
+      "ab_thumbnails": [
+        {
+          "variant": "A",
+          "angle": "Merak_Boslugu",
+          "youtube_title_tr": "Tek Bir Fırının Ekmeği Tüm Kasabayı Nasıl Delirtti?",
+          "overlay_text_tr": "AĞUSTOS 1951 DOSYASI",
+          "accent_hex": "#D4AF37",
+          "flux_prompt_16_9": "1951 French provincial bakery street at night in eerie fog, single warm light spilling from an empty stone bakery doorway onto cobblestones with an abandoned loaf of rustic bread, dark thriller documentary tone, 16:9, clean composition, text-free, no labels, no watermarks"
+        },
+        {
+          "variant": "B",
+          "angle": "Celiski_Uyari",
+          "youtube_title_tr": "Basit Bir Küf mü Yoksa Üstü Örtülen Bir Deney mi?",
+          "overlay_text_tr": "250 VAKA, 1 FIRIN",
+          "accent_hex": "#E03E3E",
+          "flux_prompt_16_9": "Split 16:9 dark archival composition, left side vintage brass microscope over dark rye grain samples, right side 1950s French police inspector examining sealed burlap flour sacks in a dim warehouse, high contrast, clean composition, text-free, no labels, no watermarks"
+        },
+        {
+          "variant": "C",
+          "angle": "Ekstrem_Sonuc",
+          "youtube_title_tr": "Bir Gecede 50 Kişi Akıl Hastanesine Kapatıldı",
+          "overlay_text_tr": "LANETLİ UNUN SIRRI",
+          "accent_hex": "#F59E0B",
+          "flux_prompt_16_9": "Moody 1950s chiaroscuro view of a quiet French stone bridge town under dark storm clouds with a single glowing vintage ambulance headlight on the wet cobblestone street, cinematic 16:9 thumbnail, clean composition, text-free, no labels, no watermarks"
+        }
+      ]
+    }
+  ]
+}
