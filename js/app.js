@@ -20,7 +20,12 @@ function baslat() {
   document.getElementById("d-baslik").textContent = ders.rehber ? ders.baslik : `${ders.simge} ${ders.baslik}`;
   if (ders.rehber) { // rehberli derste ilk sekme dersin kendisidir, ötekiler serbest çalışmadır
     document.body.classList.add("rehberli");
-    const ad = { video: "Ders", parcala: "3B ampul", test: "Ek test", deney: "Atölye" };
+    const ad = {
+      video: "Ders",
+      parcala: ders.parcalaAd || "3B Model",
+      test: "Ek test",
+      deney: ders.deneyAd || "Atölye"
+    };
     document.querySelectorAll(".sekme").forEach(b => (b.textContent = ad[b.dataset.s]));
   }
   rozetleriGoster();
@@ -56,11 +61,26 @@ async function ac(bolum, gecmis = true) {
   icerik.append(kap);
 
   if (bolum === "video" && !ders.rehber) return videoGoster(kap);
+  const yukleniyor = el("div", { class: "kart", style: "text-align:center;padding:32px" }, "⏳ Etkinlik hazırlanıyor...");
+  kap.append(yukleniyor);
+
   const yol = { video: "./rehber.js", parcala: "./parcala.js", test: "./test.js", deney: `./deney-${ders.deney}.js` }[bolum];
-  const modul = await import(yol + new URL(import.meta.url).search);
-  if (!kap.isConnected) return; // bu arada başka sekmeye geçildi
-  const kapat = (await modul.baslat(kap, dersId, ders)) || null;
-  if (kap.isConnected) durdur = kapat; else kapat?.();
+  try {
+    const modul = await import(yol + new URL(import.meta.url).search);
+    if (!kap.isConnected) return; // bu arada başka sekmeye geçildi
+    yukleniyor.remove();
+    const kapat = (await modul.baslat(kap, dersId, ders)) || null;
+    if (kap.isConnected) durdur = kapat; else kapat?.();
+  } catch (err) {
+    if (!kap.isConnected) return;
+    yukleniyor.replaceWith(
+      el("div", { class: "kart" },
+        el("h2", {}, "Bağlantı sorunu"),
+        el("p", {}, "Bu bölüm şu an yüklenemedi. İnternet bağlantını kontrol edip tekrar dene."),
+        el("button", { class: "dugme", onclick: () => ac(bolum, false) }, "Tekrar dene")
+      )
+    );
+  }
 }
 
 function videoGoster(kap) {

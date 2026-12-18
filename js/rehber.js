@@ -38,6 +38,13 @@ export async function baslat(kap, dersId, ders) {
   kap.append(el("div", { class: "rehber" }, ilerle, govde, alt));
 
   const devreKutu = d => el("div", { class: "r-devre" }, d.svg);
+  const gorselKutu = o => {
+    if (!o) return null;
+    if (o.devre) return devreKutu(devreOlustur(o.devre));
+    if (o.svg) return el("div", { class: "r-devre", html: o.svg });
+    if (o.gorsel) return el("div", { class: "r-devre" }, el("img", { src: o.gorsel, alt: o.baslik || o.metin || "", style: "width:100%;height:auto;border-radius:10px;display:block" }));
+    return null;
+  };
   const baslik = (b, ...metin) => [el("h2", {}, b), ...metin.map(m => el("p", {}, m)), dinle(b, ...metin)];
   const geriBildirim = () => el("div", { class: "r-yanit", role: "status" });
   function yanitYaz(kutu, metin, tur, dugme) {
@@ -71,7 +78,9 @@ export async function baslat(kap, dersId, ders) {
   // 1. Soru
   function soru() {
     govde.append(...baslik(R.soru.baslik, R.soru.metin));
-    govde.append(devreKutu(devreOlustur(R.soru.devre)), el("p", {}, R.soru.alt));
+    const g = gorselKutu(R.soru);
+    if (g) govde.append(g);
+    govde.append(el("p", {}, R.soru.alt));
     ileriDugmesi("Tahminimi seçeyim", true);
   }
 
@@ -91,10 +100,31 @@ export async function baslat(kap, dersId, ders) {
     govde.append(...baslik(T.baslik, T.metin), ...secenekler, not);
   }
 
-  // 3. Deney: önce lambayı yak, kanıtını seç, sonra anahtarı keşfet
+  // 3. Deney: devre deneyi veya genel keşif görevleri + kanıt sorusu
   function deney() {
     const D = R.deney, gecti = kayit.enUzak > 2;
     const ileri = ileriDugmesi("Bunu açıkla", gecti);
+    if (D.tur === "kesif") {
+      const not = geriBildirim();
+      const g = gorselKutu(D);
+      const gorevKutu = el("div", { class: "r-bolum" });
+      let tamamlanan = 0;
+      const gorevler = (D.gorevler || []).map(yazi => {
+        const cb = el("input", { type: "checkbox", onchange: () => {
+          tamamlanan = gorevler.filter(x => x.querySelector("input").checked).length;
+          if (tamamlanan === gorevler.length) kanitKutu.classList.remove("gizli");
+        } });
+        return el("label", { style: "display:flex;gap:10px;align-items:flex-start;padding:8px 0;cursor:pointer" }, cb, el("span", {}, yazi));
+      });
+      gorevKutu.append(el("h3", {}, "Keşif adımları"), ...gorevler);
+      const kanitKutu = el("div", { class: "r-bolum" + (gorevler.length && !gecti ? " gizli" : "") },
+        el("h3", {}, D.kanit.soru),
+        ...secmeli(D.kanit.secenekler, not, () => { ileri.disabled = false; }),
+        not
+      );
+      govde.append(...baslik(D.baslik, D.metin), g, gorevKutu, kanitKutu);
+      return;
+    }
     const durum = el("p", { class: "r-durum", role: "status" });
     const liste = el("ul", { class: "r-kayit" });
     const kayitKutu = el("div", { class: "gizli" }, el("h3", {}, "Denediklerin"), liste);
@@ -202,7 +232,10 @@ export async function baslat(kap, dersId, ders) {
     function goster(i) {
       n = Math.max(0, Math.min(i, A.sahneler.length - 1));
       const S = A.sahneler[n];
-      cizim.replaceChildren(devreOlustur(S.devre).svg);
+      if (S.devre) cizim.replaceChildren(devreOlustur(S.devre).svg);
+      else if (S.svg) cizim.innerHTML = S.svg;
+      else if (S.gorsel) cizim.replaceChildren(el("img", { src: S.gorsel, alt: S.metin, style: "width:100%;height:auto;border-radius:10px;display:block" }));
+      else cizim.replaceChildren();
       yazi.textContent = S.metin; sayac.textContent = `${n + 1} / ${A.sahneler.length}`;
       geri.disabled = n === 0; sonraki.disabled = n === A.sahneler.length - 1;
       if (n === A.sahneler.length - 1) ileri.disabled = false;
@@ -232,7 +265,7 @@ export async function baslat(kap, dersId, ders) {
   function uygula() {
     const toplam = R.uygula.length, q = Math.min(kayit.uygula || 0, toplam);
     if (q === toplam) {
-      govde.append(el("h2", {}, "Üç soruyu da çözdün"), el("p", {}, "Artık çalışmayan bir devrede yolu izleyip sorunu bulabiliyorsun."),
+      govde.append(el("h2", {}, "Bütün soruları çözdün"), el("p", {}, R.uygulaBitti || "Artık bu konudaki sorunları kanıta dayalı çözebiliyorsun."),
         el("button", { class: "r-ikincil", type: "button", onclick: () => { kaydet({ uygula: 0 }); git(4); } }, "Soruları yeniden çöz"));
       ileriDugmesi("Son üç soruya geç", true);
       return;
@@ -261,8 +294,13 @@ export async function baslat(kap, dersId, ders) {
       });
       govde.append(izgara, not);
     } else if (Q.tur === "yazi") {
-      const d = devreOlustur(Q.devre);
-      govde.append(devreKutu(d), ...secmeli(Q.secenekler, not, () => { d.ayarla(Q.cozum); bitti(); }), not);
+      if (Q.devre) {
+        const d = devreOlustur(Q.devre);
+        govde.append(devreKutu(d), ...secmeli(Q.secenekler, not, () => { if (Q.cozum) d.ayarla(Q.cozum); bitti(); }), not);
+      } else {
+        const g = gorselKutu(Q);
+        govde.append(g, ...secmeli(Q.secenekler, not, bitti), not);
+      }
     } else {
       const d = devreOlustur({ ...Q.devre, parcaSec: id => {
         if (!d.d.parcaSec) return;
@@ -308,7 +346,7 @@ export async function baslat(kap, dersId, ders) {
       const n = C.sorular.filter((Q, i) => kayit.cikis[i] === Q.dogru).length;
       govde.replaceChildren(
         el("h2", {}, n === 3 ? "Üçü de doğru" : `3 sorudan ${n} doğru`),
-        el("p", {}, n === 3 ? "Lambanın neden yandığını artık açıklayabiliyorsun." : "Takıldığın konuyu açıklamada bir daha izle, sonra yeniden dene."),
+        el("p", {}, n === 3 ? (C.tamBasari || "Bu konuyu artık kendi sözlerinle açıklayabiliyorsun.") : "Takıldığın konuyu açıklamada bir daha izle, sonra yeniden dene."),
         sonucListesi(C.sorular, kayit.cikis),
         el("div", { class: "r-bolum" }, el("h3", {}, "Şimdi kitabına yaz"), el("p", {}, "Cümleyi kendi sözlerinle tamamla:"), el("p", { class: "r-yaz" }, C.yaz)),
         el("div", { class: "r-sira" },

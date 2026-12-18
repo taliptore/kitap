@@ -55,11 +55,11 @@ export default {
     baslik: "Az önce ne oldu?",
     not: "Sarı noktalar, akımı anlatmak için çizildi. Gerçekte akımı gözümüzle göremeyiz.",
     sahneler: [
-      { metin: "Pil, devreye elektrik enerjisi sağlar. İki ucu vardır: artı ve eksi.", devre: { kablolar: [], isaret: [200, 235, 90, 34] } },
-      { metin: "Tek kablo varken yol yarım kalır. Yarım yolda akım geçmez, lamba yanmaz.", devre: { kablolar: TEK, isaret: [130, 235, 24] } },
-      { metin: "İkinci kablo takılınca yol tamamlanır. Akım ampulden geçer ve pile geri döner.", devre: { kablolar: TAM } },
-      { metin: "Akım ampulde bitmez, devrenin her yerinde aynı anda dolaşır. Ampul, elektrik enerjisini ışığa ve ısıya dönüştürür.", devre: { kablolar: TAM } },
-      { metin: "Anahtar bu yolu açıp kapatır. Anahtar açıkken yol kesilir ve akım her yerde birden durur.", devre: { kablolar: ANAHTARLI, anahtarVar: true, isaret: [352, 156, 22, 48] } }
+      { metin: "Pil, devreye elektrik enerjisi sağlar. İki ucu vardır: artı ve eksi.", devre: { kablolar: [], isaret: [200, 235, 90, 34] }, ses: "ses/elektrik-1.mp3" },
+      { metin: "Tek kablo varken yol yarım kalır. Yarım yolda akım geçmez, lamba yanmaz.", devre: { kablolar: TEK, isaret: [130, 235, 24] }, ses: "ses/elektrik-2.mp3" },
+      { metin: "İkinci kablo takılınca yol tamamlanır. Akım ampulden geçer ve pile geri döner.", devre: { kablolar: TAM }, ses: "ses/elektrik-3.mp3" },
+      { metin: "Akım ampulde bitmez, devrenin her yerinde aynı anda dolaşır. Ampul, elektrik enerjisini ışığa ve ısıya dönüştürür.", devre: { kablolar: TAM }, ses: "ses/elektrik-4.mp3" },
+      { metin: "Anahtar bu yolu açıp kapatır. Anahtar açıkken yol kesilir ve akım her yerde birden durur.", devre: { kablolar: ANAHTARLI, anahtarVar: true, isaret: [352, 156, 22, 48] }, ses: "ses/elektrik-5.mp3" }
     ]
   },
 

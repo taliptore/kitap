@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Kitabım Canlanıyor</title>
   <link rel="stylesheet" href="css/style.css">
-  <script src="js/dersler.js?v=7"></script>
+  <script src="js/dersler.js?v=8"></script>
 </head>
 <body>
   <header class="ust" style="padding-bottom:30px">
@@ -23,16 +23,65 @@
     import { el, ilerlemeOku } from "./js/ortak.js";
     const ilerleme = ilerlemeOku();
     const liste = document.getElementById("liste");
-    for (const [id, d] of Object.entries(window.DERSLER)) {
-      const i = ilerleme[id] || {};
-      const rozet = [i.ders && "Ders tamam", i.parcala && "🧩", i.test && "⭐".repeat(i.test), i.deney && "🧪"].filter(Boolean).join(" ");
-      liste.append(el("a", { class: "kart ders-kart", href: `ders.html?k=${id}` },
-        el("div", { class: "s", style: `background:${d.renk}22` }, d.simge),
-        el("div", {},
-          el("div", { class: "soluk", style: "font-size:14px;font-weight:700" }, `${d.sinif} · ${d.kitapSayfasi}`),
-          el("div", { style: "font-size:21px;font-weight:800" }, d.baslik),
-          el("div", { class: "soluk", style: "font-size:15px" }, d.unite + (rozet ? "  ·  " + rozet : "")))));
+    const kayitlar = Object.entries(window.DERSLER);
+
+    const siniflar = ["Tümü", ...new Set(kayitlar.map(([, d]) => d.sinif))];
+    let seciliSinif = "Tümü";
+    let arama = "";
+
+    const filtreBar = el("div", { class: "kart", style: "display:grid;gap:10px;margin-bottom:14px" });
+    const aramaKutusu = el("input", {
+      type: "search",
+      placeholder: "Konu veya kitap sayfası ara (ör. Sayfa 48, küp, ampul)...",
+      style: "width:100%;padding:12px 14px;border-radius:12px;border:1px solid #d5e0ec;font-size:16px;box-sizing:border-box",
+      oninput: e => { arama = e.target.value.trim().toLocaleLowerCase("tr"); ciz(); }
+    });
+    const chipler = el("div", { style: "display:flex;flex-wrap:wrap;gap:8px" });
+    filtreBar.append(aramaKutusu, chipler);
+    liste.before(filtreBar);
+
+    function chipCiz() {
+      chipler.innerHTML = "";
+      for (const s of siniflar) {
+        const aktif = s === seciliSinif;
+        chipler.append(el("button", {
+          class: aktif ? "dugme" : "dugme ikincil",
+          style: "padding:8px 12px;font-size:14px",
+          onclick: () => { seciliSinif = s; chipCiz(); ciz(); }
+        }, s));
+      }
     }
+
+    function ciz() {
+      liste.innerHTML = "";
+      const eslesen = kayitlar.filter(([, d]) => {
+        if (seciliSinif !== "Tümü" && d.sinif !== seciliSinif) return false;
+        if (!arama) return true;
+        const metin = `${d.baslik} ${d.unite} ${d.sinif} ${d.kitapSayfasi}`.toLocaleLowerCase("tr");
+        return metin.includes(arama);
+      });
+
+      if (!eslesen.length) {
+        liste.append(el("div", { class: "kart" }, "Aramana uygun bir ders bulunamadı."));
+        return;
+      }
+
+      for (const [id, d] of eslesen) {
+        const i = ilerleme[id] || {};
+        const rozet = [i.ders && "✅ Ders tamam", i.parcala && "🧩", i.test && "⭐".repeat(i.test), i.deney && "🧪"].filter(Boolean).join(" ");
+        liste.append(el("a", { class: "kart ders-kart", href: `ders.html?k=${id}` },
+          el("div", { class: "s", style: `background:${d.renk}22` }, d.simge),
+          el("div", {},
+            el("div", { class: "soluk", style: "font-size:14px;font-weight:700" },
+              `${d.sinif} · ${d.kitapSayfasi}` + (d.rehber ? " · 📘 Rehberli" : "")
+            ),
+            el("div", { style: "font-size:21px;font-weight:800" }, d.baslik),
+            el("div", { class: "soluk", style: "font-size:15px" }, d.unite + (rozet ? "  ·  " + rozet : "")))));
+      }
+    }
+
+    chipCiz();
+    ciz();
   </script>
 </body>
 </html>

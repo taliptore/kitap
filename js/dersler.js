@@ -7,6 +7,9 @@ window.DERSLER = {
     baslik: "Dünyamızın Katmanları",
     simge: "🌍",
     renk: "#2f7de1",
+    rehber: "dunya", // rehberli ders metinleri: js/rehber-dunya.js
+    parcalaAd: "3B Dünya",
+    deneyAd: "Gece-Gündüz",
     kitapSayfasi: "Sayfa 12",
     video: {
       // YouTube videosunun kimliğini yazın (ör. "dQw4w9WgXcQ") ya da mp4 dosya yolunu verin.
@@ -40,6 +43,8 @@ window.DERSLER = {
     simge: "💡",
     renk: "#17324d",
     rehber: "elektrik", // rehberli ders metinleri: js/rehber-elektrik.js
+    parcalaAd: "3B Ampul",
+    deneyAd: "Atölye",
     kitapSayfasi: "Sayfa 48",
     video: {
       youtube: "",
