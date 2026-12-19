@@ -449,5 +449,146 @@ window.DERSLER = {
       { soru: "Basket olduktan sonra file topu nasıl etkiler?", secenekler: ["Daha da hızlandırır", "Sürtünme ile yavaşlatır", "Yukarı fırlatır"], dogru: 1 },
       { soru: "Daha uzaktan basket atmak için topa nasıl vurmalıyız?", secenekler: ["Daha büyük itme kuvvetiyle", "Daha küçük kuvvetle", "Hiç dokunmadan"], dogru: 0 }
     ]
+  },
+
+  ingilizce: {
+    sinif: "3. Sınıf İngilizce",
+    unite: "Animals & Action Verbs (AR TPR)",
+    baslik: "Canlı AR İngilizce: Dinle, Dokun & Yap!",
+    simge: "🇬🇧",
+    renk: "#2563eb",
+    kitapSayfasi: "Oyun 5",
+    oyunOncelikli: true,
+    oyunDugme: "🇬🇧 Canlı AR İngilizce Oyununu Başlat",
+    video: {
+      youtube: "",
+      mp4: "",
+      ozet: "İngilizce kelimeleri gerçek 3B animasyonlu hayvanlarla ve sesli telaffuzla öğren! Kelimeyi dinle, doğru 3B kartı elinle seç; Wave ve Thumbs Up komutlarını kamerada uygula!"
+    },
+    model: "ingilizce",
+    karakterGlb: "modeller/RobotExpressive.glb",
+    karakterBoy: 2.15,
+    karakterYonY: 0,
+    oyunMesaji: "4 İngilizce kelime noktasını keşfet! Parrot'tan başla.",
+    parcalar: {
+      parrot: { ad: "Parrot (Papağan)", ipucu: "Yeşil nokta: uçan renkli kuş (Parrot).", aciklama: "Parrot = Papağan. 'The parrot can fly!' (Papağan uçabilir!)" },
+      fox: { ad: "Fox (Tilki)", ipucu: "Turuncu nokta: ormanda yaşayan tilki (Fox).", aciklama: "Fox = Tilki. 'The fox lives in the forest!' (Tilki ormanda yaşar!)" },
+      horse: { ad: "Horse (At)", ipucu: "Mavi nokta: hızlı koşan at (Horse).", aciklama: "Horse = At. 'The horse can run fast!' (At hızlı koşabilir!)" },
+      robot: { ad: "Robot (Robot)", ipucu: "Mor nokta: el sallayan dostumuz (Robot).", aciklama: "Robot = Robot. 'Wave your hand!' (Elini salla!)" }
+    },
+    deney: "ingilizce",
+    test: [
+      { soru: "'Parrot' kelimesinin Türkçe anlamı nedir?", secenekler: ["Papağan", "Kedi", "Balık"], dogru: 0 },
+      { soru: "'Tilki' İngilizcede nasıl söylenir?", secenekler: ["Horse", "Fox", "Bird"], dogru: 1 },
+      { soru: "'Wave your hand!' komutu ne demektir?", secenekler: ["Otur", "Elini salla", "Uyu"], dogru: 1 },
+      { soru: "'Horse' hangi hayvandır?", secenekler: ["At", "Kurbağa", "Köpek"], dogru: 0 },
+      { soru: "'Thumbs up!' ne zaman söylenir?", secenekler: ["Başparmak yukarı / Harika!", "Hoşça kal", "Sessiz ol"], dogru: 0 },
+      { soru: "'The parrot can fly.' cümlesi ne anlatır?", secenekler: ["Papağan yüzebilir", "Papağan uçabilir", "Papağan uyuyor"], dogru: 1 }
+    ]
+  },
+
+  matematik: {
+    sinif: "2. Sınıf Matematik",
+    unite: "Sayılar, Toplama ve Eşit Paylaştırma",
+    baslik: "AR Kovalara Taş Toplama Labı",
+    simge: "🔢",
+    renk: "#7c3aed",
+    kitapSayfasi: "Oyun 6",
+    oyunOncelikli: true,
+    oyunDugme: "🔢 AR Kovalara Taş Toplamayı Başlat",
+    video: {
+      youtube: "",
+      mp4: "",
+      ozet: "3B renkli taşları elinle tutup kovalara at! Sayma, toplama (3+2), eşit paylaştırma (6÷2) ve eksik sayı bulma (4+?=7) görevlerini oynayarak öğren."
+    },
+    model: "matematik",
+    karakterGlb: "modeller/RobotExpressive.glb",
+    karakterBoy: 2.1,
+    karakterYonY: 0,
+    oyunMesaji: "Matematiğin 4 temel sembolünü sırayla keşfet! Birlikten başla.",
+    parcalar: {
+      birlik: { ad: "Sayma ve Birlik", ipucu: "Mavi nokta: taşları tek tek sayma.", aciklama: "Her taş 1 birliği gösterir. Kovalara koydukça 1, 2, 3, 4 diye sayarız." },
+      toplama: { ad: "Toplama (+)", ipucu: "Yeşil nokta: iki grubu bir araya getirme.", aciklama: "Kovadaki 3 taşın yanına 2 taş daha eklersek toplam 3 + 2 = 5 taş olur." },
+      esitlik: { ad: "Eşit Paylaştırma", ipucu: "Sarı nokta: iki kovaya eşit sayıda taş koyma.", aciklama: "6 taşı 2 kovaya eşit dağıtırsak her kovada 3'er taş bulunur." },
+      kova: { ad: "Hedef Kova", ipucu: "Turuncu nokta: taşları topladığımız 3B kap.", aciklama: "Taşları elinle tutup kovanın içine bıraktığında sayaç otomatik artar!" }
+    },
+    deney: "matematik",
+    test: [
+      { soru: "Mavi kovada 3 taş var. 2 taş daha atarsak kaç taş olur?", secenekler: ["4", "5", "6"], dogru: 1 },
+      { soru: "6 taşı 2 kovaya eşit paylaştırırsak her kovada kaç taş olur?", secenekler: ["2", "3", "4"], dogru: 1 },
+      { soru: "Kovada 4 taş var. 7 taş olması için kaç taş daha eklemeliyiz?", secenekler: ["2", "3", "5"], dogru: 1 },
+      { soru: "Aşağıdakilerden hangisi toplama işlemidir?", secenekler: ["3 + 4 = 7", "7 - 3 = 4", "6 ÷ 2 = 3"], dogru: 0 },
+      { soru: "5 + 0 işleminin sonucu kaçtır?", secenekler: ["0", "5", "6"], dogru: 1 },
+      { soru: "İki kovada da 4'er taş varsa toplam kaç taş vardır?", secenekler: ["6", "8", "10"], dogru: 1 }
+    ]
+  },
+
+  fen_bitki: {
+    sinif: "4. Sınıf Fen Bilimleri",
+    unite: "Bitki Büyümesi ve Fotosentez",
+    baslik: "AR Canlı Bitki & Fotosentez Labı",
+    simge: "🔬",
+    renk: "#059669",
+    kitapSayfasi: "Oyun 7",
+    oyunOncelikli: true,
+    oyunDugme: "🔬 AR Bitki & Fotosentez Labını Başlat",
+    video: {
+      youtube: "",
+      mp4: "",
+      ozet: "Tohumdan dev çiçeğe 3B canlı bitkiyi odanda büyüt! Güneş ışığı, su ve CO₂ vererek fotosentezi başlat ve yükselen 3B oksijen (O₂) kabarcıklarını izle!"
+    },
+    model: "fen_bitki",
+    oyunMesaji: "Bitkiyi alttan üste doğru kur! Köklerden başla.",
+    parcalar: {
+      kok: { ad: "Kökler", ipucu: "Toprak altındaki kahverengi bölüm: su ve mineral emer.", aciklama: "Kökler bitkiyi toprağa bağlar ve topraktan su ile mineralleri emer." },
+      govde: { ad: "Gövde", ipucu: "Yeşil dik çubuk: suyu yapraklara ve çiçeğe taşır.", aciklama: "Gövde bitkiyi dik tutar ve köklerin aldığı suyu yapraklara taşır." },
+      yaprak: { ad: "Yapraklar (Fotosentez)", ipucu: "İki yana açılan yeşil yapraklar: besin ve O₂ üretir.", aciklama: "Yapraklar güneş ışığı, su ve karbondioksit (CO₂) kullanarak besin ve oksijen (O₂) üretir." },
+      cicek: { ad: "Çiçek", ipucu: "Üstteki sarı taç yapraklı kısım: tohum oluşturur.", aciklama: "Bitkinin üreme organıdır; tozlaşmadan sonra yeni bitkiler için tohum oluşturur." }
+    },
+    deney: "fenbitki",
+    test: [
+      { soru: "Bitkilerin güneş ışığıyla kendi besinini üretmesine ne denir?", secenekler: ["Fotosentez", "Mıknatıslanma", "Sürtünme"], dogru: 0 },
+      { soru: "Fotosentez sırasında bitkiler havaya hangi gazı verir?", secenekler: ["Karbondioksit (CO₂)", "Oksijen (O₂)", "Duman"], dogru: 1 },
+      { soru: "Bitkinin topraktan su emen bölümü hangisidir?", secenekler: ["Çiçek", "Yaprak", "Kök"], dogru: 2 },
+      { soru: "Fotosentez için aşağıdakilerden hangisi mutlaka gereklidir?", secenekler: ["Güneş ışığı", "Karanlık oda", "Plastik kap"], dogru: 0 },
+      { soru: "Suyu köklerden yapraklara taşıyan kısım hangisidir?", secenekler: ["Gövde", "Taş", "Hava"], dogru: 0 },
+      { soru: "Bir tohumun çimlenmesi için ilk olarak neye ihtiyaç vardır?", secenekler: ["Su ve uygun sıcaklık", "Yalnızca yüksek ses", "Buz"], dogru: 0 }
+    ]
+  },
+
+  beden_spor: {
+    sinif: "Beden Eğitimi (Tüm Sınıflar)",
+    unite: "Aktif Yaşam ve Hareket Eğitimi",
+    baslik: "AR Spor Koçu: Robo-Dost ile Spor!",
+    simge: "🤸",
+    renk: "#e11d48",
+    kitapSayfasi: "Oyun 8",
+    oyunOncelikli: true,
+    oyunDugme: "🤸 Robo-Dost ile Sporu Başlat",
+    video: {
+      youtube: "",
+      mp4: "",
+      ozet: "Salonun ortasında AR Koç Robo-Dost seninle birlikte spor yapıyor! Kamerayı aç; kol kaldırma, squat (çömel-kalk), zıplama ve yerinde koşu hareketlerini yap, yapay zekâ tekrarlarını canlı saysın!"
+    },
+    model: "beden_spor",
+    karakterGlb: "modeller/RobotExpressive.glb",
+    karakterBoy: 2.25,
+    karakterYonY: 0,
+    oyunMesaji: "Sporun 4 önemli aşamasını keşfet! Isınmadan başla.",
+    parcalar: {
+      isinma: { ad: "Isınma", ipucu: "Turuncu nokta: spordan önce kasları hazırlama.", aciklama: "Spordan önce 5 dakika ısınmak kalbimizi ve kaslarımızı hazırlar, sakatlanmayı önler." },
+      denge: { ad: "Denge ve Koordinasyon", ipucu: "Mavi nokta: vücudu kontrollü hareket ettirme.", aciklama: "Zıplama ve squat hareketleri vücut dengemizi ve koordinasyonumuzu güçlendirir." },
+      kas_gucu: { ad: "Kas Gücü ve Dayanıklılık", ipucu: "Yeşil nokta: kol ve bacak kaslarını geliştirme.", aciklama: "Düzenli egzersiz kol, bacak ve karın kaslarımızı güçlendirip enerjimizi artırır." },
+      nefes: { ad: "Nefes ve Soğuma", ipucu: "Mor nokta: spordan sonra sakinleşip su içme.", aciklama: "Egzersiz sonunda derin nefes almak ve su içmek vücudun hızla toparlanmasını sağlar." }
+    },
+    deney: "bedenspor",
+    test: [
+      { soru: "Spora başlamadan önce neden ısınma hareketleri yapmalıyız?", secenekler: ["Sakatlanmaları önlemek ve kasları hazırlamak için", "Daha çok yorulmak için", "Hemen uyumak için"], dogru: 0 },
+      { soru: "Egzersiz sırasında kalbimizin atış hızı nasıl değişir?", secenekler: ["Durur", "Hızlanır", "Hiç değişmez"], dogru: 1 },
+      { soru: "Spor yaptıktan sonra vücudumuzun kaybettiği suyu nasıl geri alırız?", secenekler: ["Su içerek", "Şeker yiyerek", "Bekleyerek"], dogru: 0 },
+      { soru: "Çömel-kalk (squat) hareketi en çok hangi kasları çalıştırır?", secenekler: ["Göz kasları", "Bacak ve kalça kasları", "Kulak kasları"], dogru: 1 },
+      { soru: "Egzersiz sonunda nefesimizi düzenlemek için ne yapılır?", secenekler: ["Soğuma ve derin nefes alma", "Hızlı depar atma", "Nefes tutma"], dogru: 0 },
+      { soru: "Düzenli spor yapmanın faydalarından biri hangisidir?", secenekler: ["Daha sağlıklı ve enerjik olmamızı sağlar", "Kemiklerimizi zayıflatır", "Uykumuzu bozar"], dogru: 0 }
+    ]
   }
 };

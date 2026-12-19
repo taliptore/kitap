@@ -576,5 +576,101 @@ export const MODELLER = {
       kamera: { hedefY: 0.05, en: 4.9, boy: 3.4, topluEn: 2.8, topluBoy: 2.6 },
       arOlcek: 0.45
     };
+  },
+
+  ingilizce() {
+    const v = (x, y, z = 0) => new THREE.Vector3(x, y, z);
+    const nokta = (renk) => {
+      const g = new THREE.Group();
+      g.add(
+        new THREE.Mesh(new THREE.SphereGeometry(0.15, 24, 24), new THREE.MeshStandardMaterial({ color: renk, emissive: renk, emissiveIntensity: 0.72, roughness: 0.25 })),
+        new THREE.Mesh(new THREE.TorusGeometry(0.23, 0.028, 10, 32), new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: renk, emissiveIntensity: 0.45, transparent: true, opacity: 0.85 }))
+      );
+      return g;
+    };
+    return {
+      sira: ["parrot", "fox", "horse", "robot"],
+      nesneler: { parrot: nokta(0x22c55e), fox: nokta(0xf97316), horse: nokta(0x38bdf8), robot: nokta(0xa855f7) },
+      toplu: { parrot: v(-1.25, 0.75, 0.2), fox: v(1.25, 0.75, 0.2), horse: v(-1.3, -0.4, 0.2), robot: v(1.3, -0.4, 0.2) },
+      dagitik: { parrot: v(-1.85, 0.95, 0.2), fox: v(1.85, 0.95, 0.2), horse: v(-1.85, -0.55, 0.2), robot: v(1.85, -0.55, 0.2) },
+      oyunYerleri: [v(-1.9, 1.0), v(1.9, 1.0), v(-1.9, -0.6), v(1.9, -0.6)],
+      kamera: { hedefY: 0.05, en: 5.0, boy: 3.4, topluEn: 3.4, topluBoy: 2.6 },
+      arOlcek: 0.45
+    };
+  },
+
+  matematik() {
+    const v = (x, y, z = 0) => new THREE.Vector3(x, y, z);
+    const nokta = (renk) => {
+      const g = new THREE.Group();
+      g.add(
+        new THREE.Mesh(new THREE.SphereGeometry(0.16, 24, 24), new THREE.MeshStandardMaterial({ color: renk, emissive: renk, emissiveIntensity: 0.72, roughness: 0.22 })),
+        new THREE.Mesh(new THREE.TorusGeometry(0.24, 0.028, 10, 32), new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: renk, emissiveIntensity: 0.45, transparent: true, opacity: 0.85 }))
+      );
+      return g;
+    };
+    return {
+      sira: ["birlik", "toplama", "esitlik", "kova"],
+      nesneler: { birlik: nokta(0x38bdf8), toplama: nokta(0x22c55e), esitlik: nokta(0xfacc15), kova: nokta(0xf97316) },
+      toplu: { birlik: v(-1.25, 0.65, 0.2), toplama: v(1.25, 0.65, 0.2), esitlik: v(-1.25, -0.45, 0.2), kova: v(1.25, -0.45, 0.2) },
+      dagitik: { birlik: v(-1.85, 0.95, 0.2), toplama: v(1.85, 0.95, 0.2), esitlik: v(-1.85, -0.55, 0.2), kova: v(1.85, -0.55, 0.2) },
+      oyunYerleri: [v(-1.9, 1.0), v(1.9, 1.0), v(-1.9, -0.6), v(1.9, -0.6)],
+      kamera: { hedefY: 0.05, en: 5.0, boy: 3.4, topluEn: 3.4, topluBoy: 2.6 },
+      arOlcek: 0.45
+    };
+  },
+
+  fen_bitki() {
+    const v = (x, y, z = 0) => new THREE.Vector3(x, y, z);
+    const saksi = new THREE.Mesh(new THREE.CylinderGeometry(0.58, 0.42, 0.72, 24), new THREE.MeshStandardMaterial({ color: 0xc2410c, roughness: 0.75 }));
+    const kok = new THREE.Group();
+    kok.add(new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.25, 0.4, 16), new THREE.MeshStandardMaterial({ color: 0x78350f, roughness: 0.9 })));
+    const govde = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.12, 1.25, 16), new THREE.MeshStandardMaterial({ color: 0x16a34a, roughness: 0.5 }));
+    const yaprak = new THREE.Group();
+    const yMat = new THREE.MeshStandardMaterial({ color: 0x22c55e, roughness: 0.45 });
+    const y1 = new THREE.Mesh(new THREE.SphereGeometry(0.35, 16, 12), yMat); y1.scale.set(1.4, 0.25, 0.7); y1.position.set(-0.42, 0, 0); y1.rotation.z = 0.35;
+    const y2 = y1.clone(); y2.position.x = 0.42; y2.rotation.z = -0.35;
+    yaprak.add(y1, y2);
+    const cicek = new THREE.Group();
+    const orta = new THREE.Mesh(new THREE.SphereGeometry(0.24, 20, 20), new THREE.MeshStandardMaterial({ color: 0x92400e }));
+    const petalMat = new THREE.MeshStandardMaterial({ color: 0xfacc15, emissive: 0xeab308, emissiveIntensity: 0.28 });
+    for (let i = 0; i < 8; i++) {
+      const a = (i / 8) * Math.PI * 2;
+      const p = new THREE.Mesh(new THREE.SphereGeometry(0.16, 12, 12), petalMat);
+      p.position.set(Math.cos(a) * 0.36, Math.sin(a) * 0.36, 0);
+      cicek.add(p);
+    }
+    cicek.add(orta);
+    void saksi;
+    return {
+      sira: ["kok", "govde", "yaprak", "cicek"],
+      nesneler: { kok, govde, yaprak, cicek },
+      toplu: { kok: v(0, -1.05, 0), govde: v(0, -0.25, 0), yaprak: v(0, 0.02, 0.1), cicek: v(0, 0.65, 0.1) },
+      dagitik: { kok: v(0, -1.35, 0), govde: v(-1.2, -0.2, 0), yaprak: v(1.2, -0.1, 0), cicek: v(0, 1.15, 0) },
+      oyunYerleri: [v(-1.9, -0.65), v(1.9, -0.65), v(-1.9, 0.95), v(1.9, 0.95)],
+      kamera: { hedefY: -0.1, en: 5.0, boy: 3.4, topluEn: 2.6, topluBoy: 2.8 },
+      arOlcek: 0.42
+    };
+  },
+
+  beden_spor() {
+    const v = (x, y, z = 0) => new THREE.Vector3(x, y, z);
+    const nokta = (renk) => {
+      const g = new THREE.Group();
+      g.add(
+        new THREE.Mesh(new THREE.SphereGeometry(0.15, 24, 24), new THREE.MeshStandardMaterial({ color: renk, emissive: renk, emissiveIntensity: 0.72, roughness: 0.25 })),
+        new THREE.Mesh(new THREE.TorusGeometry(0.23, 0.028, 10, 32), new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: renk, emissiveIntensity: 0.45, transparent: true, opacity: 0.85 }))
+      );
+      return g;
+    };
+    return {
+      sira: ["isinma", "denge", "kas_gucu", "nefes"],
+      nesneler: { isinma: nokta(0xf97316), denge: nokta(0x38bdf8), kas_gucu: nokta(0x22c55e), nefes: nokta(0xa855f7) },
+      toplu: { isinma: v(-0.95, 0.65, 0.25), denge: v(0.95, 0.65, 0.25), kas_gucu: v(-0.85, -0.5, 0.25), nefes: v(0.85, -0.5, 0.25) },
+      dagitik: { isinma: v(-1.8, 0.95, 0.2), denge: v(1.8, 0.95, 0.2), kas_gucu: v(-1.8, -0.55, 0.2), nefes: v(1.8, -0.55, 0.2) },
+      oyunYerleri: [v(-1.9, 1.0), v(1.9, 1.0), v(-1.9, -0.6), v(1.9, -0.6)],
+      kamera: { hedefY: 0.05, en: 4.9, boy: 3.4, topluEn: 2.9, topluBoy: 2.6 },
+      arOlcek: 0.45
+    };
   }
 };

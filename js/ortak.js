@@ -32,6 +32,19 @@ export function oku(metin) {
   speechSynthesis.speak(u);
 }
 
+export function okuDil(metin, dil = "en-US", hiz = 0.88) {
+  if (!("speechSynthesis" in window)) return;
+  speechSynthesis.cancel();
+  const sesler = speechSynthesis.getVoices();
+  const onEk = dil.toLowerCase().slice(0, 2);
+  const ses = sesler.find(s => s.lang && s.lang.toLowerCase().startsWith(onEk)) || null;
+  const u = new SpeechSynthesisUtterance(metin);
+  u.lang = dil;
+  if (ses) u.voice = ses;
+  u.rate = hiz;
+  speechSynthesis.speak(u);
+}
+
 export function el(etiket, ozellik = {}, ...cocuklar) {
   const e = document.createElement(etiket);
   for (const [k, v] of Object.entries(ozellik)) {

@@ -175,3 +175,130 @@ export function bacakIskeletCiz(ctx, lm, ayaklar, topEkran, w, h, hazir, simdiMs
     ctx.fillText("👟", px, py);
   }
 }
+
+// Beden eğitimi için tam vücut iskelet bağlantıları (MediaPipe Pose 33 nokta)
+export const VUCUT_BAGLANTILAR = [
+  [11, 12], [11, 23], [12, 24], [23, 24], // Gövde
+  [11, 13], [13, 15], [12, 14], [14, 16], // Kollar
+  [23, 25], [25, 27], [24, 26], [26, 28]  // Bacaklar
+];
+
+export function vucutIskeletCiz(ctx, lm, w, h, renk = "#38bdf8") {
+  ctx.clearRect(0, 0, w, h);
+  if (!lm || lm.length < 33) return;
+  ctx.strokeStyle = renk;
+  ctx.lineWidth = 4;
+  ctx.beginPath();
+  for (const [a, b] of VUCUT_BAGLANTILAR) {
+    const pa = lm[a], pb = lm[b];
+    if (!pa || !pb) continue;
+    if ((pa.visibility ?? 1) < 0.3 || (pb.visibility ?? 1) < 0.3) continue;
+    ctx.moveTo(pa.x * w, pa.y * h);
+    ctx.lineTo(pb.x * w, pb.y * h);
+  }
+  ctx.stroke();
+
+  for (const idx of [11, 12, 13, 14, 15, 16, 23, 24, 25, 26, 27, 28]) {
+    const p = lm[idx];
+    if (!p || (p.visibility ?? 1) < 0.3) continue;
+    ctx.fillStyle = idx === 15 || idx === 16 ? "#facc15" : "#ffffff";
+    ctx.beginPath();
+    ctx.arc(p.x * w, p.y * h, idx === 15 || idx === 16 ? 7 : 4.5, 0, Math.PI * 2);
+    ctx.fill();
+  }
+}
+
+/**
+ * 4 etkileşimli beden eğitimi hareketi için tekrar sayıcı:
+ * - kol_kaldir: İki bilek omuz üstüne çıkıp inince +1 tekrar
+ * - comel: Squat (kalça-diz mesafesi küçülüp yeniden büyüyünce +1 tekrar)
+ * - zipla: Omuzların hızlı yukarı zıplaması veya baş üstü alkışta +1 tekrar
+ * - kosu: Dizlerin dönüşümlü yukarı-aşağı hareketinde +1 adım
+ */
+export class SporHareketSayaci {
+  constructor() {
+    this.sifirla();
+  }
+
+  sifirla() {
+    this.kolYukarida = false;
+    this.comeldi = false;
+    this.sonOmuzY = null;
+    this.sonZaman = -10;
+    this.sonTetik = -10;
+    this.sonDizYon = 0;
+  }
+
+  guncelle(hareket, lm, t) {
+    if (!lm || lm.length < 33) return false;
+    const visOk = (...ids) => ids.every(i => lm[i] && (lm[i].visibility ?? 1) >= 0.3);
+
+    if (hareket === "kol_kaldir") {
+      if (!visOk(11, 12, 15, 16)) return false;
+      const omuzY = (lm[11].y + lm[12].y) * 0.5;
+      const bilekYukari = lm[15].y < omuzY - 0.06 && lm[16].y < omuzY - 0.06;
+      const bilekAsagi = lm[15].y > omuzY + 0.04 && lm[16].y > omuzY + 0.04;
+      if (bilekYukari && !this.kolYukarida && t - this.sonTetik > 0.35) {
+        this.kolYukarida = true;
+        this.sonTetik = t;
+        return true;
+      }
+      if (bilekAsagi) this.kolYukarida = false;
+      return false;
+    }
+
+    if (hareket === "comel") {
+      if (!visOk(23, 24, 25, 26)) return false;
+      const kalcaY = (lm[23].y + lm[24].y) * 0.5;
+      const dizY = (lm[25].y + lm[26].y) * 0.5;
+      const fark = dizY - kalcaY;
+      if (fark < 0.14 && !this.comeldi) {
+        this.comeldi = true;
+      } else if (fark > 0.18 && this.comeldi && t - this.sonTetik > 0.4) {
+        this.comeldi = false;
+        this.sonTetik = t;
+        return true;
+      }
+      return false;
+    }
+
+    if (hareket === "zipla") {
+      if (!visOk(11, 12)) return false;
+      const omuzY = (lm[11].y + lm[12].y) * 0.5;
+      let tetik = false;
+      if (this.sonOmuzY !== null) {
+        const dt = t - this.sonZaman;
+        if (dt >= 0.02 && dt <= 0.25) {
+          const vy = (omuzY - this.sonOmuzY) / dt;
+          if (vy < -0.25 && t - this.sonTetik > 0.55) {
+            this.sonTetik = t;
+            tetik = true;
+          }
+        }
+      }
+      this.sonOmuzY = omuzY;
+      this.sonZaman = t;
+      // Eller baş üstünde alkışlanırsa (jumping jack) de kabul et
+      if (!tetik && visOk(15, 16) && lm[15].y < omuzY - 0.1 && lm[16].y < omuzY - 0.1 && Math.abs(lm[15].x - lm[16].x) < 0.14 && t - this.sonTetik > 0.55) {
+        this.sonTetik = t;
+        return true;
+      }
+      return tetik;
+    }
+
+    if (hareket === "kosu") {
+      if (!visOk(25, 26)) return false;
+      const fark = lm[25].y - lm[26].y;
+      if (Math.abs(fark) < 0.04) return false;
+      const yon = fark > 0 ? 1 : -1;
+      if (yon !== this.sonDizYon && t - this.sonTetik > 0.22) {
+        this.sonDizYon = yon;
+        this.sonTetik = t;
+        return true;
+      }
+      return false;
+    }
+
+    return false;
+  }
+}
