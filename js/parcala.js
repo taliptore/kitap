@@ -6,6 +6,17 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { MODELLER } from "./modeller.js";
 import { el, oku, ilerlemeYaz, tebrik } from "./ortak.js";
+import {
+  EL_HAREKET,
+  ElHareketTanima,
+  avucBoyutu,
+  avucMerkezi,
+  coverKoordinat,
+  elTakipciOlustur,
+  hareketEtiketi,
+  iskeletCiz,
+  kiskacOrtasi
+} from "./el-takibi.js";
 
 export async function baslat(kap, dersId, ders) {
   const model = MODELLER[ders.model]();
@@ -38,8 +49,20 @@ export async function baslat(kap, dersId, ders) {
     kaydirici, bilgiKutu);
   const oyunPanel = el("div", { class: "gizli" }, mesaj, el("div", { class: "bilgi", id: "oyun-ipucu" }));
   const modDugme = el("button", { class: "dugme", onclick: () => (oyunda ? inceleModu() : oyunModu()) }, "🎮 Birleştirme oyunu");
-  const kameraDugme = el("button", { class: "dugme ikincil", onclick: kameraToggle }, "📷 Canlı AR");
+  const kameraDugme = el("button", { class: "dugme ikincil", onclick: () => kameraAc(true) }, "🖐️ El Hareketli AR");
   const arDugme = el("button", { class: "dugme ikincil", onclick: arAc }, "📱 AR'da gör");
+
+  // Tam ekran El Hareketli AR üst kontrol çubuğu
+  const elRozet = el("span", { class: "el-rozet" }, "🖐️ El Bekleniyor");
+  const kameraCevirDugme = el("button", { class: "el-buton", onclick: kameraCevir }, "🔄 Ön/Arka");
+  const ortalaDugme = el("button", { class: "el-buton", onclick: sahneOrtala }, "🎯 Ortala");
+  const elKapatDugme = el("button", { class: "el-buton el-kapat", onclick: kameraKapat }, "✖ Kapat");
+  const elHud = el("div", { class: "el-hud gizli" },
+    elRozet,
+    el("div", { class: "el-butonlar" }, kameraCevirDugme, ortalaDugme, elKapatDugme)
+  );
+  const elCanvas = el("canvas", { class: "el-iskelet gizli" });
+  sahneKutu.append(elCanvas, elHud);
 
   kap.append(el("div", { class: "kart" },
     el("h2", {}, "Parçala, incele, birleştir"),
@@ -63,40 +86,97 @@ export async function baslat(kap, dersId, ders) {
     } catch {}
   }
 
-  // --- Canlı Kamera Etkileşimli AR (Android + iOS + Tablet) ---
-  let kameraAkis = null, kameraVideo = null;
+  // --- Canlı Kamera Etkileşimli + El Hareketli AR (Android + iOS + Tablet) ---
+  let kameraAkis = null, kameraVideo = null, kameraYonu = "environment";
+  let elTakipci = null, elModu = false, sonElZamani = 0, sonVideoZamani = -1;
+  let elTanima = new ElHareketTanima();
+  let elTutuyor = false, tutBasBoy = 0.16, tutBasZ = 0, animDurdur = false;
+  let sonSecimZamani = 0, sonSelamZamani = 0, sonDuraklatZamani = 0, sonHareket = EL_HAREKET.Yok;
+  const elCtx = elCanvas.getContext("2d");
+
+  function sahneOrtala() {
+    sahneGrubu.position.set(0, 0, 0);
+    sahneGrubu.rotation.set(0, 0, 0);
+    controls.target.set(0, model.kamera.hedefY, 0);
+    animDurdur = false;
+    elRozet.textContent = "🎯 Karakter ortalandı";
+  }
+
+  function kameraCevir() {
+    kameraYonu = kameraYonu === "environment" ? "user" : "environment";
+    kameraAc(false);
+  }
+
   function kameraKapat() {
     if (kameraAkis) { kameraAkis.getTracks().forEach(t => t.stop()); kameraAkis = null; }
     if (kameraVideo) { kameraVideo.remove(); kameraVideo = null; }
+    elModu = false;
+    elTutuyor = false;
+    controls.enabled = true;
+    elKure.visible = false;
+    sonVideoZamani = -1;
+    elTanima.sifirla();
+    elCtx.clearRect(0, 0, elCanvas.width, elCanvas.height);
+    elCanvas.classList.add("gizli");
+    elHud.classList.add("gizli");
+    sahneKutu.classList.remove("tam-ekran");
     sahneKutu.style.background = "";
-    kameraDugme.textContent = "📷 Canlı AR";
+    document.body.style.overflow = "";
+    kameraDugme.textContent = "🖐️ El Hareketli AR";
     ipucu.textContent = "Parmağınla çevir · iki parmakla yakınlaş · bir parçaya dokun";
+    setTimeout(boyutla, 60);
   }
-  async function kameraToggle() {
-    if (kameraAkis) { kameraKapat(); return; }
+
+  async function kameraAc(toggle = true) {
+    if (toggle && kameraAkis) { kameraKapat(); return; }
     if (!navigator.mediaDevices?.getUserMedia) {
       alert("Bu tarayıcıda canlı kamera erişimi desteklenmiyor.");
       return;
     }
-    kameraDugme.disabled = true; kameraDugme.textContent = "Kamera açılıyor…";
+    if (kameraAkis) { kameraAkis.getTracks().forEach(t => t.stop()); kameraAkis = null; }
+    if (kameraVideo) { kameraVideo.remove(); kameraVideo = null; }
+
+    kameraDugme.disabled = true;
+    kameraDugme.textContent = "Kamera açılıyor…";
+    elRozet.textContent = "⏳ El takibi hazırlanıyor…";
     try {
       kameraAkis = await navigator.mediaDevices.getUserMedia({
-        video: { facingMode: { ideal: "environment" } }, audio: false
+        video: { facingMode: { ideal: kameraYonu }, width: { ideal: 1280 }, height: { ideal: 720 } },
+        audio: false
       });
+      const aynali = kameraYonu === "user";
       kameraVideo = el("video", {
         autoplay: "", playsinline: "", muted: "",
-        style: "position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;border-radius:inherit"
+        style: `position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;border-radius:inherit;${aynali ? "transform:scaleX(-1);" : ""}`
       });
       kameraVideo.srcObject = kameraAkis;
+      sahneKutu.classList.add("tam-ekran");
       sahneKutu.style.background = "#000";
+      document.body.style.overflow = "hidden";
       renderer.domElement.style.position = "relative";
       renderer.domElement.style.zIndex = "1";
       sahneKutu.prepend(kameraVideo);
+      await kameraVideo.play().catch(() => {});
+
+      elCanvas.classList.remove("gizli");
+      elHud.classList.remove("gizli");
       kameraDugme.textContent = "✖ Kamerayı kapat";
-      ipucu.textContent = "📷 Canlı AR aktif: masanın üstünde dokun, parçala ve birleştir!";
+      ipucu.textContent = "☝️ Seç · 🤏 Tut & Taşı · 👋 Selamla · 👍 Animasyon · ✋ Dondur";
+      setTimeout(boyutla, 60);
+
+      // MediaPipe modelini arka planda başlat (ilk açılışta bir kez indirilir)
+      elModu = true;
+      sonVideoZamani = -1;
+      elTanima.sifirla();
+      if (!elTakipci) {
+        elTakipci = await elTakipciOlustur();
+      }
+      if (kameraAkis) {
+        elRozet.textContent = aynali ? "🖐️ Ön Kamera · Elini Göster" : "🖐️ Arka Kamera · Elini Göster";
+      }
     } catch (e) {
       kameraKapat();
-      alert("Kamera açılamadı (izin gerekli veya HTTPS ortamında deneyin): " + e.message);
+      alert("Kamera veya el takibi açılamadı (HTTPS ve kamera izni gerekli): " + e.message);
     } finally {
       kameraDugme.disabled = false;
     }
@@ -119,8 +199,18 @@ export async function baslat(kap, dersId, ders) {
   controls.enableDamping = true; controls.enablePan = false;
   controls.target.set(0, model.kamera.hedefY, 0);
 
+  const sahneGrubu = new THREE.Group();
+  scene.add(sahneGrubu);
   const kok = new THREE.Group();
-  scene.add(kok);
+  sahneGrubu.add(kok);
+
+  // El imleç küresi (El Hareketli AR aktifken elin 3B konumunu gösterir)
+  const elKure = new THREE.Mesh(
+    new THREE.SphereGeometry(0.14, 18, 18),
+    new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.85 })
+  );
+  elKure.visible = false;
+  scene.add(elKure);
 
   // --- İsteğe bağlı animasyonlu .glb karakter desteği (robotik, canlilar, hareket) ---
   let karakterMixer = null;
@@ -181,7 +271,7 @@ export async function baslat(kap, dersId, ders) {
       km.position.x -= sCenter.x;
       km.position.z -= sCenter.z;
       km.position.y -= sBox.min.y + 1.15;
-      scene.add(km);
+      sahneGrubu.add(km);
 
       if (kGltf.animations && kGltf.animations.length > 0) {
         karakterMixer = new THREE.AnimationMixer(km);
@@ -221,7 +311,12 @@ export async function baslat(kap, dersId, ders) {
 
   function boyutla() {
     const w = sahneKutu.clientWidth, h = sahneKutu.clientHeight;
+    if (!w || !h) return;
     renderer.setSize(w, h, false);
+    const dpr = Math.min(devicePixelRatio, 2);
+    elCanvas.width = Math.floor(w * dpr);
+    elCanvas.height = Math.floor(h * dpr);
+    elCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
     camera.aspect = w / h;
     const t = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * 2;
     const d = Math.max(model.kamera.boy / t, model.kamera.en / (t * camera.aspect)) * 1.08;
@@ -237,10 +332,122 @@ export async function baslat(kap, dersId, ders) {
 
   let calisiyor = true;
   const clock = new THREE.Clock();
-  (function dongu() {
+  const elRay = new THREE.Raycaster();
+  const elNdc = new THREE.Vector2();
+  const elDuzlem = new THREE.Plane();
+  const elHedef3B = new THREE.Vector3();
+  const kamYon = new THREE.Vector3();
+
+  function elKaresiIsle(simdiMs) {
+    if (!elModu || !elTakipci || !kameraVideo || kameraVideo.readyState < 2) return;
+    if (simdiMs - sonElZamani < 48) return; // Mobilde pil/FPS dengesi (~20 Hz)
+    sonElZamani = simdiMs;
+
+    const vTime = kameraVideo.currentTime;
+    if (vTime === sonVideoZamani) return;
+    sonVideoZamani = vTime;
+
+    const sonuc = elTakipci.detectForVideo(kameraVideo, simdiMs);
+    const w = sahneKutu.clientWidth, h = sahneKutu.clientHeight;
+    if (!sonuc.landmarks || !sonuc.landmarks.length) {
+      elCtx.clearRect(0, 0, w, h);
+      elKure.visible = false;
+      elTanima.sifirla();
+      if (elTutuyor) { elTutuyor = false; controls.enabled = true; if (idleAd) animOynat(idleAd, false); }
+      if (sonHareket !== EL_HAREKET.Yok) {
+        sonHareket = EL_HAREKET.Yok;
+        elRozet.textContent = hareketEtiketi(sonHareket);
+      }
+      return;
+    }
+
+    const aynali = kameraYonu === "user";
+    const lm = sonuc.landmarks[0].map(p =>
+      coverKoordinat(p, kameraVideo.videoWidth, kameraVideo.videoHeight, w, h, aynali)
+    );
+    const simdiSn = simdiMs * 0.001;
+    const hareket = elTanima.tani(lm, simdiSn);
+    iskeletCiz(elCtx, lm, w, h, hareket);
+
+    if (hareket !== sonHareket) {
+      sonHareket = hareket;
+      elRozet.textContent = hareketEtiketi(hareket);
+    }
+
+    // Aktif 2B noktayı 3B kameradan sahne düzlemine yansıt
+    let pt;
+    if (hareket === EL_HAREKET.Tut || hareket === EL_HAREKET.Tasi) pt = kiskacOrtasi(lm);
+    else if (hareket === EL_HAREKET.Duraklat || hareket === EL_HAREKET.Selamla) pt = avucMerkezi(lm);
+    else pt = lm[8];
+
+    elNdc.set(pt.x * 2 - 1, -(pt.y * 2 - 1));
+    elRay.setFromCamera(elNdc, camera);
+    camera.getWorldDirection(kamYon);
+    elDuzlem.setFromNormalAndCoplanarPoint(kamYon.clone().negate(), sahneGrubu.position);
+    elRay.ray.intersectPlane(elDuzlem, elHedef3B);
+
+    elKure.visible = true;
+    elKure.position.copy(elHedef3B);
+    elKure.material.color.setHex(
+      hareket === EL_HAREKET.Tut || hareket === EL_HAREKET.Tasi ? 0xfbbf24 :
+      hareket === EL_HAREKET.Selamla ? 0x34d399 :
+      hareket === EL_HAREKET.Onayla ? 0xa3e635 :
+      hareket === EL_HAREKET.Duraklat ? 0xfb7185 : 0x38bdf8
+    );
+
+    if (hareket === EL_HAREKET.Sec && simdiSn - sonSecimZamani > 0.85) {
+      const vur = elRay.intersectObjects(kok.children, true).find(v => v.object.visible);
+      if (vur) {
+        sonSecimZamani = simdiSn;
+        dokunmaEfekti();
+        const id = vur.object.userData.parcaId;
+        oyunda ? oyunDokun(id) : sec(id);
+      }
+    } else if (hareket === EL_HAREKET.Tut || hareket === EL_HAREKET.Tasi) {
+      if (!elTutuyor) {
+        elTutuyor = true;
+        controls.enabled = false;
+        tutBasBoy = avucBoyutu(lm);
+        tutBasZ = sahneGrubu.position.z;
+        const yurume = [...karakterAksiyonlari.keys()].find(n => /walk|run/i.test(n));
+        if (yurume) animOynat(yurume, false);
+        dokunmaEfekti();
+      }
+      const boyOran = THREE.MathUtils.clamp(avucBoyutu(lm) / Math.max(tutBasBoy, 0.01), 0.72, 1.45);
+      const hedefZ = THREE.MathUtils.clamp(tutBasZ + (boyOran - 1) * 2.2, -1.8, 1.8);
+      sahneGrubu.position.x = THREE.MathUtils.lerp(sahneGrubu.position.x, THREE.MathUtils.clamp(elHedef3B.x, -2.5, 2.5), 0.28);
+      sahneGrubu.position.y = THREE.MathUtils.lerp(sahneGrubu.position.y, THREE.MathUtils.clamp(elHedef3B.y, -1.4, 1.6), 0.28);
+      sahneGrubu.position.z = THREE.MathUtils.lerp(sahneGrubu.position.z, hedefZ, 0.2);
+    } else if (hareket === EL_HAREKET.Birak && elTutuyor) {
+      elTutuyor = false;
+      controls.enabled = true;
+      if (idleAd) animOynat(idleAd, false);
+    } else if (hareket === EL_HAREKET.Selamla && simdiSn - sonSelamZamani > 1.5) {
+      sonSelamZamani = simdiSn;
+      dokunmaEfekti();
+      const wave = [...karakterAksiyonlari.keys()].find(n => /wave|dance|run/i.test(n));
+      if (wave) animOynat(wave, true);
+      else tepkiAnimasyonu();
+      oku("Merhaba! Elini salladığını gördüm!");
+    } else if (hareket === EL_HAREKET.Onayla && simdiSn - sonSelamZamani > 1.4) {
+      sonSelamZamani = simdiSn;
+      dokunmaEfekti();
+      const okAnim = [...karakterAksiyonlari.keys()].find(n => /thumbs|yes|jump|dance/i.test(n));
+      if (okAnim) animOynat(okAnim, true);
+      else tepkiAnimasyonu();
+    } else if (hareket === EL_HAREKET.Duraklat && simdiSn - sonDuraklatZamani > 1.4) {
+      sonDuraklatZamani = simdiSn;
+      animDurdur = !animDurdur;
+      elRozet.textContent = animDurdur ? "⏸️ Animasyon Durdu" : "▶️ Animasyon Devam";
+      dokunmaEfekti();
+    }
+  }
+
+  (function dongu(simdiMs) {
     if (!calisiyor) return;
     const dt = Math.min(clock.getDelta(), 0.05);
-    if (karakterMixer) karakterMixer.update(dt);
+    elKaresiIsle(simdiMs || performance.now());
+    if (karakterMixer && !animDurdur) karakterMixer.update(dt);
     for (const p of Object.values(parcalar)) {
       p.nesne.position.lerp(p.hedef, 0.14);
       p.nesne.quaternion.slerp(p.hedefQ, 0.14);
@@ -375,9 +582,11 @@ export async function baslat(kap, dersId, ders) {
         document.getElementById("ar-perde").classList.remove("acik");
         if (url) URL.revokeObjectURL(url);
       };
-      document.getElementById("ar-not").textContent = mv.canActivateAR === false
-        ? "Bu cihazda AR açılmıyor; modeli burada çevirerek inceleyebilirsin."
-        : "Telefonunu masaya ya da yere doğrult.";
+      document.getElementById("ar-not").textContent = ders.karakterGlb
+        ? "Not: Yerel AR (Scene Viewer/Quick Look) el takibini desteklemez. El hareketiyle yönetmek için '🖐️ El Hareketli AR' düğmesini kullan!"
+        : (mv.canActivateAR === false
+          ? "Bu cihazda AR açılmıyor; modeli burada çevirerek inceleyebilirsin."
+          : "Telefonunu masaya ya da yere doğrult.");
     } catch (h) {
       alert("AR modeli hazırlanamadı: " + h.message);
     } finally {

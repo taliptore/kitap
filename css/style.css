@@ -70,7 +70,14 @@ button { font: inherit; cursor: pointer; }
 /* 3B sahne */
 .sahne { position: relative; height: 380px; border-radius: 14px; overflow: hidden; background: radial-gradient(circle at 50% 40%, #1f3b66, #0b1526); touch-action: none; }
 .sahne canvas { display: block; width: 100%; height: 100%; }
-.sahne-ipucu { position: absolute; left: 10px; bottom: 10px; right: 10px; color: #dbe8ff; font-size: 14px; text-align: center; pointer-events: none; }
+.sahne-ipucu { position: absolute; left: 10px; bottom: 10px; right: 10px; color: #dbe8ff; font-size: 14px; text-align: center; pointer-events: none; z-index: 3; text-shadow: 0 1px 4px rgba(0,0,0,.75); }
+.sahne.tam-ekran { position: fixed; inset: 0; width: 100vw; height: 100dvh; border-radius: 0; z-index: 60; }
+.el-iskelet { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
+.el-hud { position: absolute; top: max(12px, env(safe-area-inset-top)); left: 10px; right: 10px; z-index: 4; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.el-rozet { background: rgba(7,15,28,.78); color: #e0f2fe; border: 1px solid rgba(56,189,248,.45); border-radius: 99px; padding: 7px 14px; font-weight: 800; font-size: 14px; backdrop-filter: blur(8px); }
+.el-butonlar { display: flex; gap: 6px; flex-wrap: wrap; }
+.el-buton { background: rgba(7,15,28,.8); color: #fff; border: 1px solid rgba(255,255,255,.28); border-radius: 99px; padding: 7px 12px; font-weight: 700; font-size: 13px; cursor: pointer; backdrop-filter: blur(8px); }
+.el-buton.el-kapat { background: rgba(220,38,38,.85); border-color: rgba(255,255,255,.35); }
 .kaydirici { width: 100%; accent-color: var(--ana); height: 32px; }
 .bilgi { border-left: 6px solid var(--ana); background: #f3f8ff; border-radius: 10px; padding: 10px 12px; margin-top: 10px; min-height: 52px; }
 .bilgi b { display: block; font-size: 20px; }

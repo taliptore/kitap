@@ -102,7 +102,7 @@ function videoGoster(kap) {
     el("div", { class: "kart" },
       el("h2", {}, "Sonra ne yapalım?"),
       el("div", { class: "dugmeler" },
-        el("button", { class: "dugme", onclick: () => ac("parcala") }, "🧩 Parçala ve birleştir"),
+        el("button", { class: "dugme", onclick: () => ac("parcala") }, ders.karakterGlb ? "🖐️ 3B Karakter & El Hareketli AR" : "🧩 Parçala ve birleştir"),
         el("button", { class: "dugme ikincil", onclick: () => ac("deney") }, "🧪 Deneyi yap"),
         el("button", { class: "dugme ikincil", onclick: () => ac("test") }, "⭐ Kendini dene")))
   );
