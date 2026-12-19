@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Öğretmen sayfası</title>
-  <link rel="stylesheet" href="css/style.css?v=14">
-  <link rel="stylesheet" href="css/rehber.css?v=14">
-  <script src="js/dersler.js?v=14"></script>
+  <link rel="stylesheet" href="css/style.css?v=15">
+  <link rel="stylesheet" href="css/rehber.css?v=15">
+  <script src="js/dersler.js?v=15"></script>
 </head>
 <body class="ogretmen">
   <main id="sayfa"></main>
@@ -18,7 +18,7 @@
     if (!ders?.rehber) {
       sayfa.append(el("h1", {}, "Bu dersin öğretmen sayfası yok"), el("a", { href: "index.html" }, "Tüm dersler"));
     } else {
-      const R = (await import(`./js/rehber-${ders.rehber}.js?v=14`)).default, O = R.ogretmen;
+      const R = (await import(`./js/rehber-${ders.rehber}.js?v=15`)).default, O = R.ogretmen;
       document.title = `${ders.baslik} · Öğretmen sayfası`;
       const liste = (ad, ogeler) => [el("h2", {}, ad), el("ul", {}, ogeler.map(x => el("li", {}, x)))];
       const tablo = (baslik, satirlar) => el("div", { class: "tablo" }, el("table", {},

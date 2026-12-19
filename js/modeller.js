@@ -453,5 +453,46 @@ export const MODELLER = {
       kamera: { hedefY: 0.05, en: 5.0, boy: 3.4, topluEn: 3.6, topluBoy: 2.6 },
       arOlcek: 0.45
     };
+  },
+
+  safari() {
+    const v = (x, y, z = 0) => new THREE.Vector3(x, y, z);
+    const nokta = (renk) => {
+      const g = new THREE.Group();
+      const cekirdek = new THREE.Mesh(
+        new THREE.SphereGeometry(0.15, 24, 24),
+        new THREE.MeshStandardMaterial({ color: renk, emissive: renk, emissiveIntensity: 0.75, roughness: 0.25 })
+      );
+      const halka = new THREE.Mesh(
+        new THREE.TorusGeometry(0.23, 0.028, 10, 32),
+        new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: renk, emissiveIntensity: 0.45, transparent: true, opacity: 0.85 })
+      );
+      g.add(cekirdek, halka);
+      return g;
+    };
+    return {
+      sira: ["bas", "yele", "bacak", "kuyruk"],
+      nesneler: {
+        bas: nokta(0xfbbf24),
+        yele: nokta(0x22c55e),
+        bacak: nokta(0x38bdf8),
+        kuyruk: nokta(0xf472b6)
+      },
+      toplu: {
+        bas: v(0.45, 0.65, 0.68),
+        yele: v(0.22, 0.42, 0.28),
+        bacak: v(0.28, -0.65, 0.22),
+        kuyruk: v(-0.45, 0.02, -0.78)
+      },
+      dagitik: {
+        bas: v(1.75, 0.95, 0.2),
+        yele: v(-1.75, 0.95, 0.2),
+        bacak: v(1.85, -0.55, 0.2),
+        kuyruk: v(-1.85, -0.55, 0.2)
+      },
+      oyunYerleri: [v(-1.9, 1.0), v(1.9, 1.0), v(-1.9, -0.6), v(1.9, -0.6)],
+      kamera: { hedefY: -0.05, en: 5.0, boy: 3.3, topluEn: 2.9, topluBoy: 2.5 },
+      arOlcek: 0.45
+    };
   }
 };

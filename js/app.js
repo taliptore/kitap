@@ -104,7 +104,7 @@ function videoGoster(kap) {
       el("div", { class: "dugmeler" },
         ders.oyunOncelikli
           ? [
-              el("button", { class: "dugme", onclick: () => ac("deney") }, "🎈 AR Balon Avı Oyununu Başlat"),
+              el("button", { class: "dugme", onclick: () => ac("deney") }, ders.oyunDugme || "🎈 AR Balon Avı Oyununu Başlat"),
               el("button", { class: "dugme ikincil", onclick: () => ac("parcala") }, "🖐️ 3B Karakter & El Hareketli AR"),
               el("button", { class: "dugme ikincil", onclick: () => ac("test") }, "⭐ Sesli Mini Test")
             ]

@@ -341,5 +341,41 @@ window.DERSLER = {
       { soru: "🐸 Hangi hayvan yeşil renktedir ve zıplar?", secenekler: ["🦊 Tilki", "🐸 Kurbağa", "🐼 Panda"], dogru: 1 },
       { soru: "🏀 Basketbol topu hangi şekle benzer?", secenekler: ["🔺 Üçgen", "⬜ Kare", "⚪ Daire"], dogru: 2 }
     ]
+  },
+
+  safari: {
+    sinif: "3. Sınıf Fen Bilimleri",
+    unite: "Canlılar Dünyasına Yolculuk",
+    baslik: "AR Doğa Safari: Hayvanlar & Yaşam Alanları",
+    simge: "🦜",
+    renk: "#16a34a",
+    kitapSayfasi: "Oyun 2",
+    oyunOncelikli: true,
+    oyunDugme: "🦜 AR Doğa Safari Oyununu Başlat",
+    video: {
+      youtube: "",
+      mp4: "",
+      ozet: "Gerçek 3B animasyonlu Papağan, At, Flamingo ve Tilki odanda uçuyor ve koşuyor! Elini uzatıp her hayvanı doğru yaşam alanına ve yiyeceğine götür, finalde 4 hayvanı birden odanda izle!"
+    },
+    model: "safari",
+    karakterGlb: "modeller/Horse.glb",
+    karakterBoy: 2.05,
+    karakterYonY: 0.55,
+    oyunMesaji: "Dört nala koşan atın 4 bölümünü bul! Başından başla, ipucundaki noktaya dokun.",
+    parcalar: {
+      bas: { ad: "Keskin Göz ve Kulaklar", ipucu: "Atın başındaki sarı nokta: çevreyi geniş açıyla görür.", aciklama: "Atların gözleri başının yanlarındadır; böylece arkadan gelen tehlikeleri bile çok rahat fark edebilirler." },
+      yele: { ad: "Yele ve Boyun", ipucu: "Boyun kısmındaki yeşil nokta: rüzgârda dalgalanan kıllar.", aciklama: "Atın yelesi boynunu soğuktan, güneşten ve sineklerden korur." },
+      bacak: { ad: "Güçlü Bacaklar ve Toynak", ipucu: "Bacaktaki mavi nokta: hızla koşmasını sağlar.", aciklama: "Uzun ve güçlü bacakları ile sert toynakları sayesinde atlar çayırda çok hızlı ve uzun süre koşabilir." },
+      kuyruk: { ad: "Denge Kuyruğu", ipucu: "Arkadaki pembe nokta: sinekleri kovar ve denge sağlar.", aciklama: "At kuyruğu hem sinekleri uzak tutar hem de hızlı dönüşlerde dengeye yardım eder." }
+    },
+    deney: "safari",
+    test: [
+      { soru: "🦜 Papağan hangi yaşam alanında yaşar ve meyve yer?", secenekler: ["🌴 Tropik Orman", "🧊 Kutup Buzulları", "🌋 Yanardağ"], dogru: 0 },
+      { soru: "🐎 At nasıl beslenen bir canlıdır?", secenekler: ["Etçil", "Otçul", "Böcekçil"], dogru: 1 },
+      { soru: "🦩 Uzun bacaklı flamingo genellikle nerede yaşar?", secenekler: ["Çöl ortasında", "Göl ve sulak alanlarda", "Buzul tepesinde"], dogru: 1 },
+      { soru: "🦊 Tilki hangi özellik sayesinde soğuk kış gecelerinde ısınır?", secenekler: ["Yüzgeçleri sayesinde", "Kalın kürkü ve tüylü kuyruğuyla", "Kanatlarıyla"], dogru: 1 },
+      { soru: "Hangi hayvan kanatlarını çırparak gökyüzünde uçar?", secenekler: ["At", "Tilki", "Papağan"], dogru: 2 },
+      { soru: "Doğadaki tüm canlıların yaşamlarını sürdürdüğü doğal ortama ne denir?", secenekler: ["Yaşam alanı (Habitat)", "Kısa devre", "Mıknatıs"], dogru: 0 }
+    ]
   }
 };
