@@ -413,5 +413,41 @@ window.DERSLER = {
       { soru: "Kale filesi hızlı gelen topu nasıl durdurur?", secenekler: ["Sürtünme ve esneme ile yavaşlatır", "Topu daha da hızlandırır", "Topu eritir"], dogru: 0 },
       { soru: "Kuvvetin büyüklüğü ve yönü değiştirilirse top ne yapar?", secenekler: ["Her zaman aynı yere gider", "Farklı hız ve yönde hareket eder", "Havada donar"], dogru: 1 }
     ]
+  },
+
+  basketbol: {
+    sinif: "4. Sınıf Fen Bilimleri",
+    unite: "Yer Çekimi, Kuvvet ve Yörünge",
+    baslik: "AR Basketbol: Potaya Şut",
+    simge: "🏀",
+    renk: "#f97316",
+    kitapSayfasi: "Oyun 4",
+    oyunOncelikli: true,
+    oyunDugme: "🏀 AR Basketbol Oyununu Başlat",
+    video: {
+      youtube: "",
+      mp4: "",
+      ozet: "Salonun ortasına 3B potayı koy, topu elinle tut ve yay çizdirerek potaya fırlat! Robo-Dost her baskette seninle dans ederek kutlayacak."
+    },
+    model: "basketbol",
+    karakterGlb: "modeller/RobotExpressive.glb",
+    karakterBoy: 2.15,
+    karakterYonY: 0,
+    oyunMesaji: "Basketbol sahasındaki 4 noktayı bul! Pota tahtasından başla.",
+    parcalar: {
+      pota: { ad: "Pota Tahtası (Panya)", ipucu: "Üstteki beyaz nokta: topun çarpıp çembere yöneldiği yüzey.", aciklama: "Panya, yüksekten gelen topu yansıtarak çemberin içine doğru yönlendirir." },
+      cember: { ad: "Çember ve File", ipucu: "Soldaki turuncu nokta: topun içinden geçtiği hedef halka.", aciklama: "Top çemberden geçtiğinde file sürtünme ve esneme ile topun hızını yavaşlatır." },
+      top: { ad: "Basketbol Topu", ipucu: "Alttaki sarı nokta: esnek olduğu için yere çarpınca zıplayan top.", aciklama: "İçindeki sıkıştırılmış hava sayesinde top yere çarptığında enerjiyi koruyarak yukarı zıplar." },
+      atis: { ad: "Parabolik Atış Yayı", ipucu: "Sağdaki mavi nokta: yer çekimi etkisiyle oluşan eğri yol.", aciklama: "Yukarı doğru fırlatılan top, yer çekimi yüzünden önce yavaşlar sonra aşağı inerek eğri (yay) çizer." }
+    },
+    deney: "basketbol",
+    test: [
+      { soru: "Yukarı fırlatılan basketbol topunun tekrar yere düşmesine hangi kuvvet sebep olur?", secenekler: ["Yer çekimi kuvveti", "Manyetik kuvvet", "Işık kuvveti"], dogru: 0 },
+      { soru: "Basketbol topu havada ilerlerken nasıl bir yol (yörünge) izler?", secenekler: ["Dümdüz yukarı sonsuza gider", "Eğri bir yay (parabol) çizer", "Zikzak çizer"], dogru: 1 },
+      { soru: "Top yere çarptığında tekrar yukarı zıplamasını sağlayan özellik nedir?", secenekler: ["Esneklik ve içindeki hava basıncı", "Rengi", "Ağırlığı olmaması"], dogru: 0 },
+      { soru: "Topun panya tahtasına çarpıp çembere yönelmesi hangi harekete örnektir?", secenekler: ["Yön değiştirme", "Durdurma", "Erime"], dogru: 0 },
+      { soru: "Basket olduktan sonra file topu nasıl etkiler?", secenekler: ["Daha da hızlandırır", "Sürtünme ile yavaşlatır", "Yukarı fırlatır"], dogru: 1 },
+      { soru: "Daha uzaktan basket atmak için topa nasıl vurmalıyız?", secenekler: ["Daha büyük itme kuvvetiyle", "Daha küçük kuvvetle", "Hiç dokunmadan"], dogru: 0 }
+    ]
   }
 };
