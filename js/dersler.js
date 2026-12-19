@@ -762,3 +762,13 @@ window.DERSLER = {
     ]
   }
 };
+
+// Kodsuz editörde (editor.html) oluşturulan yerel özel dersleri güvenli şekilde birleştir
+if (typeof localStorage !== "undefined") {
+  try {
+    const ozel = JSON.parse(localStorage.getItem("kk_ozel_dersler") || "{}");
+    if (ozel && typeof ozel === "object") {
+      Object.assign(window.DERSLER, ozel);
+    }
+  } catch {}
+}

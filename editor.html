@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kodsuz Ders & Karekod Editörü</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#2f7de1">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css?v=23">
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+  <script src="js/dersler.js?v=23"></script>
+  <style>
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .alan { display: flex; flex-direction: column; gap: 4px; font-weight: 700; font-size: 14px; }
+    .alan input, .alan select, .alan textarea {
+      font: inherit; padding: 10px 12px; border-radius: 10px; border: 2px solid #d5e0ec; font-weight: 500;
+    }
+    .soru-kutu { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 12px; padding: 12px; display: grid; gap: 8px; }
+    .kod-cikti { width: 100%; min-height: 150px; font-family: ui-monospace, Consolas, monospace; font-size: 12px; padding: 10px; border-radius: 10px; border: 1px solid #cbd5e1; background: #0f172a; color: #e2e8f0; }
+    #qr-onizleme canvas { max-width: 190px; border-radius: 12px; border: 1px solid #e2e8f0; display: block; margin: 10px auto; }
+  </style>
+</head>
+<body>
+  <header class="ust">
+    <div class="sar">
+      <a href="index.html">← Tüm dersler</a>
+      <div class="kucuk">Yayınevi & Öğretmen Aracı</div>
+      <h1>🛠️ Kodsuz Ders & Karekod Editörü</h1>
+      <p style="margin:6px 0 0;opacity:.92;font-size:15px">Kod yazmadan 2 dakikada yeni 3B AR dersi, test soruları ve yazdırılabilir karekod oluşturun.</p>
+    </div>
+  </header>
+
+  <main class="sar" style="display:grid;gap:14px">
+    <section class="kart">
+      <h2>1. Ders Bilgileri</h2>
+      <div class="form-grid">
+        <label class="alan">Ders Kimliği (kısa, Türkçe karaktersiz)
+          <input id="f-id" type="text" value="yeni_ornek" placeholder="ornek: gezegen_mars">
+        </label>
+        <label class="alan">Başlık
+          <input id="f-baslik" type="text" value="Mars Gezegeni Keşfi">
+        </label>
+        <label class="alan">Kademe
+          <select id="f-kademe">
+            <option>Okul Öncesi</option>
+            <option>İlkokul</option>
+            <option selected>Ortaokul</option>
+            <option>Lise</option>
+          </select>
+        </label>
+        <label class="alan">Sınıf & Ders
+          <input id="f-sinif" type="text" value="5. Sınıf Fen Bilimleri">
+        </label>
+        <label class="alan">Ünite
+          <input id="f-unite" type="text" value="Güneş Sistemi ve Uzay">
+        </label>
+        <label class="alan">Kitap Sayfası
+          <input id="f-sayfa" type="text" value="Sayfa 112">
+        </label>
+        <label class="alan">Simge (Emoji)
+          <input id="f-simge" type="text" value="🚀">
+        </label>
+        <label class="alan">Tema Rengi
+          <input id="f-renk" type="color" value="#2563eb" style="height:44px;padding:4px">
+        </label>
+        <label class="alan">3B Animasyonlu Karakter
+          <select id="f-glb">
+            <option value="modeller/RobotExpressive.glb">🤖 Robo-Dost (14 Animasyon)</option>
+            <option value="modeller/Fox.glb">🦊 Orman Tilkisi</option>
+            <option value="modeller/Parrot.glb">🦜 Papağan</option>
+            <option value="modeller/Horse.glb">🐎 At</option>
+            <option value="modeller/Flamingo.glb">🦩 Flamingo</option>
+            <option value="modeller/Soldier.glb">🏃 Kahraman (Mixamo)</option>
+          </select>
+        </label>
+      </div>
+      <label class="alan" style="margin-top:12px">Kısa Konu Özeti
+        <textarea id="f-ozet" rows="2">Bu derste 3B animasyonlu karakter eşliğinde konuyu inceleyip etkileşimli testi çözeceğiz.</textarea>
+      </label>
+    </section>
+
+    <section class="kart">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+        <h2 style="margin:0">2. Test Soruları</h2>
+        <button class="dugme ikincil kucuk" id="soru-ekle-btn">➕ Soru Ekle</button>
+      </div>
+      <div id="sorular-alan" style="display:grid;gap:10px;margin-top:12px"></div>
+    </section>
+
+    <section class="kart">
+      <h2>3. Kaydet, Önizle, Karekod İndir & Yayınla</h2>
+      <div class="dugmeler">
+        <button class="dugme" id="kaydet-btn">💾 Cihazda Kaydet & Canlı Önizle</button>
+        <button class="dugme ikincil" id="qr-btn">🔳 Karekod Üret</button>
+        <button class="dugme ikincil" id="kopyala-btn">📋 dersler.js Kodunu Kopyala</button>
+        <button class="dugme ikincil" id="json-indir-btn">⬇ JSON İndir</button>
+      </div>
+      <div id="durum" class="soluk" style="margin-top:10px;font-weight:700"></div>
+      <div id="qr-onizleme" style="text-align:center"></div>
+      <textarea id="kod-cikti" class="kod-cikti" readonly placeholder="Üretilen JS/JSON kodu burada görünecek..."></textarea>
+    </section>
+
+    <section class="kart">
+      <h2>📚 Bu Cihazda Eklediğiniz Özel Dersler</h2>
+      <div id="ozel-liste" style="display:grid;gap:8px"></div>
+    </section>
+  </main>
+
+  <script>
+    const ANAHTAR = "kk_ozel_dersler";
+    const sorular = [
+      { soru: "Güneş'ten aldığı ışığı yansıtan gök cismi hangisidir?", secenekler: ["Ay", "Yıldız", "Lamba"], dogru: 0 },
+      { soru: "Kızıl gezegen olarak bilinen gezegen hangisidir?", secenekler: ["Venüs", "Mars", "Neptün"], dogru: 1 }
+    ];
+
+    const sorularAlan = document.getElementById("sorular-alan");
+    const kodCikti = document.getElementById("kod-cikti");
+    const durumEl = document.getElementById("durum");
+
+    function ozelOku() {
+      try { return JSON.parse(localStorage.getItem(ANAHTAR) || "{}"); } catch { return {}; }
+    }
+    function ozelYaz(obj) {
+      localStorage.setItem(ANAHTAR, JSON.stringify(obj));
+    }
+
+    function temizId(str) {
+      return (str || "yeni_ders").toLowerCase()
+        .replace(/ç/g,"c").replace(/ğ/g,"g").replace(/ı/g,"i").replace(/ö/g,"o").replace(/ş/g,"s").replace(/ü/g,"u")
+        .replace(/[^a-z0-9_]+/g, "_").replace(/^_+|_+$/g, "") || "yeni_ders";
+    }
+
+    function sorulariCiz() {
+      sorularAlan.innerHTML = "";
+      sorular.forEach((q, idx) => {
+        const kutu = document.createElement("div");
+        kutu.className = "soru-kutu";
+        kutu.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <b>Soru ${idx + 1}</b>
+            <button type="button" class="dugme ikincil kucuk" data-sil="${idx}">Sil</button>
+          </div>
+          <input type="text" data-q="${idx}" value="${q.soru.replace(/"/g, "&quot;")}" placeholder="Soru metni">
+          <div class="form-grid">
+            <input type="text" data-opt="${idx}-0" value="${q.secenekler[0].replace(/"/g, "&quot;")}" placeholder="A seçeneği">
+            <input type="text" data-opt="${idx}-1" value="${q.secenekler[1].replace(/"/g, "&quot;")}" placeholder="B seçeneği">
+            <input type="text" data-opt="${idx}-2" value="${q.secenekler[2].replace(/"/g, "&quot;")}" placeholder="C seçeneği">
+            <select data-dogru="${idx}">
+              <option value="0" ${q.dogru === 0 ? "selected" : ""}>Doğru: A</option>
+              <option value="1" ${q.dogru === 1 ? "selected" : ""}>Doğru: B</option>
+              <option value="2" ${q.dogru === 2 ? "selected" : ""}>Doğru: C</option>
+            </select>
+          </div>
+        `;
+        kutu.querySelector(`[data-sil="${idx}"]`).onclick = () => { if (sorular.length > 1) { sorular.splice(idx, 1); sorulariCiz(); } };
+        kutu.querySelector(`[data-q="${idx}"]`).oninput = e => { sorular[idx].soru = e.target.value; };
+        [0, 1, 2].forEach(k => kutu.querySelector(`[data-opt="${idx}-${k}"]`).oninput = e => { sorular[idx].secenekler[k] = e.target.value; });
+        kutu.querySelector(`[data-dogru="${idx}"]`).onchange = e => { sorular[idx].dogru = Number(e.target.value); };
+        sorularAlan.appendChild(kutu);
+      });
+    }
+
+    function dersObjesiOlustur() {
+      const id = temizId(document.getElementById("f-id").value);
+      document.getElementById("f-id").value = id;
+      const ders = {
+        sinif: document.getElementById("f-sinif").value.trim() || "5. Sınıf",
+        kademe: document.getElementById("f-kademe").value,
+        unite: document.getElementById("f-unite").value.trim() || "Özel Ünite",
+        baslik: document.getElementById("f-baslik").value.trim() || "Yeni Ders",
+        simge: document.getElementById("f-simge").value.trim() || "📘",
+        renk: document.getElementById("f-renk").value || "#2563eb",
+        kitapSayfasi: document.getElementById("f-sayfa").value.trim() || "Sayfa 1",
+        video: { youtube: "", mp4: "", ozet: document.getElementById("f-ozet").value.trim() },
+        model: "robotik",
+        karakterGlb: document.getElementById("f-glb").value,
+        karakterBoy: 2.15,
+        karakterYonY: 0,
+        oyunMesaji: "4 noktaya sırayla dokunarak konuyu keşfet!",
+        parcalar: {
+          algilayici: { ad: "1. Kavram", ipucu: "Üstteki mavi nokta.", aciklama: "Konunun temel giriş kavramıdır." },
+          islemci: { ad: "2. Kavram", ipucu: "Ortadaki sarı nokta.", aciklama: "Ana ilke ve kuralı açıklar." },
+          motor: { ad: "3. Kavram", ipucu: "Sağdaki yeşil nokta.", aciklama: "Günlük yaşam örneğini gösterir." },
+          batarya: { ad: "4. Kavram", ipucu: "Alttaki mor nokta.", aciklama: "Özet ve değerlendirme bölümüdür." }
+        },
+        deney: "robotik",
+        test: sorular.map(q => ({ soru: q.soru, secenekler: [...q.secenekler], dogru: q.dogru }))
+      };
+      return { id, ders };
+    }
+
+    function qrCiz(id, baslik) {
+      const taban = location.href.replace(/editor\.html.*$/, "");
+      const adres = `${taban}ders.html?k=${encodeURIComponent(id)}`;
+      const qr = qrcode(0, "M");
+      qr.addData(adres); qr.make();
+      const n = qr.getModuleCount(), k = 7, pad = 20;
+      const c = document.createElement("canvas");
+      c.width = n * k + pad * 2; c.height = n * k + pad * 2 + 40;
+      const g = c.getContext("2d");
+      g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height);
+      g.fillStyle = "#0f172a";
+      for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (qr.isDark(y, x)) g.fillRect(pad + x * k, pad + y * k, k, k);
+      g.font = "bold 18px sans-serif"; g.textAlign = "center";
+      g.fillText(baslik.slice(0, 26), c.width / 2, n * k + pad + 26);
+
+      const alan = document.getElementById("qr-onizleme");
+      alan.innerHTML = "";
+      const indir = document.createElement("a");
+      indir.textContent = "⬇ Karekod PNG İndir";
+      indir.className = "dugme ikincil kucuk";
+      indir.download = `karekod-${id}.png`;
+      indir.href = c.toDataURL("image/png");
+      alan.append(c, indir);
+    }
+
+    function ozelListeyiCiz() {
+      const liste = document.getElementById("ozel-liste");
+      const ozel = ozelOku();
+      const keys = Object.keys(ozel);
+      liste.innerHTML = "";
+      if (!keys.length) {
+        liste.innerHTML = `<span class="soluk">Henüz özel ders eklemediniz.</span>`;
+        return;
+      }
+      for (const id of keys) {
+        const d = ozel[id];
+        const satir = document.createElement("div");
+        satir.style.cssText = "display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:10px;border-radius:12px;background:#f8fafc;border:1px solid #e2e8f0";
+        satir.innerHTML = `<div><b>${d.simge} ${d.baslik}</b> <span class="soluk">(${id} · ${d.kademe})</span></div>`;
+        const btnler = document.createElement("div");
+        btnler.className = "dugmeler";
+        const ac = document.createElement("a");
+        ac.className = "dugme kucuk"; ac.href = `ders.html?k=${encodeURIComponent(id)}`; ac.textContent = "▶ Aç";
+        const sil = document.createElement("button");
+        sil.className = "dugme ikincil kucuk"; sil.textContent = "Sil";
+        sil.onclick = () => { const t = ozelOku(); delete t[id]; ozelYaz(t); ozelListeyiCiz(); };
+        btnler.append(ac, sil);
+        satir.append(btnler);
+        liste.append(satir);
+      }
+    }
+
+    document.getElementById("soru-ekle-btn").onclick = () => {
+      sorular.push({ soru: "Yeni soru metni?", secenekler: ["Seçenek A", "Seçenek B", "Seçenek C"], dogru: 0 });
+      sorulariCiz();
+    };
+
+    document.getElementById("kaydet-btn").onclick = () => {
+      const { id, ders } = dersObjesiOlustur();
+      const ozel = ozelOku();
+      ozel[id] = ders;
+      ozelYaz(ozel);
+      kodCikti.value = `  ${id}: ${JSON.stringify(ders, null, 2)},`;
+      qrCiz(id, ders.baslik);
+      ozelListeyiCiz();
+      durumEl.innerHTML = `✅ Kaydedildi! <a href="ders.html?k=${encodeURIComponent(id)}">Dersi hemen aç →</a>`;
+    };
+
+    document.getElementById("qr-btn").onclick = () => {
+      const { id, ders } = dersObjesiOlustur();
+      kodCikti.value = `  ${id}: ${JSON.stringify(ders, null, 2)},`;
+      qrCiz(id, ders.baslik);
+    };
+
+    document.getElementById("kopyala-btn").onclick = async () => {
+      const { id, ders } = dersObjesiOlustur();
+      kodCikti.value = `  ${id}: ${JSON.stringify(ders, null, 2)},`;
+      try { await navigator.clipboard.writeText(kodCikti.value); durumEl.textContent = "📋 Panoya kopyalandı! js/dersler.js içine yapıştırabilirsiniz."; }
+      catch { durumEl.textContent = "Kodu aşağıdaki kutudan seçip kopyalayabilirsiniz."; }
+    };
+
+    document.getElementById("json-indir-btn").onclick = () => {
+      const { id, ders } = dersObjesiOlustur();
+      const blob = new Blob([JSON.stringify({ [id]: ders }, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `ders-${id}.json`;
+      a.click();
+    };
+
+    sorulariCiz();
+    ozelListeyiCiz();
+  </script>
+</body>
+</html>

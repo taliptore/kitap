@@ -6,9 +6,9 @@
   <title>Öğretmen sayfası</title>
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="theme-color" content="#2f7de1">
-  <link rel="stylesheet" href="css/style.css?v=22">
-  <link rel="stylesheet" href="css/rehber.css?v=22">
-  <script src="js/dersler.js?v=22"></script>
+  <link rel="stylesheet" href="css/style.css?v=23">
+  <link rel="stylesheet" href="css/rehber.css?v=23">
+  <script src="js/dersler.js?v=23"></script>
 </head>
 <body class="ogretmen">
   <main id="sayfa"></main>
@@ -20,7 +20,7 @@
     if (!ders?.rehber) {
       sayfa.append(el("h1", {}, "Bu dersin öğretmen sayfası yok"), el("a", { href: "index.html" }, "Tüm dersler"));
     } else {
-      const R = (await import(`./js/rehber-${ders.rehber}.js?v=22`)).default, O = R.ogretmen;
+      const R = (await import(`./js/rehber-${ders.rehber}.js?v=23`)).default, O = R.ogretmen;
       document.title = `${ders.baslik} · Öğretmen sayfası`;
       const liste = (ad, ogeler) => [el("h2", {}, ad), el("ul", {}, ogeler.map(x => el("li", {}, x)))];
       const tablo = (baslik, satirlar) => el("div", { class: "tablo" }, el("table", {},

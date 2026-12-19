@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Öğretmen İlerleme & Rapor Panosu</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#2f7de1">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css?v=23">
+  <script src="js/dersler.js?v=23"></script>
+  <style>
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+    .kpi { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 16px; padding: 16px; text-align: center; }
+    .kpi b { display: block; font-size: 30px; color: #0f172a; }
+    .kpi span { font-size: 13px; color: #64748b; font-weight: 700; }
+    .bar-sar { display: grid; gap: 10px; }
+    .bar-satir { display: grid; gap: 4px; font-weight: 700; font-size: 14px; }
+    .bar-iz { height: 14px; background: #e2e8f0; border-radius: 99px; overflow: hidden; }
+    .bar-dolu { height: 100%; background: linear-gradient(90deg, #0ea5e9, #22c55e); border-radius: 99px; transition: width .3s; }
+    .tablo-sar { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { padding: 10px 8px; border-bottom: 1px solid #e2e8f0; text-align: left; }
+    th { background: #f8fafc; font-weight: 800; color: #334155; }
+  </style>
+</head>
+<body>
+  <header class="ust">
+    <div class="sar">
+      <a href="index.html">← Tüm dersler</a>
+      <div class="kucuk">Analitik ve Dışa Aktarma</div>
+      <h1>📊 Öğretmen İlerleme & Rapor Panosu</h1>
+      <p style="margin:6px 0 0;opacity:.92;font-size:15px">Bu cihazdaki tüm ders, test yıldızı, 3B birleştirme ve deney ilerlemesini inceleyin ve Excel/JSON olarak dışa aktarın.</p>
+    </div>
+  </header>
+
+  <main class="sar" style="display:grid;gap:14px">
+    <section class="kart">
+      <div class="kpi-grid" id="kpi-alan"></div>
+      <div class="dugmeler" style="margin-top:14px">
+        <button class="dugme" id="csv-btn">⬇ Excel / CSV İndir</button>
+        <button class="dugme ikincil" id="json-btn">⬇ JSON Yedek İndir</button>
+        <label class="dugme ikincil" style="cursor:pointer">⬆ JSON Geri Yükle<input type="file" id="json-yukle" accept=".json" style="display:none"></label>
+        <button class="dugme ikincil" id="sifirla-btn">🗑 İlerlemeyi Sıfırla</button>
+      </div>
+    </section>
+
+    <section class="kart">
+      <h2>Kademe Bazlı Tamamlanma</h2>
+      <div class="bar-sar" id="bar-alan"></div>
+    </section>
+
+    <section class="kart">
+      <h2>Tüm Dersler Detay Tablosu</h2>
+      <div class="tablo-sar">
+        <table>
+          <thead>
+            <tr>
+              <th>Ders</th>
+              <th>Kademe</th>
+              <th>3B Parçala</th>
+              <th>AR Deney/Oyun</th>
+              <th>Test Yıldızı</th>
+            </tr>
+          </thead>
+          <tbody id="tablo-govde"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script type="module">
+    import { ilerlemeOku } from "./js/ortak.js";
+
+    const kademeBul = d => {
+      if (d.kademe) return d.kademe;
+      const s = d.sinif || "";
+      if (/okul öncesi/i.test(s)) return "Okul Öncesi";
+      if (/^[234]\.\s*sınıf/i.test(s)) return "İlkokul";
+      if (/^[5678]\.\s*sınıf/i.test(s)) return "Ortaokul";
+      if (/^(9|10|11|12)\.\s*sınıf/i.test(s)) return "Lise";
+      return "Tüm Kademeler";
+    };
+
+    function ciz() {
+      const ilerleme = ilerlemeOku();
+      const kayitlar = Object.entries(window.DERSLER || {});
+      const toplamDers = kayitlar.length;
+      let yildizToplam = 0, deneyTamam = 0, parcalaTamam = 0;
+      const kademeIstat = {};
+
+      const govde = document.getElementById("tablo-govde");
+      govde.innerHTML = "";
+
+      for (const [id, d] of kayitlar) {
+        const i = ilerleme[id] || {};
+        const k = kademeBul(d);
+        kademeIstat[k] = kademeIstat[k] || { toplam: 0, tamam: 0 };
+        kademeIstat[k].toplam += 1;
+        const aktifTamam = (i.test > 0 || i.deney || i.parcala) ? 1 : 0;
+        kademeIstat[k].tamam += aktifTamam;
+
+        yildizToplam += Number(i.test || 0);
+        if (i.deney) deneyTamam += 1;
+        if (i.parcala) parcalaTamam += 1;
+
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><a href="ders.html?k=${encodeURIComponent(id)}" style="text-decoration:none;color:#0f172a;font-weight:700">${d.simge} ${d.baslik}</a></td>
+          <td>${k}</td>
+          <td>${i.parcala ? "✅" : "⬜"}</td>
+          <td>${i.deney ? "✅" : "⬜"}</td>
+          <td>${i.test ? "⭐".repeat(i.test) : "—"}</td>
+        `;
+        govde.appendChild(tr);
+      }
+
+      const maxYildiz = toplamDers * 3;
+      const oran = maxYildiz ? Math.round((yildizToplam / maxYildiz) * 100) : 0;
+
+      document.getElementById("kpi-alan").innerHTML = `
+        <div class="kpi"><b>${toplamDers}</b><span>Toplam Ders & Oyun</span></div>
+        <div class="kpi"><b>${deneyTamam}</b><span>Tamamlanan AR Deney</span></div>
+        <div class="kpi"><b>${parcalaTamam}</b><span>3B Birleştirme</span></div>
+        <div class="kpi"><b>${yildizToplam} / ${maxYildiz}</b><span>Toplam Yıldız (%${oran})</span></div>
+      `;
+
+      const barAlan = document.getElementById("bar-alan");
+      barAlan.innerHTML = "";
+      for (const [k, v] of Object.entries(kademeIstat)) {
+        const yuzde = v.toplam ? Math.round((v.tamam / v.toplam) * 100) : 0;
+        const s = document.createElement("div");
+        s.className = "bar-satir";
+        s.innerHTML = `
+          <div style="display:flex;justify-content:space-between"><span>${k}</span><span>${v.tamam}/${v.toplam} (%${yuzde})</span></div>
+          <div class="bar-iz"><div class="bar-dolu" style="width:${yuzde}%"></div></div>
+        `;
+        barAlan.appendChild(s);
+      }
+    }
+
+    document.getElementById("csv-btn").onclick = () => {
+      const ilerleme = ilerlemeOku();
+      const satirlar = [["Kimlik", "Ders", "Kademe", "Sinif", "3B_Parcala", "AR_Deney", "Test_Yildizi"]];
+      for (const [id, d] of Object.entries(window.DERSLER || {})) {
+        const i = ilerleme[id] || {};
+        satirlar.push([
+          id,
+          `"${(d.baslik || "").replace(/"/g, '""')}"`,
+          kademeBul(d),
+          `"${(d.sinif || "").replace(/"/g, '""')}"`,
+          i.parcala ? "1" : "0",
+          i.deney ? "1" : "0",
+          String(i.test || 0)
+        ]);
+      }
+      const csv = "\uFEFF" + satirlar.map(r => r.join(";")).join("\r\n");
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" }));
+      a.download = "kitap-ar-ilerleme-raporu.csv";
+      a.click();
+    };
+
+    document.getElementById("json-btn").onclick = () => {
+      const blob = new Blob([JSON.stringify(ilerlemeOku(), null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "kitap-ar-ilerleme-yedek.json";
+      a.click();
+    };
+
+    document.getElementById("json-yukle").onchange = async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        const obj = JSON.parse(await file.text());
+        localStorage.setItem("kk_ilerleme", JSON.stringify(obj));
+        ciz();
+        alert("✅ İlerleme yedeği başarıyla geri yüklendi!");
+      } catch {
+        alert("Geçerli bir JSON yedek dosyası seçin.");
+      }
+      e.target.value = "";
+    };
+
+    document.getElementById("sifirla-btn").onclick = () => {
+      if (!confirm("Bu cihazdaki tüm ilerleme yıldızları sıfırlansın mı?")) return;
+      localStorage.removeItem("kk_ilerleme");
+      ciz();
+    };
+
+    ciz();
+  </script>
+</body>
+</html>
