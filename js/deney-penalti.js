@@ -4,6 +4,7 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { el, oku, ilerlemeYaz, tebrik } from "./ortak.js";
 import { coverKoordinat } from "./el-takibi.js";
+import { JiroskopAR } from "./jiroskop-ar.js";
 import {
   AyakTekmeTakipci,
   bacakIskeletCiz,
@@ -384,15 +385,20 @@ export async function baslat(kap, dersId) {
   let kameraAkis = null, kameraVideo = null, kameraYonu = "user";
   let pozTakipci = null, pozModu = false, sonPozMs = 0, sonVideoT = -1;
   const ayakTakip = new AyakTekmeTakipci();
+  const jiro = new JiroskopAR();
+  const bazKamPos = new THREE.Vector3(0, 0.62, 4.4);
+  const bazKamHedef = new THREE.Vector3(0, 0.08, -2.5);
 
   function kameraCevir() {
     kameraYonu = kameraYonu === "user" ? "environment" : "user";
+    jiro.onKameraAyarla(kameraYonu === "user");
     if (kameraAkis) kameraAc(false);
   }
 
   function kameraKapat() {
     if (kameraAkis) { kameraAkis.getTracks().forEach(t => t.stop()); kameraAkis = null; }
     if (kameraVideo) { kameraVideo.remove(); kameraVideo = null; }
+    jiro.kapat();
     pozModu = false;
     ayakTakip.sifirla();
     ayakCanvas.classList.add("gizli");
@@ -424,6 +430,7 @@ export async function baslat(kap, dersId) {
         style: `position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;border-radius:inherit;${aynali ? "transform:scaleX(-1);" : ""}`
       });
       kameraVideo.srcObject = kameraAkis;
+      jiro.baslat(aynali);
       if (tamEkran) sarmalayici.classList.add("tam-ekran");
       document.body.style.overflow = "hidden";
       sarmalayici.prepend(kameraVideo);
@@ -492,6 +499,10 @@ export async function baslat(kap, dersId) {
     const dt = Math.min(clock.getDelta(), 0.05);
     const t = simdiMs * 0.001;
     pozIsle(simdiMs || performance.now());
+    if (jiro.aktif) {
+      bazKamPos.z = camera.position.z;
+      jiro.uygulaKamera(camera, bazKamPos, bazKamHedef, dt);
+    }
 
     if (kaleciMixer) kaleciMixer.update(dt);
 

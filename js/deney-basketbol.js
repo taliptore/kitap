@@ -13,6 +13,7 @@ import {
   iskeletCiz,
   kiskacOrtasi
 } from "./el-takibi.js";
+import { JiroskopAR } from "./jiroskop-ar.js";
 
 const HEDEF_PUAN = 10;
 
@@ -368,6 +369,9 @@ export async function baslat(kap, dersId) {
   let kameraAkis = null, kameraVideo = null, kameraYonu = "environment";
   let elTakipci = null, elModu = false, sonElMs = 0, sonVideoT = -1;
   const tanima = new ElHareketTanima();
+  const jiro = new JiroskopAR();
+  const bazKamPos = new THREE.Vector3(0, 0.55, 4.7);
+  const bazKamHedef = new THREE.Vector3(0, 0.45, -2.5);
   const ray = new THREE.Raycaster();
   const ndc = new THREE.Vector2();
   const duzlem = new THREE.Plane(new THREE.Vector3(0, 0, 1), -1.25);
@@ -375,12 +379,14 @@ export async function baslat(kap, dersId) {
 
   function kameraCevir() {
     kameraYonu = kameraYonu === "environment" ? "user" : "environment";
+    jiro.onKameraAyarla(kameraYonu === "user");
     if (kameraAkis) kameraAc(false);
   }
 
   function kameraKapat() {
     if (kameraAkis) { kameraAkis.getTracks().forEach(t => t.stop()); kameraAkis = null; }
     if (kameraVideo) { kameraVideo.remove(); kameraVideo = null; }
+    jiro.kapat();
     elModu = false;
     elKure.visible = false;
     elCanvas.classList.add("gizli");
@@ -412,6 +418,7 @@ export async function baslat(kap, dersId) {
         style: `position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;border-radius:inherit;${aynali ? "transform:scaleX(-1);" : ""}`
       });
       kameraVideo.srcObject = kameraAkis;
+      jiro.baslat(aynali);
       if (tamEkran) sarmalayici.classList.add("tam-ekran");
       document.body.style.overflow = "hidden";
       sarmalayici.prepend(kameraVideo);
@@ -516,6 +523,10 @@ export async function baslat(kap, dersId) {
     const dt = Math.min(clock.getDelta(), 0.05);
     const t = simdiMs * 0.001;
     elIsle(simdiMs || performance.now());
+    if (jiro.aktif) {
+      bazKamPos.z = camera.position.z;
+      jiro.uygulaKamera(camera, bazKamPos, bazKamHedef, dt);
+    }
 
     if (roboMixer) roboMixer.update(dt);
     if (skorBekleme > 0) skorBekleme -= dt;

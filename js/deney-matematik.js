@@ -11,6 +11,7 @@ import {
   iskeletCiz,
   kiskacOrtasi
 } from "./el-takibi.js";
+import { JiroskopAR } from "./jiroskop-ar.js";
 
 const GOREVLER = [
   { ad: "1. Sayma: Mavi kovaya tam 4 taş topla!", basSol: 0, basSag: 0, hedefSol: 4, hedefSag: 0, tekKova: true },
@@ -324,11 +325,15 @@ export async function baslat(kap, dersId) {
   let kameraAkis = null, kameraVideo = null, kameraYonu = "environment";
   let elTakipci = null, elModu = false, sonElMs = 0, sonVideoT = -1, sonDokun = 0;
   const tanima = new ElHareketTanima();
+  const jiro = new JiroskopAR();
+  const bazKamPos = new THREE.Vector3(0, 0.85, 5.4);
+  const bazKamHedef = new THREE.Vector3(0, -0.1, 0);
 
-  function kameraCevir() { kameraYonu = kameraYonu === "environment" ? "user" : "environment"; if (kameraAkis) kameraAc(false); }
+  function kameraCevir() { kameraYonu = kameraYonu === "environment" ? "user" : "environment"; jiro.onKameraAyarla(kameraYonu === "user"); if (kameraAkis) kameraAc(false); }
   function kameraKapat() {
     if (kameraAkis) { kameraAkis.getTracks().forEach(t => t.stop()); kameraAkis = null; }
     if (kameraVideo) { kameraVideo.remove(); kameraVideo = null; }
+    jiro.kapat();
     elModu = false; elKure.visible = false; elCanvas.classList.add("gizli");
     sarmalayici.classList.remove("tam-ekran"); document.body.style.overflow = "";
     kameraBtn.textContent = "🖐️ AR Kamerayla Taş Topla"; setTimeout(boyutla, 60);
@@ -343,6 +348,7 @@ export async function baslat(kap, dersId) {
       const aynali = kameraYonu === "user";
       kameraVideo = el("video", { autoplay: "", playsinline: "", muted: "", style: `position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;border-radius:inherit;${aynali ? "transform:scaleX(-1);" : ""}` });
       kameraVideo.srcObject = kameraAkis;
+      jiro.baslat(aynali);
       if (tam) sarmalayici.classList.add("tam-ekran");
       document.body.style.overflow = "hidden"; sarmalayici.prepend(kameraVideo);
       await kameraVideo.play().catch(() => {});
@@ -394,6 +400,10 @@ export async function baslat(kap, dersId) {
     if (!calisiyor) return;
     const dt = Math.min(clock.getDelta(), 0.05);
     elIsle(ms || performance.now());
+    if (jiro.aktif) {
+      bazKamPos.z = camera.position.z;
+      jiro.uygulaKamera(camera, bazKamPos, bazKamHedef, dt);
+    }
     if (roboMixer) roboMixer.update(dt);
     for (const t of taslar) if (!t.userData.kovada && t !== tutulanTas) t.rotation.y += dt * 1.1;
     for (let i = parc.length - 1; i >= 0; i--) {

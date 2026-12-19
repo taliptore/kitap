@@ -17,6 +17,7 @@ import {
   iskeletCiz,
   kiskacOrtasi
 } from "./el-takibi.js";
+import { JiroskopAR } from "./jiroskop-ar.js";
 
 export async function baslat(kap, dersId, ders) {
   const model = MODELLER[ders.model]();
@@ -93,10 +94,12 @@ export async function baslat(kap, dersId, ders) {
   let elTutuyor = false, tutBasBoy = 0.16, tutBasZ = 0, animDurdur = false;
   let sonSecimZamani = 0, sonSelamZamani = 0, sonDuraklatZamani = 0, sonHareket = EL_HAREKET.Yok;
   const elCtx = elCanvas.getContext("2d");
+  const jiro = new JiroskopAR();
 
   function sahneOrtala() {
     sahneGrubu.position.set(0, 0, 0);
     sahneGrubu.rotation.set(0, 0, 0);
+    jiro.sifirla();
     controls.target.set(0, model.kamera.hedefY, 0);
     animDurdur = false;
     elRozet.textContent = "🎯 Karakter ortalandı";
@@ -104,12 +107,14 @@ export async function baslat(kap, dersId, ders) {
 
   function kameraCevir() {
     kameraYonu = kameraYonu === "environment" ? "user" : "environment";
+    jiro.onKameraAyarla(kameraYonu === "user");
     kameraAc(false);
   }
 
   function kameraKapat() {
     if (kameraAkis) { kameraAkis.getTracks().forEach(t => t.stop()); kameraAkis = null; }
     if (kameraVideo) { kameraVideo.remove(); kameraVideo = null; }
+    jiro.kapat();
     elModu = false;
     elTutuyor = false;
     controls.enabled = true;
@@ -150,6 +155,7 @@ export async function baslat(kap, dersId, ders) {
         style: `position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;border-radius:inherit;${aynali ? "transform:scaleX(-1);" : ""}`
       });
       kameraVideo.srcObject = kameraAkis;
+      jiro.baslat(aynali);
       sahneKutu.classList.add("tam-ekran");
       sahneKutu.style.background = "#000";
       document.body.style.overflow = "hidden";
@@ -447,6 +453,11 @@ export async function baslat(kap, dersId, ders) {
     if (!calisiyor) return;
     const dt = Math.min(clock.getDelta(), 0.05);
     elKaresiIsle(simdiMs || performance.now());
+    if (jiro.aktif && !elTutuyor) {
+      const { yaw, pitch } = jiro.yumusat(dt);
+      sahneGrubu.rotation.y = yaw;
+      sahneGrubu.rotation.x = pitch * 0.45;
+    }
     if (karakterMixer && !animDurdur) karakterMixer.update(dt);
     for (const p of Object.values(parcalar)) {
       p.nesne.position.lerp(p.hedef, 0.14);

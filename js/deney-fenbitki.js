@@ -10,6 +10,7 @@ import {
   iskeletCiz,
   kiskacOrtasi
 } from "./el-takibi.js";
+import { JiroskopAR } from "./jiroskop-ar.js";
 
 const ELEMENTLER = [
   { id: "su", emoji: "💧", ad: "Su (H₂O)", renk: "#38bdf8", x: -1.85 },
@@ -252,11 +253,15 @@ export async function baslat(kap, dersId) {
   let kameraAkis = null, kameraVideo = null, kameraYonu = "environment";
   let elTakipci = null, elModu = false, sonElMs = 0, sonVideoT = -1;
   const tanima = new ElHareketTanima();
+  const jiro = new JiroskopAR();
+  const bazKamPos = new THREE.Vector3(0, 0.5, 5.4);
+  const bazKamHedef = new THREE.Vector3(0, 0.0, 0);
 
-  function kameraCevir() { kameraYonu = kameraYonu === "environment" ? "user" : "environment"; if (kameraAkis) kameraAc(false); }
+  function kameraCevir() { kameraYonu = kameraYonu === "environment" ? "user" : "environment"; jiro.onKameraAyarla(kameraYonu === "user"); if (kameraAkis) kameraAc(false); }
   function kameraKapat() {
     if (kameraAkis) { kameraAkis.getTracks().forEach(t => t.stop()); kameraAkis = null; }
     if (kameraVideo) { kameraVideo.remove(); kameraVideo = null; }
+    jiro.kapat();
     elModu = false; elKure.visible = false; elCanvas.classList.add("gizli");
     sarmalayici.classList.remove("tam-ekran"); document.body.style.overflow = "";
     kameraBtn.textContent = "🖐️ AR Kamerayla Büyüt"; setTimeout(boyutla, 60);
@@ -271,6 +276,7 @@ export async function baslat(kap, dersId) {
       const aynali = kameraYonu === "user";
       kameraVideo = el("video", { autoplay: "", playsinline: "", muted: "", style: `position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;border-radius:inherit;${aynali ? "transform:scaleX(-1);" : ""}` });
       kameraVideo.srcObject = kameraAkis;
+      jiro.baslat(aynali);
       if (tam) sarmalayici.classList.add("tam-ekran");
       document.body.style.overflow = "hidden"; sarmalayici.prepend(kameraVideo);
       await kameraVideo.play().catch(() => {});
@@ -305,6 +311,10 @@ export async function baslat(kap, dersId) {
     if (!calisiyor) return;
     const dt = Math.min(clock.getDelta(), 0.05), t = (ms || 0) * 0.001;
     elIsle(ms || performance.now());
+    if (jiro.aktif) {
+      bazKamPos.z = camera.position.z;
+      jiro.uygulaKamera(camera, bazKamPos, bazKamHedef, dt);
+    }
 
     bitkiKoku.rotation.y = Math.sin(t * 0.6) * 0.25;
     if (cicekGrubu.visible) cicekGrubu.rotation.z = Math.sin(t * 1.4) * 0.12;
