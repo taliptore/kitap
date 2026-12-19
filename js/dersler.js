@@ -306,5 +306,40 @@ window.DERSLER = {
       { soru: "Kol ve bacaklarımızda rahat hareket etmemizi sağlayan eklem türü hangisidir?", secenekler: ["Oynamaz eklem", "Oynar eklem", "Kilit eklem"], dogru: 1 },
       { soru: "Kuvvet birimi aşağıdakilerden hangisidir?", secenekler: ["Newton (N)", "Litre (L)", "Derece (°C)"], dogru: 0 }
     ]
+  },
+
+  okuloncesi: {
+    sinif: "Okul Öncesi (4–6 Yaş)",
+    unite: "Renkler, Hayvanlar ve Sayılar",
+    baslik: "AR Balon Avı: Renkler & Sayılar",
+    simge: "🎈",
+    renk: "#ec4899",
+    kitapSayfasi: "Oyun 1",
+    oyunOncelikli: true,
+    video: {
+      youtube: "",
+      mp4: "",
+      ozet: "Kameranızı açın, çocuğunuz elini uzatıp havadaki renkli balonları, sevimli hayvanları ve altın yıldızları yakalasın! Sihirli ayna gibi çalışan 4–6 yaş oyunu hem el hareketiyle hem ekrana dokunarak oynanır."
+    },
+    model: "okuloncesi",
+    karakterGlb: "modeller/RobotExpressive.glb",
+    karakterBoy: 2.2,
+    karakterYonY: 0,
+    oyunMesaji: "Robo-Dost'un renkli balonlarını sırayla yakalayalım! Kırmızıdan başla.",
+    parcalar: {
+      kirmizi: { ad: "Kırmızı Balon", ipucu: "Çilek ve elma gibi kıpkırmızı balon!", aciklama: "Bu kırmızı renk! Elma, çilek ve uğur böceği de kırmızıdır." },
+      mavi: { ad: "Mavi Balon", ipucu: "Gökyüzü ve deniz gibi masmavi balon!", aciklama: "Bu mavi renk! Gökyüzü ve denizler mavidir." },
+      sari: { ad: "Sarı Balon", ipucu: "Güneş ve muz gibi sapsarı balon!", aciklama: "Bu sarı renk! Güneş ve limon sarıdır." },
+      yesil: { ad: "Yeşil Balon", ipucu: "Yaprak ve çimen gibi yemyeşil balon!", aciklama: "Bu yeşil renk! Ağaç yaprakları ve kurbağalar yeşildir." }
+    },
+    deney: "okuloncesi",
+    test: [
+      { soru: "🍎 Kırmızı olan meyve hangisidir?", secenekler: ["🍎 Elma", "🍌 Muz", "🫐 Yaban mersini"], dogru: 0 },
+      { soru: "🐱 'Miyav miyav' diye ses çıkaran hayvan hangisidir?", secenekler: ["🐶 Köpek", "🐱 Kedi", "🐸 Kurbağa"], dogru: 1 },
+      { soru: "Burada kaç tane yıldız var: ⭐ ⭐ ⭐ ?", secenekler: ["1", "2", "3"], dogru: 2 },
+      { soru: "☀️ Gökyüzünde parlayan Güneş hangi renktedir?", secenekler: ["🟡 Sarı", "🔵 Mavi", "⚫ Siyah"], dogru: 0 },
+      { soru: "🐸 Hangi hayvan yeşil renktedir ve zıplar?", secenekler: ["🦊 Tilki", "🐸 Kurbağa", "🐼 Panda"], dogru: 1 },
+      { soru: "🏀 Basketbol topu hangi şekle benzer?", secenekler: ["🔺 Üçgen", "⬜ Kare", "⚪ Daire"], dogru: 2 }
+    ]
   }
 };

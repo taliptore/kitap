@@ -406,5 +406,52 @@ export const MODELLER = {
       kamera: { hedefY: 0.0, en: 4.8, boy: 3.4, topluEn: 2.5, topluBoy: 2.6 },
       arOlcek: 0.5
     };
+  },
+
+  okuloncesi() {
+    const v = (x, y, z = 0) => new THREE.Vector3(x, y, z);
+    const balon = (renk) => {
+      const g = new THREE.Group();
+      const top = new THREE.Mesh(
+        new THREE.SphereGeometry(0.32, 32, 24),
+        new THREE.MeshStandardMaterial({ color: renk, emissive: renk, emissiveIntensity: 0.32, roughness: 0.18, metalness: 0.08 })
+      );
+      const parlak = new THREE.Mesh(
+        new THREE.SphereGeometry(0.08, 12, 12),
+        new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.72 })
+      );
+      parlak.position.set(-0.1, 0.12, 0.26);
+      const ip = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.012, 0.012, 0.38, 8),
+        new THREE.MeshBasicMaterial({ color: 0xf8fafc })
+      );
+      ip.position.y = -0.45;
+      g.add(top, parlak, ip);
+      return g;
+    };
+    return {
+      sira: ["kirmizi", "mavi", "sari", "yesil"],
+      nesneler: {
+        kirmizi: balon(0xef4444),
+        mavi: balon(0x3b82f6),
+        sari: balon(0xfacc15),
+        yesil: balon(0x22c55e)
+      },
+      toplu: {
+        kirmizi: v(-1.25, 0.72, 0.18),
+        mavi: v(1.25, 0.72, 0.18),
+        sari: v(-1.35, -0.32, 0.2),
+        yesil: v(1.35, -0.32, 0.2)
+      },
+      dagitik: {
+        kirmizi: v(-1.85, 0.95, 0.2),
+        mavi: v(1.85, 0.95, 0.2),
+        sari: v(-1.85, -0.55, 0.2),
+        yesil: v(1.85, -0.55, 0.2)
+      },
+      oyunYerleri: [v(-1.9, 0.95), v(1.9, 0.95), v(-1.9, -0.6), v(1.9, -0.6)],
+      kamera: { hedefY: 0.05, en: 5.0, boy: 3.4, topluEn: 3.6, topluBoy: 2.6 },
+      arOlcek: 0.45
+    };
   }
 };

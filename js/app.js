@@ -102,8 +102,16 @@ function videoGoster(kap) {
     el("div", { class: "kart" },
       el("h2", {}, "Sonra ne yapalım?"),
       el("div", { class: "dugmeler" },
-        el("button", { class: "dugme", onclick: () => ac("parcala") }, ders.karakterGlb ? "🖐️ 3B Karakter & El Hareketli AR" : "🧩 Parçala ve birleştir"),
-        el("button", { class: "dugme ikincil", onclick: () => ac("deney") }, "🧪 Deneyi yap"),
-        el("button", { class: "dugme ikincil", onclick: () => ac("test") }, "⭐ Kendini dene")))
+        ders.oyunOncelikli
+          ? [
+              el("button", { class: "dugme", onclick: () => ac("deney") }, "🎈 AR Balon Avı Oyununu Başlat"),
+              el("button", { class: "dugme ikincil", onclick: () => ac("parcala") }, "🖐️ 3B Karakter & El Hareketli AR"),
+              el("button", { class: "dugme ikincil", onclick: () => ac("test") }, "⭐ Sesli Mini Test")
+            ]
+          : [
+              el("button", { class: "dugme", onclick: () => ac("parcala") }, ders.karakterGlb ? "🖐️ 3B Karakter & El Hareketli AR" : "🧩 Parçala ve birleştir"),
+              el("button", { class: "dugme ikincil", onclick: () => ac("deney") }, "🧪 Deneyi yap"),
+              el("button", { class: "dugme ikincil", onclick: () => ac("test") }, "⭐ Kendini dene")
+            ]))
   );
 }
