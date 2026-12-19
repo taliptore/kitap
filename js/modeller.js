@@ -826,5 +826,48 @@ export const MODELLER = {
       kamera: { hedefY: 0, en: 5.4, boy: 3.2, topluEn: 3.6, topluBoy: 2.4 },
       arOlcek: 0.38
     };
+  },
+
+  boks_torbasi() {
+    const v = (x, y, z = 0) => new THREE.Vector3(x, y, z);
+    const celik = new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: 0.85, roughness: 0.25 });
+    const kirmizi = new THREE.MeshStandardMaterial({ color: 0xdc2626, roughness: 0.32, metalness: 0.12 });
+    const siyah = new THREE.MeshStandardMaterial({ color: 0x18181b, roughness: 0.55 });
+
+    const zincir = new THREE.Group();
+    for (let i = 0; i < 4; i++) {
+      const halka = new THREE.Mesh(new THREE.TorusGeometry(0.09, 0.022, 8, 20), celik);
+      halka.position.y = i * 0.14 - 0.2;
+      if (i % 2 === 1) halka.rotation.y = Math.PI / 2;
+      zincir.add(halka);
+    }
+
+    const torba = new THREE.Group();
+    const govde = new THREE.Mesh(new THREE.CylinderGeometry(0.46, 0.44, 1.55, 32), kirmizi);
+    const ust = new THREE.Mesh(new THREE.CylinderGeometry(0.46, 0.46, 0.18, 32), siyah); ust.position.y = 0.72;
+    const alt = new THREE.Mesh(new THREE.CylinderGeometry(0.44, 0.42, 0.18, 32), siyah); alt.position.y = -0.72;
+    torba.add(govde, ust, alt);
+
+    const hedef_bolge = new THREE.Mesh(
+      new THREE.TorusGeometry(0.28, 0.045, 12, 36),
+      new THREE.MeshStandardMaterial({ color: 0xfacc15, emissive: 0xeab308, emissiveIntensity: 0.75, roughness: 0.2 })
+    );
+
+    const eldiven = new THREE.Group();
+    const yumruk = new THREE.Mesh(new THREE.SphereGeometry(0.25, 24, 20), kirmizi);
+    yumruk.scale.set(1.05, 0.92, 1.15);
+    const bilek = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.16, 0.22, 20), siyah);
+    bilek.position.y = -0.22;
+    eldiven.add(yumruk, bilek);
+
+    return {
+      sira: ["zincir", "torba", "hedef_bolge", "eldiven"],
+      nesneler: { zincir, torba, hedef_bolge, eldiven },
+      toplu: { zincir: v(0, 1.32, 0), torba: v(0, 0.12, 0), hedef_bolge: v(0, 0.15, 0.46), eldiven: v(0.92, 0.15, 0.35) },
+      dagitik: { zincir: v(0, 1.65, 0), torba: v(-0.45, -0.1, 0), hedef_bolge: v(0.95, 0.45, 0), eldiven: v(1.65, -0.45, 0) },
+      oyunYerleri: [v(0, 1.45), v(-1.75, 0.1), v(1.75, 0.65), v(1.75, -0.75)],
+      kamera: { hedefY: 0.15, en: 5.2, boy: 4.0, topluEn: 2.8, topluBoy: 3.6 },
+      arOlcek: 0.34
+    };
   }
 };

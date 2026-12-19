@@ -760,6 +760,43 @@ window.DERSLER = {
       { soru: "Temel müzik dizisinde kaç nota vardır?", secenekler: ["5", "7", "10"], dogru: 1 },
       { soru: "Do – Mi – Sol notaları birlikte çalındığında ne oluşur?", secenekler: ["Sessizlik", "Majör akor (uyumlu ses)", "Gürültü"], dogru: 1 }
     ]
+  },
+
+  boks_spor: {
+    sinif: "Beden Eğitimi · Kardiyo Spor",
+    kademe: "Tüm Kademeler",
+    unite: "Çift El Koordinasyon ve Kardiyo",
+    baslik: "AR Boks Torbası: Çift El Sporu",
+    simge: "🥊",
+    renk: "#dc2626",
+    kitapSayfasi: "Oyun 10",
+    oyunOncelikli: true,
+    oyunDugme: "🥊 Çift El AR Boks Antrenmanını Başlat",
+    video: {
+      youtube: "",
+      mp4: "",
+      ozet: "İki elini birden tanıyan yapay zekâ ile salon ortasındaki 3B boks torbasına yumruk at! Sol-sağ komboları tamamla, Koç Robo-Dost eşliğinde 3 raundluk kardiyo sporunu bitir!"
+    },
+    model: "boks_torbasi",
+    karakterGlb: "modeller/RobotExpressive.glb",
+    karakterBoy: 2.15,
+    karakterYonY: 0,
+    oyunMesaji: "Boks torbasının 4 bölümünü keşfet! Önce askı zincirinden başla.",
+    parcalar: {
+      zincir: { ad: "Askı Zinciri ve Kanca", ipucu: "Üstteki metal halkalar: torbanın salınım eksenini taşır.", aciklama: "Çelik zincir torbayı tavana bağlar ve her yumruktan sonra bir sarkaç gibi geri sallanmasını sağlar." },
+      torba: { ad: "Ağır Boks Torbası", ipucu: "Ortadaki kırmızı-siyah silindir: darbeyi emen yumuşak gövde.", aciklama: "İçindeki yoğun dolgu sayesinde el eklemlerini korurken vuruş kuvvetini (itme) soğurur." },
+      hedef_bolge: { ad: "Sarı Hedef Halkası", ipucu: "Torbanın önündeki parlak halka: nişan alma noktası.", aciklama: "Yumrukları tam hedef halkasına odaklamak el-göz koordinasyonunu ve dengeyi güçlendirir." },
+      eldiven: { ad: "Koruyucu Boks Eldiveni", ipucu: "Sağdaki eldiven: çift el vuruş kontrolü.", aciklama: "Bilek ve parmak eklemlerini korur. Kamerada iki elin de ayrı ayrı mavi (SOL) ve kırmızı (SAĞ) eldiven olarak algılanır!" }
+    },
+    deney: "boks",
+    test: [
+      { soru: "Boks antrenmanı öncesinde ısınma yapmak neden önemlidir?", secenekler: ["Kasları hazırlamak ve sakatlanmayı önlemek için", "Daha hızlı yorulmak için", "Nabzı sıfıra indirmek için"], dogru: 0 },
+      { soru: "Sol ve sağ eli sırayla kullanarak yumruk atmak hangi beceriyi geliştirir?", secenekler: ["Sadece uyku düzeni", "El-göz ve sağ-sol koordinasyonu", "Ezber gücü"], dogru: 1 },
+      { soru: "Boks torbasına sol elimizle vurduğumuzda torba hangi yöne sallanır?", secenekler: ["Sağa doğru", "Yere doğru yapışır", "Hiç hareket etmez"], dogru: 0 },
+      { soru: "Kardiyo egzersizi sırasında kalp atış hızımız (nabız) nasıl değişir?", secenekler: ["Durur", "Hızlanır ve vücuda daha çok oksijen taşır", "Hiç değişmez"], dogru: 1 },
+      { soru: "Askı zincirine bağlı torbanın vurulduktan sonra gidip gelme hareketi neye benzer?", secenekler: ["Sarkaç hareketine", "Mıknatıs çekimine", "Buharlaşmaya"], dogru: 0 },
+      { soru: "Antrenman bittikten sonra sağlığımız için ne yapmalıyız?", secenekler: ["Derin nefes alıp soğuma ve su içme", "Hemen ağır yemek yeme", "Hiç su içmeme"], dogru: 0 }
+    ]
   }
 };
 

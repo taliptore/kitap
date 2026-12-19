@@ -281,3 +281,172 @@ export function iskeletCiz(ctx, lm, w, h, hareket) {
     ctx.fill();
   }
 }
+
+let ciftOrtakTakipci = null;
+
+export async function ciftElTakipciOlustur() {
+  if (ciftOrtakTakipci) return ciftOrtakTakipci;
+  const { FilesetResolver, HandLandmarker } = await import(MP_BUNDLE);
+  const vision = await FilesetResolver.forVisionTasks(MP_WASM);
+  try {
+    ciftOrtakTakipci = await HandLandmarker.createFromOptions(vision, {
+      baseOptions: { modelAssetPath: MP_MODEL, delegate: "GPU" },
+      runningMode: "VIDEO",
+      numHands: 2
+    });
+  } catch {
+    ciftOrtakTakipci = await HandLandmarker.createFromOptions(vision, {
+      baseOptions: { modelAssetPath: MP_MODEL, delegate: "CPU" },
+      runningMode: "VIDEO",
+      numHands: 2
+    });
+  }
+  return ciftOrtakTakipci;
+}
+
+/**
+ * İki eli birbirinden bağımsız izleyip boks torbasına gelen yumrukları algılar.
+ * Saf sınıftır: Node testlerinde DOM olmadan çalıştırılabilir.
+ */
+export class CiftElYumrukTakipci {
+  constructor(ayar = {}) {
+    this.minHiz = ayar.minHiz ?? 0.28;
+    this.beklemeSn = ayar.beklemeSn ?? 0.38;
+    this.sifirla();
+  }
+
+  sifirla() {
+    this.onceki = { sol: null, sag: null };
+    this.hiz = { sol: { vx: 0, vy: 0, h: 0 }, sag: { vx: 0, vy: 0, h: 0 } };
+    this.icerde = { sol: false, sag: false };
+    this.sonVurus = { sol: -999, sag: -999 };
+    this.sonT = { sol: null, sag: null };
+  }
+
+  guncelle(eller, hedef, t) {
+    const gorulen = new Set();
+    const durum = { sol: null, sag: null };
+    const vuruslar = [];
+
+    const rx = Math.max(hedef?.rX ?? 0.14, 0.01);
+    const ry = Math.max(hedef?.rY ?? 0.22, 0.01);
+    const hx = hedef?.x ?? 0.5;
+    const hy = hedef?.y ?? 0.5;
+
+    for (const elVeri of eller || []) {
+      const taraf = elVeri?.taraf === "sag" ? "sag" : "sol";
+      const lm = elVeri?.lm;
+      if (!lm || lm.length < 21) continue;
+      gorulen.add(taraf);
+
+      const ham = avucMerkezi(lm);
+      const onc = this.onceki[taraf];
+      const oncT = this.sonT[taraf];
+      let p = ham;
+      let vx = 0, vy = 0, h = 0;
+
+      if (onc && oncT !== null) {
+        const dt = t - oncT;
+        if (dt > 0.004 && dt < 0.35) {
+          p = { x: onc.x * 0.35 + ham.x * 0.65, y: onc.y * 0.35 + ham.y * 0.65 };
+          const hamVx = (p.x - onc.x) / dt;
+          const hamVy = (p.y - onc.y) / dt;
+          vx = this.hiz[taraf].vx * 0.3 + hamVx * 0.7;
+          vy = this.hiz[taraf].vy * 0.3 + hamVy * 0.7;
+          h = Math.hypot(vx, vy);
+        }
+      }
+
+      const dx = (p.x - hx) / rx;
+      const dy = (p.y - hy) / ry;
+      const suanIcerde = (dx * dx + dy * dy) <= 1;
+      const oncekiIcerde = this.icerde[taraf];
+
+      if (suanIcerde && (h >= this.minHiz || !oncekiIcerde) && (t - this.sonVurus[taraf] >= this.beklemeSn)) {
+        this.sonVurus[taraf] = t;
+        const guc = Math.min(1.0, Math.max(0.45, 0.45 + (h / 2.2) * 0.55));
+        vuruslar.push({ taraf, guc, vx, vy });
+      }
+
+      this.onceki[taraf] = p;
+      this.sonT[taraf] = t;
+      this.hiz[taraf] = { vx, vy, h };
+      this.icerde[taraf] = suanIcerde;
+      durum[taraf] = { x: p.x, y: p.y, vx, vy, hiz: h, icerde: suanIcerde };
+    }
+
+    for (const taraf of ["sol", "sag"]) {
+      if (!gorulen.has(taraf)) {
+        this.onceki[taraf] = null;
+        this.sonT[taraf] = null;
+        this.hiz[taraf] = { vx: 0, vy: 0, h: 0 };
+        this.icerde[taraf] = false;
+      }
+    }
+
+    return { sol: durum.sol, sag: durum.sag, vuruslar };
+  }
+}
+
+export function eldivenCiz(ctx, eller, w, h) {
+  ctx.clearRect(0, 0, w, h);
+  if (!eller || !eller.length) return;
+
+  for (const item of eller) {
+    const lm = item?.lm;
+    if (!lm || lm.length < 21) continue;
+    const solMu = item.taraf !== "sag";
+    const anaRenk = solMu ? "#38bdf8" : "#ef4444";
+    const vurguRenk = solMu ? "#bae6fd" : "#facc15";
+    const etiket = solMu ? "🥊 SOL" : "🥊 SAĞ";
+
+    ctx.save();
+    ctx.lineWidth = 2.2;
+    ctx.strokeStyle = solMu ? "rgba(56,189,248,0.55)" : "rgba(239,68,68,0.55)";
+    ctx.beginPath();
+    for (const [a, b] of BAGLANTILAR) {
+      ctx.moveTo(lm[a].x * w, lm[a].y * h);
+      ctx.lineTo(lm[b].x * w, lm[b].y * h);
+    }
+    ctx.stroke();
+
+    const m = avucMerkezi(lm);
+    const cx = m.x * w;
+    const cy = m.y * h;
+    const r = Math.max(26, Math.min(54, avucBoyutu(lm) * Math.min(w, h) * 0.48));
+
+    const grad = ctx.createRadialGradient(cx, cy, r * 0.2, cx, cy, r * 1.45);
+    grad.addColorStop(0, solMu ? "rgba(56,189,248,0.52)" : "rgba(239,68,68,0.52)");
+    grad.addColorStop(0.65, solMu ? "rgba(14,165,233,0.22)" : "rgba(250,204,21,0.2)");
+    grad.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.arc(cx, cy, r * 1.45, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.lineWidth = 3.5;
+    ctx.strokeStyle = anaRenk;
+    ctx.beginPath();
+    ctx.arc(cx, cy, r * 0.88, 0, Math.PI * 2);
+    ctx.stroke();
+
+    ctx.lineWidth = 1.8;
+    ctx.strokeStyle = vurguRenk;
+    ctx.beginPath();
+    ctx.arc(cx, cy, r * 0.68, 0, Math.PI * 2);
+    ctx.stroke();
+
+    ctx.font = `bold ${Math.max(22, Math.round(r * 0.86))}px system-ui, "Segoe UI Emoji", sans-serif`;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText("🥊", cx, cy + 1);
+
+    ctx.font = "800 12px system-ui, -apple-system, sans-serif";
+    ctx.fillStyle = "rgba(15,23,42,0.82)";
+    const tw = ctx.measureText(etiket).width + 12;
+    ctx.fillRect(cx - tw / 2, cy - r * 1.28, tw, 18);
+    ctx.fillStyle = vurguRenk;
+    ctx.fillText(etiket, cx, cy - r * 1.28 + 9.5);
+    ctx.restore();
+  }
+}
