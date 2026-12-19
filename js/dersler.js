@@ -204,5 +204,107 @@ window.DERSLER = {
       { soru: "Güneş tutulmasına nasıl bakılmalıdır?", secenekler: ["Çıplak gözle", "Dürbünle", "Özel filtreli tutulma gözlüğüyle"], dogru: 2 },
       { soru: "Dünya'nın gölgesi Ay'ın üzerine düştüğünde hangi olay gerçekleşir?", secenekler: ["Ay Tutulması", "Güneş Tutulması", "Gelgit"], dogru: 0 }
     ]
+  },
+
+  robotik: {
+    sinif: "5. Sınıf Bilişim Teknolojileri",
+    unite: "Problem Çözme ve Algoritma",
+    baslik: "Robotlar ve Kodlama: Robo-Dost",
+    simge: "🤖",
+    renk: "#0ea5e9",
+    kitapSayfasi: "Sayfa 24",
+    video: {
+      youtube: "",
+      mp4: "",
+      ozet: "Bir robot çevresini algılayıcılarıyla hisseder, işlemcisinde karar verir ve motorlarıyla hareket eder. 14 animasyonlu Robo-Dost'u 3B ve AR'da incele, kodlama labında ona komut ver!"
+    },
+    model: "robotik",
+    karakterGlb: "modeller/RobotExpressive.glb",
+    karakterBoy: 2.2,
+    karakterYonY: 0,
+    oyunMesaji: "Robo-Dost'un 4 temel parçasını sırayla yerine tak! Algılayıcıdan başla, ipucundaki parçaya dokun.",
+    parcalar: {
+      algilayici: { ad: "Algılayıcı (Sensör)", ipucu: "Robotun başındaki mavi nokta: çevreyi gören ve duyan bölüm.", aciklama: "Sensörler robotun gözleri ve kulakları gibidir. Işık, mesafe ve engel bilgilerini toplayarak işlemciye gönderir." },
+      islemci: { ad: "İşlemci (Beyin)", ipucu: "Göğüsteki sarı nokta: komutları ve algoritmaları çalıştıran merkez.", aciklama: "Yazdığımız kodları ve algoritmaları adım adım okur. Sensörden gelen veriye göre robotun ne yapacağına karar verir." },
+      motor: { ad: "Motor (Hareket Birimi)", ipucu: "Koldaki yeşil nokta: eklemleri ve tekerlekleri hareket ettiren parça.", aciklama: "İşlemciden gelen elektrik sinyallerini harekete dönüştürür. Robotun kollarını sallamasını ve yürümesini sağlar." },
+      batarya: { ad: "Batarya (Enerji Kaynağı)", ipucu: "Alt kısımdaki mor nokta: robota elektrik enerjisi veren depo.", aciklama: "Robotun çalışması için gereken elektrik enerjisini depolar. Şarj edilebilir bataryalar çevreye daha dosttur." }
+    },
+    deney: "robotik",
+    test: [
+      { soru: "Bir robotun çevresindeki engelleri fark etmesini sağlayan parça hangisidir?", secenekler: ["Sensör (Algılayıcı)", "Pil kapağı", "Hoparlör"], dogru: 0 },
+      { soru: "Bir işi çözmek için izlenen sıralı ve net adımlara ne denir?", secenekler: ["Ekran", "Algoritma", "Kablo"], dogru: 1 },
+      { soru: "Robotun komutları işleyip karar verdiği bölüm hangisidir?", secenekler: ["Tekerlek", "Cam", "İşlemci"], dogru: 2 },
+      { soru: "Elektrik enerjisini harekete çevirerek kolların dönmesini sağlayan parça nedir?", secenekler: ["Motor", "Mikrofon", "Kasa"], dogru: 0 },
+      { soru: "Bir komut listesinde aynı adımı tekrarlamak için ne kullanılır?", secenekler: ["Silgi", "Döngü", "Klasör"], dogru: 1 },
+      { soru: "Robo-Dost'a '3 adım ileri git' dediğimizde komut sırası yanlış olursa ne olur?", secenekler: ["Hedefe farklı yerden ulaşır veya engele takılır", "Batarya kendi kendine dolar", "Hiçbir şey değişmez"], dogru: 0 }
+    ]
+  },
+
+  canlilar: {
+    sinif: "5. Sınıf Fen Bilimleri",
+    unite: "Canlılar Dünyası ve Ekosistem",
+    baslik: "Orman Ekosistemi: Tilki ve Besin Zinciri",
+    simge: "🦊",
+    renk: "#ea580c",
+    kitapSayfasi: "Sayfa 62",
+    video: {
+      youtube: "",
+      mp4: "",
+      ozet: "Doğadaki her canlının yaşamak için özel uyum özellikleri (adaptasyon) vardır. Gerçek 3B Tilki modelini incele, besin zincirini kur ve ekosistem dengesini keşfet!"
+    },
+    model: "canlilar",
+    karakterGlb: "modeller/Fox.glb",
+    karakterBoy: 1.9,
+    karakterYonY: 0.45,
+    oyunMesaji: "Orman tilkisinin 4 uyum özelliğini keşfet! Kulaklarından başla, sıradaki parçaya dokun.",
+    parcalar: {
+      kulak: { ad: "Keskin Kulaklar", ipucu: "Tilkinin başındaki turuncu nokta: en kısık sesi bile duyar.", aciklama: "Tilkinin büyük ve hareketli kulakları, kar altındaki küçük canlıların bile hareket sesini duymasını sağlar." },
+      kurk: { ad: "Sıcak Kürk ve Kamuflaj", ipucu: "Gövdedeki sarı nokta: soğuktan korur ve doğaya uyum sağlar.", aciklama: "Kalın kürkü tilkiyi soğuk kış gecelerinde sıcak tutar. Rengi orman zeminine uyum sağlayarak gizlenmesine yardım eder." },
+      kuyruk: { ad: "Denge Kuyruğu", ipucu: "Arkadaki yeşil nokta: koşarken denge sağlar ve sıcak tutar.", aciklama: "Tüylü uzun kuyruk, hızlı dönüşlerde denge sağlar. Tilki uyurken kuyruğunu burnunun üstüne sararak ısınır." },
+      pence: { ad: "Hızlı Ayak ve Pençeler", ipucu: "Ayaktaki mavi nokta: hızlı ve sessiz yürümesini sağlar.", aciklama: "Güçlü bacakları ve yumuşak tabanlı patileri sayesinde ormanda sessizce ve hızla ilerler." }
+    },
+    deney: "canlilar",
+    test: [
+      { soru: "Bir besin zinciri her zaman hangi canlı grubuyla başlar?", secenekler: ["Etçiller", "Üreticiler (Yeşil bitkiler)", "Yırtıcı kuşlar"], dogru: 1 },
+      { soru: "Tilkinin kalın kürkü ve büyük kulakları neye örnektir?", secenekler: ["Adaptasyon (Doğaya uyum)", "Kısa devre", "Mıknatıslanma"], dogru: 0 },
+      { soru: "Güneş → Bitki → Tavşan → Tilki zincirinde tavşan ne tür canlıdır?", secenekler: ["Üretici", "Otçul tüketici", "Ayrıştırıcı"], dogru: 1 },
+      { soru: "Ekosistemde bitkiler hızla azalırsa bu durumdan hangisi etkilenir?", secenekler: ["Yalnızca taşlar", "Besin zincirindeki tüm canlılar", "Hiçbir canlı"], dogru: 1 },
+      { soru: "Tilkinin uzun ve tüylü kuyruğunun görevlerinden biri nedir?", secenekler: ["Denge sağlamak ve ısınmak", "Fotosentez yapmak", "Elektrik üretmek"], dogru: 0 },
+      { soru: "Canlıların yaşamak için güneş ışığını doğrudan besine çeviren hangisidir?", secenekler: ["Tilki", "Tavşan", "Yeşil bitki"], dogru: 2 }
+    ]
+  },
+
+  hareket: {
+    sinif: "5. Sınıf Fen Bilimleri",
+    unite: "Kuvvetin Ölçülmesi ve Sürtünme",
+    baslik: "Destek, Hareket ve Kuvvet Labı",
+    simge: "🏃",
+    renk: "#059669",
+    kitapSayfasi: "Sayfa 84",
+    video: {
+      youtube: "",
+      mp4: "",
+      ozet: "İskelet ve kaslarımız birlikte hareket etmemizi sağlar. İttiğimiz cisimlerin hızını ise uygulanan kuvvet ve zemin sürtünmesi belirler!"
+    },
+    model: "hareket",
+    karakterGlb: "modeller/Soldier.glb",
+    karakterBoy: 2.25,
+    karakterYonY: Math.PI,
+    oyunMesaji: "Kahramanımızın 4 hareket yapısını sırayla bul! Kafatasından başla, ipucundaki noktaya dokun.",
+    parcalar: {
+      kafatasi: { ad: "Kafatası", ipucu: "Baştaki kırmızı nokta: beyni koruyan sert kemik yapı.", aciklama: "Kafatası kemikleri beynimizi darbelere karşı korur ve oynamaz eklemlerle birbirine sıkıca bağlıdır." },
+      omurga: { ad: "Omurga", ipucu: "Sırttaki mavi nokta: vücudu dik tutan ve omuriliği koruyan kemik sütun.", aciklama: "Üst üste dizilmiş omur kemiklerinden oluşur. Dik durmamızı sağlar ve yarı oynar eklemlerle eğilmemize izin verir." },
+      eklem: { ad: "Eklem (Diz / Dirsek)", ipucu: "Bacaktaki sarı nokta: kemiklerin birleştiği hareket noktası.", aciklama: "Kemiklerin birleştiği yerdir. Diz ve dirsekteki oynar eklemler yürümemizi, eğilmemizi ve zıplamamızı sağlar." },
+      kas: { ad: "İskelet Kası", ipucu: "Koldaki yeşil nokta: kasılıp gevşeyerek kemikleri hareket ettirir.", aciklama: "Kaslar kemiklere bağlıdır. Biri kasılırken karşıt kas gevşer; böylece kol ve bacaklarımız güçlü biçimde hareket eder." }
+    },
+    deney: "hareket",
+    test: [
+      { soru: "Aşağıdaki zeminlerden hangisinde sürtünme kuvveti en azdır?", secenekler: ["Buz pisti", "Kum", "Çakıl taşı"], dogru: 0 },
+      { soru: "Kuvvetin büyüklüğü hangi araçla ölçülür?", secenekler: ["Termometre", "Dinamometre", "Kronometre"], dogru: 1 },
+      { soru: "Bir cismin hareketine ters yönde etki ederek onu yavaşlatan kuvvet nedir?", secenekler: ["Sürtünme kuvveti", "Ses dalgası", "Işık gücü"], dogru: 0 },
+      { soru: "Vücudumuzun dik durmasını sağlayan destek yapısı hangisidir?", secenekler: ["Omurga", "Saç", "Tırnak"], dogru: 0 },
+      { soru: "Kol ve bacaklarımızda rahat hareket etmemizi sağlayan eklem türü hangisidir?", secenekler: ["Oynamaz eklem", "Oynar eklem", "Kilit eklem"], dogru: 1 },
+      { soru: "Kuvvet birimi aşağıdakilerden hangisidir?", secenekler: ["Newton (N)", "Litre (L)", "Derece (°C)"], dogru: 0 }
+    ]
   }
 };

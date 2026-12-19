@@ -121,6 +121,91 @@ export async function baslat(kap, dersId, ders) {
 
   const kok = new THREE.Group();
   scene.add(kok);
+
+  // --- İsteğe bağlı animasyonlu .glb karakter desteği (robotik, canlilar, hareket) ---
+  let karakterMixer = null;
+  let karakterAksiyonlari = new Map();
+  let aktifAksiyon = null;
+  let idleAd = null;
+  let tekSeferTimer = null;
+
+  function animOynat(ad, tekSefer = false) {
+    if (!karakterMixer || !ad || !karakterAksiyonlari.has(ad)) return;
+    const next = karakterAksiyonlari.get(ad);
+    if (tekSeferTimer) { clearTimeout(tekSeferTimer); tekSeferTimer = null; }
+    if (tekSefer) {
+      next.reset();
+      next.setLoop(THREE.LoopOnce, 1);
+      next.clampWhenFinished = true;
+      next.fadeIn(0.18).play();
+      if (aktifAksiyon && aktifAksiyon !== next) aktifAksiyon.fadeOut(0.18);
+      aktifAksiyon = next;
+      const ms = Math.max(500, Math.min(3500, next.getClip().duration * 1000));
+      tekSeferTimer = setTimeout(() => { if (idleAd) animOynat(idleAd, false); }, ms);
+    } else {
+      next.setLoop(THREE.LoopRepeat, Infinity);
+      next.clampWhenFinished = false;
+      if (aktifAksiyon && aktifAksiyon !== next) {
+        next.reset().fadeIn(0.22).play();
+        aktifAksiyon.fadeOut(0.22);
+      } else {
+        next.play();
+      }
+      aktifAksiyon = next;
+    }
+  }
+
+  function tepkiAnimasyonu() {
+    if (!karakterAksiyonlari.size) return;
+    const adlar = [...karakterAksiyonlari.keys()];
+    const secilen = adlar.find(n => /wave|thumbs|jump|yes|dance|run|walk/i.test(n));
+    if (secilen) animOynat(secilen, true);
+  }
+
+  if (ders.karakterGlb) {
+    try {
+      const kGltf = await new GLTFLoader().loadAsync(ders.karakterGlb + new URL(import.meta.url).search);
+      const km = kGltf.scene;
+      km.rotation.y = ders.karakterYonY || 0;
+      km.updateMatrixWorld(true);
+      const box = new THREE.Box3().setFromObject(km);
+      const size = new THREE.Vector3();
+      box.getSize(size);
+      const hedefBoy = ders.karakterBoy || 2.15;
+      const olcek = size.y > 0.001 ? hedefBoy / size.y : 1;
+      km.scale.multiplyScalar(olcek);
+      km.updateMatrixWorld(true);
+      const sBox = new THREE.Box3().setFromObject(km);
+      const sCenter = new THREE.Vector3();
+      sBox.getCenter(sCenter);
+      km.position.x -= sCenter.x;
+      km.position.z -= sCenter.z;
+      km.position.y -= sBox.min.y + 1.15;
+      scene.add(km);
+
+      if (kGltf.animations && kGltf.animations.length > 0) {
+        karakterMixer = new THREE.AnimationMixer(km);
+        const animBar = el("div", { style: "display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;align-items:center" },
+          el("span", { class: "soluk", style: "font-size:12px;font-weight:700" }, "🎬 Animasyon:")
+        );
+        for (const clip of kGltf.animations) {
+          const action = karakterMixer.clipAction(clip);
+          karakterAksiyonlari.set(clip.name, action);
+          const isIdle = /idle|survey|stand/i.test(clip.name);
+          animBar.append(el("button", {
+            class: "dugme kucuk ikincil",
+            style: "padding:4px 9px;font-size:12px",
+            onclick: () => animOynat(clip.name, !isIdle)
+          }, clip.name));
+        }
+        incelePanel.append(animBar);
+        idleAd = [...karakterAksiyonlari.keys()].find(n => /idle|survey|stand/i.test(n)) || kGltf.animations[0].name;
+        animOynat(idleAd, false);
+      }
+    } catch (e) {
+      console.warn("Karakter GLB yüklenemedi:", e);
+    }
+  }
   const parcalar = {};
   // İsteğe bağlı dönüşler: model.don.toplu / model.don.dagitik (Euler)
   const donus = (hal, id) => new THREE.Quaternion().setFromEuler(model.don?.[hal]?.[id] || new THREE.Euler());
@@ -151,8 +236,11 @@ export async function baslat(kap, dersId, ders) {
   boyutla();
 
   let calisiyor = true;
+  const clock = new THREE.Clock();
   (function dongu() {
     if (!calisiyor) return;
+    const dt = Math.min(clock.getDelta(), 0.05);
+    if (karakterMixer) karakterMixer.update(dt);
     for (const p of Object.values(parcalar)) {
       p.nesne.position.lerp(p.hedef, 0.14);
       p.nesne.quaternion.slerp(p.hedefQ, 0.14);
@@ -185,6 +273,7 @@ export async function baslat(kap, dersId, ders) {
     bilgiKutu.append(el("b", {}, b.ad), el("div", {}, b.aciklama),
       el("button", { class: "dugme kucuk ikincil", style: "margin-top:8px", onclick: () => oku(`${b.ad}. ${b.aciklama}`) }, "🔊 Dinle"));
     oku(b.ad);
+    tepkiAnimasyonu();
   }
 
   // --- Oyun modu ---
@@ -220,6 +309,7 @@ export async function baslat(kap, dersId, ders) {
       } else {
         mesaj.textContent = `✅ Doğru: ${bilgiler[id].ad}`;
         oku(`Doğru! ${bilgiler[id].ad}`);
+        tepkiAnimasyonu();
         siradakiIpucu();
       }
     } else {
@@ -255,27 +345,35 @@ export async function baslat(kap, dersId, ders) {
   async function arAc() {
     arDugme.disabled = true; arDugme.textContent = "Hazırlanıyor…";
     try {
-      const kopya = kok.clone(true);
-      const t = oyunda ? 0 : kaydirici.value / 100;
-      kopya.children.forEach((c, i) => {
-        const id = model.sira[i];
-        c.scale.setScalar(1);
-        c.position.lerpVectors(model.toplu[id], model.dagitik[id], t);
-        c.quaternion.slerpQuaternions(Q[id].toplu, Q[id].dagitik, t);
-      });
-      const sar = new THREE.Group();
-      sar.add(kopya); sar.scale.setScalar(model.arOlcek);
-      const kutu = new THREE.Box3().setFromObject(sar);
-      kopya.position.y -= kutu.min.y / model.arOlcek; // modeli zemine oturt
-      const veri = await new GLTFExporter().parseAsync(sar, { binary: true });
-      const url = URL.createObjectURL(new Blob([veri], { type: "model/gltf-binary" }));
       const mv = document.getElementById("ar-model");
-      mv.src = url;
-      mv.alt = ders.baslik;
+      let url = null;
+      if (ders.karakterGlb) {
+        mv.src = ders.karakterGlb;
+        mv.setAttribute("autoplay", "");
+        mv.alt = ders.baslik;
+      } else {
+        const kopya = kok.clone(true);
+        const t = oyunda ? 0 : kaydirici.value / 100;
+        kopya.children.forEach((c, i) => {
+          const id = model.sira[i];
+          c.scale.setScalar(1);
+          c.position.lerpVectors(model.toplu[id], model.dagitik[id], t);
+          c.quaternion.slerpQuaternions(Q[id].toplu, Q[id].dagitik, t);
+        });
+        const sar = new THREE.Group();
+        sar.add(kopya); sar.scale.setScalar(model.arOlcek);
+        const kutu = new THREE.Box3().setFromObject(sar);
+        kopya.position.y -= kutu.min.y / model.arOlcek; // modeli zemine oturt
+        const veri = await new GLTFExporter().parseAsync(sar, { binary: true });
+        url = URL.createObjectURL(new Blob([veri], { type: "model/gltf-binary" }));
+        mv.removeAttribute("autoplay");
+        mv.src = url;
+        mv.alt = ders.baslik;
+      }
       document.getElementById("ar-perde").classList.add("acik");
       document.getElementById("ar-kapat").onclick = () => {
         document.getElementById("ar-perde").classList.remove("acik");
-        URL.revokeObjectURL(url);
+        if (url) URL.revokeObjectURL(url);
       };
       document.getElementById("ar-not").textContent = mv.canActivateAR === false
         ? "Bu cihazda AR açılmıyor; modeli burada çevirerek inceleyebilirsin."
@@ -288,6 +386,8 @@ export async function baslat(kap, dersId, ders) {
   }
 
   return () => {
+    if (tekSeferTimer) clearTimeout(tekSeferTimer);
+    if (karakterMixer) karakterMixer.stopAllAction();
     kameraKapat();
     calisiyor = false; ro.disconnect(); controls.dispose(); renderer.dispose();
   };

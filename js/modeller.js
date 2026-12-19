@@ -283,5 +283,128 @@ export const MODELLER = {
       kamera: { hedefY: 0, en: 7.2, boy: 5.2, topluEn: 5.8, topluBoy: 3.4 },
       arOlcek: 0.11
     };
+  },
+
+  robotik() {
+    const v = (x, y, z = 0) => new THREE.Vector3(x, y, z);
+    const nokta = (renk) => {
+      const g = new THREE.Group();
+      const cekirdek = new THREE.Mesh(
+        new THREE.SphereGeometry(0.16, 24, 24),
+        new THREE.MeshStandardMaterial({ color: renk, emissive: renk, emissiveIntensity: 0.75, roughness: 0.25 })
+      );
+      const halka = new THREE.Mesh(
+        new THREE.TorusGeometry(0.24, 0.03, 10, 32),
+        new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: renk, emissiveIntensity: 0.45, transparent: true, opacity: 0.85 })
+      );
+      g.add(cekirdek, halka);
+      return g;
+    };
+    return {
+      sira: ["algilayici", "islemci", "motor", "batarya"],
+      nesneler: {
+        algilayici: nokta(0x38bdf8),
+        islemci: nokta(0xfbbf24),
+        motor: nokta(0x34d399),
+        batarya: nokta(0xa855f7)
+      },
+      toplu: {
+        algilayici: v(0.0, 0.78, 0.42),
+        islemci: v(0.0, 0.18, 0.44),
+        motor: v(0.68, 0.05, 0.12),
+        batarya: v(0.0, -0.58, 0.36)
+      },
+      dagitik: {
+        algilayici: v(-1.75, 1.0, 0.2),
+        islemci: v(1.75, 1.0, 0.2),
+        motor: v(-1.85, -0.35, 0.2),
+        batarya: v(1.85, -0.35, 0.2)
+      },
+      oyunYerleri: [v(-1.9, 1.05), v(1.9, 1.05), v(-1.9, -0.65), v(1.9, -0.65)],
+      kamera: { hedefY: 0.05, en: 4.8, boy: 3.4, topluEn: 2.5, topluBoy: 2.6 },
+      arOlcek: 0.45
+    };
+  },
+
+  canlilar() {
+    const v = (x, y, z = 0) => new THREE.Vector3(x, y, z);
+    const nokta = (renk) => {
+      const g = new THREE.Group();
+      const cekirdek = new THREE.Mesh(
+        new THREE.SphereGeometry(0.15, 24, 24),
+        new THREE.MeshStandardMaterial({ color: renk, emissive: renk, emissiveIntensity: 0.75, roughness: 0.25 })
+      );
+      const halka = new THREE.Mesh(
+        new THREE.TorusGeometry(0.23, 0.028, 10, 32),
+        new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: renk, emissiveIntensity: 0.45, transparent: true, opacity: 0.85 })
+      );
+      g.add(cekirdek, halka);
+      return g;
+    };
+    return {
+      sira: ["kulak", "kurk", "kuyruk", "pence"],
+      nesneler: {
+        kulak: nokta(0xfb923c),
+        kurk: nokta(0xfacc15),
+        kuyruk: nokta(0x34d399),
+        pence: nokta(0x38bdf8)
+      },
+      toplu: {
+        kulak: v(0.28, 0.12, 0.78),
+        kurk: v(0.0, -0.05, 0.15),
+        kuyruk: v(-0.22, -0.18, -0.95),
+        pence: v(0.22, -0.96, 0.45)
+      },
+      dagitik: {
+        kulak: v(1.75, 0.9, 0.2),
+        kurk: v(-1.75, 0.9, 0.2),
+        kuyruk: v(-1.85, -0.5, 0.2),
+        pence: v(1.85, -0.5, 0.2)
+      },
+      oyunYerleri: [v(-1.9, 1.0), v(1.9, 1.0), v(-1.9, -0.65), v(1.9, -0.65)],
+      kamera: { hedefY: -0.25, en: 5.0, boy: 3.1, topluEn: 2.8, topluBoy: 2.2 },
+      arOlcek: 0.4
+    };
+  },
+
+  hareket() {
+    const v = (x, y, z = 0) => new THREE.Vector3(x, y, z);
+    const nokta = (renk) => {
+      const g = new THREE.Group();
+      const cekirdek = new THREE.Mesh(
+        new THREE.SphereGeometry(0.15, 24, 24),
+        new THREE.MeshStandardMaterial({ color: renk, emissive: renk, emissiveIntensity: 0.75, roughness: 0.25 })
+      );
+      const halka = new THREE.Mesh(
+        new THREE.TorusGeometry(0.23, 0.028, 10, 32),
+        new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: renk, emissiveIntensity: 0.45, transparent: true, opacity: 0.85 })
+      );
+      g.add(cekirdek, halka);
+      return g;
+    };
+    return {
+      sira: ["kafatasi", "omurga", "eklem", "kas"],
+      nesneler: {
+        kafatasi: nokta(0xf43f5e),
+        omurga: nokta(0x38bdf8),
+        eklem: nokta(0xfbbf24),
+        kas: nokta(0x22c55e)
+      },
+      toplu: {
+        kafatasi: v(0.0, 0.86, 0.34),
+        omurga: v(0.0, 0.24, -0.34),
+        eklem: v(0.24, -0.45, 0.28),
+        kas: v(-0.46, 0.22, 0.26)
+      },
+      dagitik: {
+        kafatasi: v(-1.7, 1.0, 0.2),
+        omurga: v(1.7, 1.0, 0.2),
+        eklem: v(1.8, -0.45, 0.2),
+        kas: v(-1.8, -0.45, 0.2)
+      },
+      oyunYerleri: [v(-1.9, 1.05), v(1.9, 1.05), v(-1.9, -0.65), v(1.9, -0.65)],
+      kamera: { hedefY: 0.0, en: 4.8, boy: 3.4, topluEn: 2.5, topluBoy: 2.6 },
+      arOlcek: 0.5
+    };
   }
 };
