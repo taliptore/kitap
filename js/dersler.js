@@ -692,5 +692,73 @@ window.DERSLER = {
       { soru: "3 protonu ve 2 elektronu olan Lityum taneciğinin yükü nedir?", secenekler: ["-1", "0", "+1 (Katyon)"], dogru: 2 },
       { soru: "Elektron üst enerji düzeyinden temel hâle dönerken ne yayar?", secenekler: ["Foton (Işık)", "Proton", "Nötron"], dogru: 0 }
     ]
+  },
+
+  biyoloji_kalp: {
+    sinif: "11. Sınıf Biyoloji (AYT)",
+    kademe: "Lise",
+    unite: "Dolaşım Sistemi ve Kalp",
+    baslik: "3B Atan İnsan Kalbi & Kan Dolaşımı",
+    simge: "🫀",
+    renk: "#e11d48",
+    kitapSayfasi: "Sayfa 104",
+    oyunOncelikli: true,
+    oyunDugme: "🫀 3B Atan Kalp AR Labını Başlat",
+    video: {
+      youtube: "",
+      mp4: "",
+      ozet: "İnsan kalbinin gerçek zamanlı güm-güm atışını 60, 110 ve 155 BPM hızlarda incele! Oksijence fakir (mavi) ve zengin (kırmızı) kan hücrelerinin dolaşımını AR'da canlı izle."
+    },
+    model: "kalp_3b",
+    oyunMesaji: "Kalbin 4 ana bölümünü sırayla birleştir! Sağ kulakçıktan başla.",
+    parcalar: {
+      sag_kulakcik: { ad: "Sağ Kulakçık", ipucu: "Soldaki mavi odacık: kirli kanı vücuttan toplar.", aciklama: "Vücuttan gelen oksijence fakir (CO₂ bakımından zengin) kanı ana toplardamarlarla alır." },
+      sol_kulakcik: { ad: "Sol Kulakçık", ipucu: "Sağdaki kırmızı odacık: akciğerden temiz kan alır.", aciklama: "Akciğer toplardamarlarıyla gelen oksijence zengin kanı toplar ve sol karıncığa gönderir." },
+      karincik: { ad: "Karıncıklar (Alt Odacıklar)", ipucu: "Alttaki güçlü kaslı yapı: kanı pompalar.", aciklama: "Sağ karıncık kanı akciğerlere, kalın duvarlı sol karıncık ise tüm vücuda pompalar." },
+      aort: { ad: "Aort Atardamarı", ipucu: "Üstteki büyük kırmızı yay: temiz kanı vücuda dağıtır.", aciklama: "İnsan vücudundaki en büyük atardamardır; oksijence zengin kanı organlara ulaştırır." }
+    },
+    deney: "kalp",
+    test: [
+      { soru: "Oksijence zengin kanı tüm vücuda pompalayan ana atardamar hangisidir?", secenekler: ["Aort", "Kapı toplardamarı", "Soluk borusu"], dogru: 0 },
+      { soru: "Kalbin hangi tarafında oksijence fakir kan bulunur?", secenekler: ["Sağ tarafında", "Sol tarafında", "Aort içinde"], dogru: 0 },
+      { soru: "Egzersiz yaparken kalp atım hızı (BPM) nasıl değişir?", secenekler: ["Azalır", "Artar", "Durur"], dogru: 1 },
+      { soru: "Sol karıncık duvarı neden sağ karıncıktan daha kalındır?", secenekler: ["Kanı tüm vücuda pompalamak için", "Kanı yalnızca başa göndermek için", "Rengi daha koyu olduğu için"], dogru: 0 },
+      { soru: "İnsan kalbi kaç odacıktan oluşur?", secenekler: ["2", "3", "4"], dogru: 2 },
+      { soru: "Yetişkin bir insanın dinlenme hâlindeki normal nabzı yaklaşık kaçtır?", secenekler: ["20–30 BPM", "60–80 BPM", "180–200 BPM"], dogru: 1 }
+    ]
+  },
+
+  muzik_piyano: {
+    sinif: "Müzik & Ritim (İlkokul)",
+    kademe: "İlkokul",
+    unite: "Notalar, Ses Yüksekliği ve Melodi",
+    baslik: "Havada El Hareketli AR Piyano",
+    simge: "🎵",
+    renk: "#9333ea",
+    kitapSayfasi: "Oyun 9",
+    oyunOncelikli: true,
+    oyunDugme: "🎵 AR El Piyanosunu Başlat",
+    video: {
+      youtube: "",
+      mp4: "",
+      ozet: "Havada süzülen 7 renkli 3B piyano tuşunu parmağınla çal! Serbest beste yap veya 'Do–Do–Sol–Sol–La–La–Sol' melodi görevini tamamla."
+    },
+    model: "piyano_3b",
+    oyunMesaji: "Piyanonun temel notalarını sırayla yerleştir! Do notasından başla.",
+    parcalar: {
+      do_notasi: { ad: "Do Notası (C)", ipucu: "Kırmızı tuş: en kalın temel nota (262 Hz).", aciklama: "Müzik dizisinin ilk ve temel notasıdır; frekansı 261.6 Hz'dir." },
+      mi_notasi: { ad: "Mi Notası (E)", ipucu: "Sarı tuş: Do–Mi–Sol akorunun parlak sesi.", aciklama: "Do ve Sol ile birlikte neşeli majör akorunu oluşturur (329.6 Hz)." },
+      sol_notasi: { ad: "Sol Notası (G)", ipucu: "Mavi tuş: 5. nota (392 Hz).", aciklama: "Pek çok çocuk şarkısında güçlü bir tını verir." },
+      ritim: { ad: "Ritim ve Frekans", ipucu: "Mor tuş: sağa gittikçe sesler incelir.", aciklama: "Frekans arttıkça sesin yüksekliği artar ve notalar daha ince duyulur." }
+    },
+    deney: "piyano",
+    test: [
+      { soru: "Temel müzik dizisi (gam) hangi notayla başlar?", secenekler: ["Do", "Sol", "Si"], dogru: 0 },
+      { soru: "Piyanoda soldan sağa gittikçe sesler nasıl değişir?", secenekler: ["Kalınlaşır", "İncelir (tizleşir)", "Hiç değişmez"], dogru: 1 },
+      { soru: "Do – Re – Mi – Fa – Sol – ? – Si sırasında eksik nota hangisidir?", secenekler: ["La", "Do", "Mi"], dogru: 0 },
+      { soru: "Sesin inceliğini veya kalınlığını belirleyen fiziksel özellik nedir?", secenekler: ["Frekans", "Renk", "Ağırlık"], dogru: 0 },
+      { soru: "Temel müzik dizisinde kaç nota vardır?", secenekler: ["5", "7", "10"], dogru: 1 },
+      { soru: "Do – Mi – Sol notaları birlikte çalındığında ne oluşur?", secenekler: ["Sessizlik", "Majör akor (uyumlu ses)", "Gürültü"], dogru: 1 }
+    ]
   }
 };

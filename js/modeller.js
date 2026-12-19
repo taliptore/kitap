@@ -783,5 +783,48 @@ export const MODELLER = {
       kamera: { hedefY: 0, en: 5.8, boy: 4.0, topluEn: 3.4, topluBoy: 3.2 },
       arOlcek: 0.36
     };
+  },
+
+  kalp_3b() {
+    const v = (x, y, z = 0) => new THREE.Vector3(x, y, z);
+    const kirmizi = new THREE.MeshStandardMaterial({ color: 0xe11d48, emissive: 0x881337, emissiveIntensity: 0.28, roughness: 0.3 });
+    const koyu = new THREE.MeshStandardMaterial({ color: 0xbe123c, roughness: 0.35 });
+    const mavi = new THREE.MeshStandardMaterial({ color: 0x2563eb, roughness: 0.35 });
+    const sag_kulakcik = new THREE.Mesh(new THREE.SphereGeometry(0.46, 24, 20), mavi);
+    const sol_kulakcik = new THREE.Mesh(new THREE.SphereGeometry(0.46, 24, 20), kirmizi);
+    const karincik = new THREE.Mesh(new THREE.ConeGeometry(0.72, 1.32, 24), koyu);
+    karincik.rotation.x = Math.PI;
+    const aort = new THREE.Mesh(new THREE.TorusGeometry(0.48, 0.14, 14, 28, Math.PI * 1.15), kirmizi);
+    return {
+      sira: ["sag_kulakcik", "sol_kulakcik", "karincik", "aort"],
+      nesneler: { sag_kulakcik, sol_kulakcik, karincik, aort },
+      toplu: { sag_kulakcik: v(-0.48, 0.48, 0), sol_kulakcik: v(0.48, 0.48, 0), karincik: v(0, -0.35, 0), aort: v(0.08, 0.85, -0.05) },
+      dagitik: { sag_kulakcik: v(-1.65, 0.65, 0), sol_kulakcik: v(1.65, 0.65, 0), karincik: v(0, -1.05, 0), aort: v(0, 1.35, 0) },
+      oyunYerleri: [v(-1.9, 0.9), v(1.9, 0.9), v(0, -1.0), v(0, 1.25)],
+      kamera: { hedefY: 0.05, en: 5.2, boy: 3.8, topluEn: 2.8, topluBoy: 3.0 },
+      arOlcek: 0.38
+    };
+  },
+
+  piyano_3b() {
+    const v = (x, y, z = 0) => new THREE.Vector3(x, y, z);
+    const tus = (renk) => new THREE.Mesh(
+      new THREE.BoxGeometry(0.65, 0.28, 1.55),
+      new THREE.MeshStandardMaterial({ color: renk, emissive: renk, emissiveIntensity: 0.25, roughness: 0.2 })
+    );
+    return {
+      sira: ["do_notasi", "mi_notasi", "sol_notasi", "ritim"],
+      nesneler: {
+        do_notasi: tus(0xef4444),
+        mi_notasi: tus(0xfacc15),
+        sol_notasi: tus(0x38bdf8),
+        ritim: tus(0xa855f7)
+      },
+      toplu: { do_notasi: v(-1.2, 0, 0), mi_notasi: v(-0.4, 0, 0), sol_notasi: v(0.4, 0, 0), ritim: v(1.2, 0, 0) },
+      dagitik: { do_notasi: v(-1.85, 0.55, 0), mi_notasi: v(-0.62, -0.45, 0), sol_notasi: v(0.62, 0.55, 0), ritim: v(1.85, -0.45, 0) },
+      oyunYerleri: [v(-1.85, 0.75), v(-0.62, -0.65), v(0.62, 0.75), v(1.85, -0.65)],
+      kamera: { hedefY: 0, en: 5.4, boy: 3.2, topluEn: 3.6, topluBoy: 2.4 },
+      arOlcek: 0.38
+    };
   }
 };

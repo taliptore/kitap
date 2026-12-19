@@ -143,9 +143,10 @@ export async function baslat(kap, dersId) {
   const soruRozet = el("div", { class: "el-rozet", style: "font-size:15px;padding:8px 14px;border-color:#60a5fa" }, "⏳ Hazırlanıyor…");
   const skorRozet = el("span", { class: "el-rozet", style: "border-color:#facc15" }, "⭐ 0/6");
   const dinleBtn = el("button", { class: "el-buton", onclick: tekrarDinle }, "🔊 EN Dinle");
+  const konusBtn = el("button", { class: "el-buton", onclick: mikrofonDinle }, "🎙️ Söyle (EN)");
   const cevirBtn = el("button", { class: "el-buton", onclick: kameraCevir }, "🔄 Ön/Arka");
   const kapatBtn = el("button", { class: "el-buton el-kapat", onclick: kameraKapat }, "✖ Kapat");
-  const hud = el("div", { class: "el-hud" }, soruRozet, el("div", { class: "el-butonlar" }, skorRozet, dinleBtn, cevirBtn, kapatBtn));
+  const hud = el("div", { class: "el-hud" }, soruRozet, el("div", { class: "el-butonlar" }, skorRozet, dinleBtn, konusBtn, cevirBtn, kapatBtn));
   const ipucu = el("div", { class: "sahne-ipucu", style: "font-size:14px;font-weight:700" }, "👆 Doğru İngilizce karta dokun veya elini uzat!");
   const aksiyonBtn = el("button", {
     class: "dugme gizli",
@@ -223,6 +224,53 @@ export async function baslat(kap, dersId) {
   function tekrarDinle() {
     if (bitti) return;
     okuDil(GOREVLER[idx].sesEn, "en-US", 0.86);
+  }
+
+  let aktifRec = null;
+  function mikrofonDinle() {
+    if (bitti || gecis) return;
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) {
+      soruRozet.textContent = "ℹ️ Bu tarayıcı mikrofon tanımayı desteklemiyor; karta dokunabilirsin.";
+      return;
+    }
+    if (aktifRec) { try { aktifRec.stop(); } catch {} }
+    try { speechSynthesis.cancel(); } catch {}
+    const gr = GOREVLER[idx];
+    const hedef = gr.ing.toLowerCase().replace(/[^a-z\s]/g, "").trim();
+    const rec = new SR();
+    aktifRec = rec;
+    rec.lang = "en-US";
+    rec.interimResults = false;
+    rec.maxAlternatives = 3;
+    konusBtn.textContent = "🎙️ Dinliyorum…";
+    soruRozet.textContent = `🎙️ Şimdi İngilizce söyle: "${gr.ing}"`;
+
+    rec.onresult = (ev) => {
+      const sonuclar = Array.from(ev.results[0]).map(r => r.transcript.toLowerCase().trim());
+      const birlesik = sonuclar.join(" ");
+      const eslesti = sonuclar.some(s =>
+        s.includes(hedef) ||
+        (hedef === "thumbs up" && (s.includes("thumb") || s.includes("up"))) ||
+        (hedef === "parrot" && (s.includes("carrot") || s.includes("parent"))) ||
+        (hedef === "wave" && s.includes("hello"))
+      );
+      if (eslesti) {
+        soruRozet.textContent = `✅ Harika telaffuz! "${sonuclar[0]}"`;
+        dogruVer();
+      } else {
+        ses.yanlis();
+        soruRozet.textContent = `🎙️ Duydum: "${birlesik}" — Tekrar dene: "${gr.ing}"`;
+      }
+    };
+    rec.onerror = () => {
+      soruRozet.textContent = "⚠️ Mikrofon erişilemedi veya ses anlaşılamadı. Tekrar dene!";
+    };
+    rec.onend = () => {
+      konusBtn.textContent = "🎙️ Söyle (EN)";
+      aktifRec = null;
+    };
+    rec.start();
   }
 
   async function gorevYukle(i) {
@@ -403,5 +451,5 @@ export async function baslat(kap, dersId) {
 
   await gorevYukle(0);
   raf = requestAnimationFrame(dongu);
-  return () => { calisiyor = false; if (raf) cancelAnimationFrame(raf); ro.disconnect(); kameraKapat(); if (mixer) mixer.stopAllAction(); renderer.dispose(); };
+  return () => { calisiyor = false; if (aktifRec) { try { aktifRec.abort(); } catch {} } if (raf) cancelAnimationFrame(raf); ro.disconnect(); kameraKapat(); if (mixer) mixer.stopAllAction(); renderer.dispose(); };
 }
