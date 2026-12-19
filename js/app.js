@@ -83,6 +83,15 @@ async function ac(bolum, gecmis = true) {
   }
 }
 
+async function odanaYerlestir() {
+  try {
+    const m = await import("./gercek-ar.js" + new URL(import.meta.url).search);
+    await m.odanaYerlestirAc(ders);
+  } catch {
+    alert("Gerçek AR modülü yüklenemedi. İnternet bağlantını kontrol et.");
+  }
+}
+
 function videoGoster(kap) {
   const v = ders.video || {};
   const kutu = el("div", { class: "video-kutu" });
@@ -106,11 +115,13 @@ function videoGoster(kap) {
           ? [
               el("button", { class: "dugme", onclick: () => ac("deney") }, ders.oyunDugme || "🎈 AR Balon Avı Oyununu Başlat"),
               el("button", { class: "dugme ikincil", onclick: () => ac("parcala") }, "🖐️ 3B Karakter & El Hareketli AR"),
+              el("button", { class: "dugme ikincil", onclick: odanaYerlestir }, "🏠 Odana Yerleştir (Gerçek AR)"),
               el("button", { class: "dugme ikincil", onclick: () => ac("test") }, "⭐ Sesli Mini Test")
             ]
           : [
               el("button", { class: "dugme", onclick: () => ac("parcala") }, ders.karakterGlb ? "🖐️ 3B Karakter & El Hareketli AR" : "🧩 Parçala ve birleştir"),
               el("button", { class: "dugme ikincil", onclick: () => ac("deney") }, "🧪 Deneyi yap"),
+              el("button", { class: "dugme ikincil", onclick: odanaYerlestir }, "🏠 Odana Yerleştir (Gerçek AR)"),
               el("button", { class: "dugme ikincil", onclick: () => ac("test") }, "⭐ Kendini dene")
             ]))
   );

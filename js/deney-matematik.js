@@ -3,6 +3,7 @@ import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { el, oku, ilerlemeYaz, tebrik } from "./ortak.js";
+import { kameraIzniOnayla } from "./gizlilik.js";
 import {
   EL_HAREKET,
   ElHareketTanima,
@@ -339,6 +340,7 @@ export async function baslat(kap, dersId) {
     kameraBtn.textContent = "🖐️ AR Kamerayla Taş Topla"; setTimeout(boyutla, 60);
   }
   async function kameraAc(tam = true) {
+    if (!(await kameraIzniOnayla())) return;
     if (!navigator.mediaDevices?.getUserMedia) return alert("Kamera desteklenmiyor. Taşlara dokunarak oynayabilirsin!");
     if (kameraAkis) { kameraAkis.getTracks().forEach(t => t.stop()); kameraAkis = null; }
     if (kameraVideo) { kameraVideo.remove(); kameraVideo = null; }

@@ -3,6 +3,7 @@ import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { el, oku, ilerlemeYaz, tebrik } from "./ortak.js";
+import { kameraIzniOnayla } from "./gizlilik.js";
 import {
   EL_HAREKET,
   ElHareketTanima,
@@ -469,6 +470,7 @@ export async function baslat(kap, dersId) {
   }
 
   async function kameraAc(tamEkran = true) {
+    if (!(await kameraIzniOnayla())) return;
     if (!navigator.mediaDevices?.getUserMedia) {
       alert("Kamera desteklenmiyor. Ekrana dokunarak oynayabilirsin!");
       return;

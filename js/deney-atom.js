@@ -2,6 +2,7 @@
 import * as THREE from "three";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { el, oku, ilerlemeYaz, tebrik } from "./ortak.js";
+import { kameraIzniOnayla } from "./gizlilik.js";
 import { JiroskopAR } from "./jiroskop-ar.js";
 
 const ELEMENTLER = ["", "H (Hidrojen)", "He (Helyum)", "Li (Lityum)", "Be (Berilyum)", "B (Bor)", "C (Karbon)", "N (Azot)", "O (Oksijen)"];
@@ -163,6 +164,7 @@ export function baslat(kap, dersId) {
     kameraBtn.textContent = "🖐️ AR Kamerada İncele"; setTimeout(boyutla, 60);
   }
   async function kameraAc(tam = true) {
+    if (!(await kameraIzniOnayla())) return;
     if (!navigator.mediaDevices?.getUserMedia) return alert("Kamera desteklenmiyor.");
     if (kameraAkis) { kameraAkis.getTracks().forEach(t => t.stop()); kameraAkis = null; }
     if (kameraVideo) { kameraVideo.remove(); kameraVideo = null; }

@@ -2,6 +2,7 @@
 import * as THREE from "three";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { el, oku, ilerlemeYaz, tebrik } from "./ortak.js";
+import { kameraIzniOnayla } from "./gizlilik.js";
 import {
   EL_HAREKET,
   ElHareketTanima,
@@ -267,6 +268,7 @@ export async function baslat(kap, dersId) {
     kameraBtn.textContent = "🖐️ AR Kamerayla Büyüt"; setTimeout(boyutla, 60);
   }
   async function kameraAc(tam = true) {
+    if (!(await kameraIzniOnayla())) return;
     if (!navigator.mediaDevices?.getUserMedia) return alert("Kamera desteklenmiyor. Simgelere dokunarak oynayabilirsin!");
     if (kameraAkis) { kameraAkis.getTracks().forEach(t => t.stop()); kameraAkis = null; }
     if (kameraVideo) { kameraVideo.remove(); kameraVideo = null; }
