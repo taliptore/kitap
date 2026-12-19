@@ -672,5 +672,116 @@ export const MODELLER = {
       kamera: { hedefY: 0.05, en: 4.9, boy: 3.4, topluEn: 2.9, topluBoy: 2.6 },
       arOlcek: 0.45
     };
+  },
+
+  su_dongusu() {
+    const v = (x, y, z = 0) => new THREE.Vector3(x, y, z);
+    const deniz = new THREE.Mesh(
+      new THREE.BoxGeometry(2.6, 0.48, 1.4),
+      new THREE.MeshStandardMaterial({ color: 0x0284c7, roughness: 0.25, metalness: 0.15 })
+    );
+    const gunes_su = new THREE.Mesh(
+      new THREE.SphereGeometry(0.55, 32, 24),
+      new THREE.MeshStandardMaterial({ color: 0xfacc15, emissive: 0xf59e0b, emissiveIntensity: 1.1, roughness: 0.35 })
+    );
+    const bulut = new THREE.Group();
+    const bMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.85 });
+    for (const [bx, by, br] of [[-0.42, 0, 0.36], [0, 0.14, 0.44], [0.42, 0, 0.34]]) {
+      const s = new THREE.Mesh(new THREE.SphereGeometry(br, 20, 16), bMat);
+      s.position.set(bx, by, 0); bulut.add(s);
+    }
+    const yagmur = new THREE.Group();
+    const dMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 0.4 });
+    for (const dx of [-0.4, 0, 0.4]) {
+      const damla = new THREE.Mesh(new THREE.ConeGeometry(0.08, 0.28, 12), dMat);
+      damla.position.set(dx, 0, 0); yagmur.add(damla);
+    }
+    return {
+      sira: ["deniz", "gunes_su", "bulut", "yagmur"],
+      nesneler: { deniz, gunes_su, bulut, yagmur },
+      toplu: { deniz: v(0, -1.0, 0), gunes_su: v(-1.1, 0.85, -0.2), bulut: v(0.75, 0.9, 0.1), yagmur: v(0.75, 0.05, 0.1) },
+      dagitik: { deniz: v(-0.2, -1.4, 0), gunes_su: v(-1.95, 0.95, 0), bulut: v(1.75, 0.95, 0), yagmur: v(1.75, -0.45, 0) },
+      oyunYerleri: [v(-1.8, -0.8), v(-1.8, 0.95), v(1.8, 0.95), v(1.8, -0.6)],
+      kamera: { hedefY: 0.0, en: 5.4, boy: 3.6, topluEn: 4.0, topluBoy: 3.0 },
+      arOlcek: 0.35
+    };
+  },
+
+  dna_sarmal() {
+    const v = (x, y, z = 0) => new THREE.Vector3(x, y, z);
+    const fosfatMat = new THREE.MeshStandardMaterial({ color: 0xf97316, roughness: 0.3, metalness: 0.2 });
+    const sekerMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, roughness: 0.35, metalness: 0.15 });
+    const aMat = new THREE.MeshStandardMaterial({ color: 0x22c55e, roughness: 0.3 });
+    const tMat = new THREE.MeshStandardMaterial({ color: 0xef4444, roughness: 0.3 });
+    const gMat = new THREE.MeshStandardMaterial({ color: 0xfacc15, roughness: 0.3 });
+    const cMat = new THREE.MeshStandardMaterial({ color: 0xa855f7, roughness: 0.3 });
+
+    const fosfat = new THREE.Group(), seker = new THREE.Group(), at_cifti = new THREE.Group(), gc_cifti = new THREE.Group();
+    const adim = 8, r = 0.72;
+    for (let i = 0; i < adim; i++) {
+      const y = -1.25 + i * 0.36;
+      const a = i * 0.58;
+      const p1 = new THREE.Vector3(Math.cos(a) * r, y, Math.sin(a) * r);
+      const p2 = new THREE.Vector3(Math.cos(a + Math.PI) * r, y, Math.sin(a + Math.PI) * r);
+
+      const f1 = new THREE.Mesh(new THREE.SphereGeometry(0.11, 14, 14), fosfatMat); f1.position.copy(p1);
+      const f2 = new THREE.Mesh(new THREE.SphereGeometry(0.11, 14, 14), fosfatMat); f2.position.copy(p2);
+      fosfat.add(f1, f2);
+
+      const s1 = new THREE.Mesh(new THREE.OctahedronGeometry(0.1, 0), sekerMat); s1.position.copy(p1).lerp(p2, 0.18);
+      const s2 = new THREE.Mesh(new THREE.OctahedronGeometry(0.1, 0), sekerMat); s2.position.copy(p2).lerp(p1, 0.18);
+      seker.add(s1, s2);
+
+      const yarim1 = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, r * 0.78, 10), i % 2 === 0 ? aMat : gMat);
+      const yarim2 = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, r * 0.78, 10), i % 2 === 0 ? tMat : cMat);
+      yarim1.position.copy(p1).lerp(p2, 0.34);
+      yarim2.position.copy(p1).lerp(p2, 0.66);
+      yarim1.rotation.z = Math.PI / 2; yarim1.rotation.y = -a;
+      yarim2.rotation.z = Math.PI / 2; yarim2.rotation.y = -a;
+      if (i % 2 === 0) at_cifti.add(yarim1, yarim2);
+      else gc_cifti.add(yarim1, yarim2);
+    }
+    return {
+      sira: ["fosfat", "seker", "at_cifti", "gc_cifti"],
+      nesneler: { fosfat, seker, at_cifti, gc_cifti },
+      toplu: { fosfat: v(0, 0, 0), seker: v(0, 0, 0), at_cifti: v(0, 0, 0), gc_cifti: v(0, 0, 0) },
+      dagitik: { fosfat: v(-1.95, 0, 0), seker: v(-0.65, 0, 0), at_cifti: v(0.75, 0, 0), gc_cifti: v(1.95, 0, 0) },
+      oyunYerleri: [v(-2.0, 0.85), v(2.0, 0.85), v(-2.0, -0.7), v(2.0, -0.7)],
+      kamera: { hedefY: 0, en: 5.5, boy: 3.8, topluEn: 2.5, topluBoy: 3.4 },
+      arOlcek: 0.42
+    };
+  },
+
+  atom_bohr() {
+    const v = (x, y, z = 0) => new THREE.Vector3(x, y, z);
+    const proton = new THREE.Group();
+    const pMat = new THREE.MeshStandardMaterial({ color: 0xef4444, emissive: 0xb91c1c, emissiveIntensity: 0.45, roughness: 0.25 });
+    for (const [px, py, pz] of [[0.14, 0.12, 0], [-0.14, -0.1, 0.08], [0.02, -0.14, -0.12]]) {
+      const m = new THREE.Mesh(new THREE.SphereGeometry(0.17, 20, 16), pMat); m.position.set(px, py, pz); proton.add(m);
+    }
+    const notron = new THREE.Group();
+    const nMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.35, metalness: 0.3 });
+    for (const [nx, ny, nz] of [[-0.14, 0.12, -0.06], [0.14, -0.1, 0.1], [0, 0.15, 0.12]]) {
+      const m = new THREE.Mesh(new THREE.SphereGeometry(0.17, 20, 16), nMat); m.position.set(nx, ny, nz); notron.add(m);
+    }
+    const katman = new THREE.Group();
+    const kMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 0.55, transparent: true, opacity: 0.72 });
+    const k1 = new THREE.Mesh(new THREE.TorusGeometry(0.85, 0.022, 10, 48), kMat); k1.rotation.x = Math.PI / 3;
+    const k2 = new THREE.Mesh(new THREE.TorusGeometry(1.38, 0.022, 10, 56), kMat); k2.rotation.set(Math.PI / 2.2, 0.4, 0);
+    katman.add(k1, k2);
+    const elektron = new THREE.Group();
+    const eMat = new THREE.MeshStandardMaterial({ color: 0x22d3ee, emissive: 0x06b6d4, emissiveIntensity: 0.95 });
+    for (const [ex, ey, ez] of [[0.85, 0, 0], [-0.85, 0, 0], [0, 1.32, 0.4], [0, -1.32, -0.4]]) {
+      const e = new THREE.Mesh(new THREE.SphereGeometry(0.11, 16, 16), eMat); e.position.set(ex, ey, ez); elektron.add(e);
+    }
+    return {
+      sira: ["proton", "notron", "katman", "elektron"],
+      nesneler: { proton, notron, katman, elektron },
+      toplu: { proton: v(0, 0, 0), notron: v(0, 0, 0), katman: v(0, 0, 0), elektron: v(0, 0, 0) },
+      dagitik: { proton: v(-1.95, 0.55, 0), notron: v(-1.95, -0.6, 0), katman: v(0.2, 0, 0), elektron: v(2.05, 0, 0) },
+      oyunYerleri: [v(-2.0, 0.95), v(-2.0, -0.75), v(2.0, 0.95), v(2.0, -0.75)],
+      kamera: { hedefY: 0, en: 5.8, boy: 4.0, topluEn: 3.4, topluBoy: 3.2 },
+      arOlcek: 0.36
+    };
   }
 };

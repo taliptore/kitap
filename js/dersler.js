@@ -590,5 +590,107 @@ window.DERSLER = {
       { soru: "Egzersiz sonunda nefesimizi düzenlemek için ne yapılır?", secenekler: ["Soğuma ve derin nefes alma", "Hızlı depar atma", "Nefes tutma"], dogru: 0 },
       { soru: "Düzenli spor yapmanın faydalarından biri hangisidir?", secenekler: ["Daha sağlıklı ve enerjik olmamızı sağlar", "Kemiklerimizi zayıflatır", "Uykumuzu bozar"], dogru: 0 }
     ]
+  },
+
+  ilkokul_su: {
+    sinif: "3. Sınıf Fen Bilimleri",
+    kademe: "İlkokul",
+    unite: "Doğadaki Su Döngüsü",
+    baslik: "Su Döngüsü: Buharlaşma ve Yağış",
+    simge: "🌧️",
+    renk: "#0284c7",
+    kitapSayfasi: "Sayfa 72",
+    oyunOncelikli: true,
+    oyunDugme: "🌧️ AR Su Döngüsü Simülatörünü Başlat",
+    video: {
+      youtube: "",
+      mp4: "",
+      ozet: "Güneş ışığıyla denizlerden yükselen su buharı gökyüzünde soğuyarak bulutları oluşturur ve yağmur ya da kar olarak yeryüzüne geri döner!"
+    },
+    model: "su_dongusu",
+    oyunMesaji: "Su döngüsünü sırayla kur! Denizden başla.",
+    parcalar: {
+      deniz: { ad: "Deniz ve Göller", ipucu: "Alttaki mavi kütle: suyun toplandığı yer.", aciklama: "Yeryüzündeki suların büyük kısmı deniz ve okyanuslarda bulunur. Su döngüsü buradan başlar." },
+      gunes_su: { ad: "Güneş Isısı", ipucu: "Soldaki sarı küre: suyu ısıtarak buharlaştırır.", aciklama: "Güneş ışığı suyu ısıtır. Isınan su sıvı hâlden gaz hâline geçerek yükselir (buharlaşma)." },
+      bulut: { ad: "Bulut (Yoğuşma)", ipucu: "Üstteki beyaz kütle: yükselen buharın soğuyup biriktiği yer.", aciklama: "Yükselen su buharı soğuk hava ile karşılaşınca küçük su damlacıklarına dönüşür (yoğuşma)." },
+      yagmur: { ad: "Yağmur ve Kar (Yağış)", ipucu: "Bulutun altındaki mavi damlalar: suyun yeryüzüne dönüşü.", aciklama: "Buluttaki damlacıklar ağırlaşınca yağmur olarak, hava çok soğuksa kar olarak yeryüzüne iner." }
+    },
+    deney: "sudongusu",
+    test: [
+      { soru: "Suyun Güneş ısısıyla sıvıdan gaza geçmesine ne denir?", secenekler: ["Buharlaşma", "Donma", "Erime"], dogru: 0 },
+      { soru: "Yükselen su buharının soğuyup bulut oluşturmasına ne ad verilir?", secenekler: ["Yoğuşma", "Buharlaşma", "Çözünme"], dogru: 0 },
+      { soru: "Hava sıcaklığı 0°C'nin altına düştüğünde bulutlardan ne yağar?", secenekler: ["Sıcak buhar", "Kar", "Kum"], dogru: 1 },
+      { soru: "Su döngüsüne enerji veren temel kaynak hangisidir?", secenekler: ["Güneş", "Ay", "Taşlar"], dogru: 0 },
+      { soru: "Yağmur damlaları yeryüzüne hangi kuvvetle düşer?", secenekler: ["Yer çekimi", "Manyetizma", "Işık"], dogru: 0 },
+      { soru: "Su döngüsü neden hiç durmaz?", secenekler: ["Su sürekli hâl değiştirip yer değiştirdiği için", "Denizler donduğu için", "Güneş battığı için"], dogru: 0 }
+    ]
+  },
+
+  ortaokul_dna: {
+    sinif: "8. Sınıf Fen Bilimleri (LGS)",
+    kademe: "Ortaokul",
+    unite: "DNA ve Genetik Kod",
+    baslik: "DNA Çift Sarmal & Eşleme Labı",
+    simge: "🧬",
+    renk: "#0d9488",
+    kitapSayfasi: "Sayfa 38",
+    oyunOncelikli: true,
+    oyunDugme: "🧬 3B AR DNA Eşleme Labını Başlat",
+    video: {
+      youtube: "",
+      mp4: "",
+      ozet: "LGS'nin temel konusu DNA'yı 3B çift sarmalda parçala! A↔T ve G↔C nükleotit eşleştirme kurallarıyla canlı eşleme ve mutasyon onarımı yap."
+    },
+    model: "dna_sarmal",
+    oyunMesaji: "DNA çift sarmalını kur! Fosfat omurgasından başla.",
+    parcalar: {
+      fosfat: { ad: "Fosfat Grubu (P)", ipucu: "Dış sarmaldaki turuncu küreler: DNA omurgasının dış kısmı.", aciklama: "Nükleotitin yapısındaki fosfat grubu deoksiriboz şekerle birlikte DNA'nın dış omurgasını oluşturur." },
+      seker: { ad: "Deoksiriboz Şekeri (D)", ipucu: "Mavi kristaller: 5 karbonlu şeker molekülü.", aciklama: "DNA adını yapısındaki 5 karbonlu deoksiriboz şekerinden alır." },
+      at_cifti: { ad: "A = T Baz Çifti", ipucu: "Yeşil-kırmızı basamaklar: ikili hidrojen bağıyla bağlanır.", aciklama: "Adenin (A) daima Timin (T) ile eşleşir ve aralarında 2 zayıf hidrojen bağı bulunur." },
+      gc_cifti: { ad: "G ≡ C Baz Çifti", ipucu: "Sarı-mor basamaklar: üçlü hidrojen bağıyla bağlanır.", aciklama: "Guanin (G) daima Sitozin (C) ile eşleşir ve aralarında 3 zayıf hidrojen bağı bulunur." }
+    },
+    deney: "dna",
+    test: [
+      { soru: "DNA molekülünde Adenin (A) bazının karşısına hangisi gelir?", secenekler: ["Guanin (G)", "Timin (T)", "Sitozin (C)"], dogru: 1 },
+      { soru: "DNA'nın temel yapı birimine ne ad verilir?", secenekler: ["Nükleotit", "Hücre duvarı", "Vitamin"], dogru: 0 },
+      { soru: "Bir nükleotitin yapısında aşağıdakilerden hangisi bulunmaz?", secenekler: ["Fosfat", "Deoksiriboz şekeri", "Glikoz"], dogru: 2 },
+      { soru: "Guanin (G) ve Sitozin (C) arasında kaç hidrojen bağı vardır?", secenekler: ["1", "2", "3"], dogru: 2 },
+      { soru: "DNA'nın tek zincirindeki bir hata karşı zincir yardımıyla onarılabilir mi?", secenekler: ["Evet, baz eşleşme kuralıyla onarılır", "Hayır, asla onarılmaz", "Yalnızca karanlıkta"], dogru: 0 },
+      { soru: "Kalıtsal birimlerin küçükten büyüğe doğru sıralaması hangisidir?", secenekler: ["Kromozom < DNA < Gen < Nükleotit", "Nükleotit < Gen < DNA < Kromozom", "DNA < Nükleotit < Kromozom < Gen"], dogru: 1 }
+    ]
+  },
+
+  lise_atom: {
+    sinif: "9. Sınıf Kimya (TYT)",
+    kademe: "Lise",
+    unite: "Atom ve Periyodik Sistem",
+    baslik: "Bohr Atom Modeli & Foton Labı",
+    simge: "⚛️",
+    renk: "#4f46e5",
+    kitapSayfasi: "Sayfa 54",
+    oyunOncelikli: true,
+    oyunDugme: "⚛️ 3B AR Bohr Atom Labını Başlat",
+    video: {
+      youtube: "",
+      mp4: "",
+      ozet: "TYT Kimya'nın kalbi: çekirdeğe proton ve nötron ekle, K/L/M enerji katmanlarına elektron yerleştir, atomu iyonlaştır ve foton göndererek uyarılma/ışıma olayını 3B gözlemle!"
+    },
+    model: "atom_bohr",
+    oyunMesaji: "Bohr atom modelini oluştur! Merkezdeki protonlardan başla.",
+    parcalar: {
+      proton: { ad: "Proton (p⁺)", ipucu: "Kırmızı küreler: atom numarasını (Z) ve element kimliğini belirler.", aciklama: "Pozitif (+) yüklü taneciktir. Çekirdekte bulunur ve bir atomun hangi element olduğunu belirler." },
+      notron: { ad: "Nötron (n⁰)", ipucu: "Gri küreler: yüksüz çekirdek taneciği.", aciklama: "Yüksüzdür (0). Protonlarla birlikte çekirdek kütlesini (kütle numarası A = p + n) oluşturur." },
+      katman: { ad: "Enerji Katmanları (K, L, M)", ipucu: "Mavi halkalar: elektronların bulunduğu belirli enerji düzeyleri.", aciklama: "Bohr modelinde elektronlar çekirdek çevresinde 2, 8, 8... kapasiteli enerji katmanlarında bulunur." },
+      elektron: { ad: "Elektron (e⁻)", ipucu: "Parlak turkuaz tanecikler: negatif (-) yüklü çok hafif parçacıklar.", aciklama: "Foton soğurarak üst katmana çıkar (uyarılma), geri dönerken foton (ışık) yayar (emisyon)." }
+    },
+    deney: "atom",
+    test: [
+      { soru: "Bir atomun element kimliğini (atom numarasını) hangi tanecik belirler?", secenekler: ["Proton sayısı (p⁺)", "Nötron sayısı (n⁰)", "Sadece elektron sayısı"], dogru: 0 },
+      { soru: "Karbon-12 (¹²₆C) atomunun çekirdeğinde kaç nötron vardır?", secenekler: ["4", "6", "12"], dogru: 1 },
+      { soru: "Bohr atom modeline göre ilk (K) katmanı en fazla kaç elektron alabilir?", secenekler: ["2", "6", "8"], dogru: 0 },
+      { soru: "Bir atom dışarıdan enerji (foton) alıp elektronunu üst katmana çıkarırsa ne olur?", secenekler: ["Uyarılmış hâle geçer", "Yok olur", "Protonu artar"], dogru: 0 },
+      { soru: "3 protonu ve 2 elektronu olan Lityum taneciğinin yükü nedir?", secenekler: ["-1", "0", "+1 (Katyon)"], dogru: 2 },
+      { soru: "Elektron üst enerji düzeyinden temel hâle dönerken ne yayar?", secenekler: ["Foton (Işık)", "Proton", "Nötron"], dogru: 0 }
+    ]
   }
 };

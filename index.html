@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Kitabım Canlanıyor</title>
   <link rel="stylesheet" href="css/style.css">
-  <script src="js/dersler.js?v=19"></script>
+  <script src="js/dersler.js?v=20"></script>
 </head>
 <body>
   <header class="ust" style="padding-bottom:30px">
@@ -25,14 +25,24 @@
     const liste = document.getElementById("liste");
     const kayitlar = Object.entries(window.DERSLER);
 
-    const siniflar = ["Tümü", ...new Set(kayitlar.map(([, d]) => d.sinif))];
-    let seciliSinif = "Tümü";
+    const kademeBul = d => {
+      if (d.kademe) return d.kademe;
+      const s = d.sinif || "";
+      if (/okul öncesi/i.test(s)) return "Okul Öncesi";
+      if (/^[234]\.\s*sınıf/i.test(s)) return "İlkokul";
+      if (/^[5678]\.\s*sınıf/i.test(s)) return "Ortaokul";
+      if (/^(9|10|11|12)\.\s*sınıf/i.test(s)) return "Lise";
+      return "Tüm Kademeler";
+    };
+
+    const kademeler = ["Tümü", "Okul Öncesi", "İlkokul", "Ortaokul", "Lise"];
+    let seciliKademe = "Tümü";
     let arama = "";
 
     const filtreBar = el("div", { class: "kart", style: "display:grid;gap:10px;margin-bottom:14px" });
     const aramaKutusu = el("input", {
       type: "search",
-      placeholder: "Konu veya kitap sayfası ara (ör. Sayfa 48, küp, ampul)...",
+      placeholder: "Konu, sınıf veya kitap sayfası ara (ör. LGS, TYT, Su Döngüsü, DNA, Atom)...",
       style: "width:100%;padding:12px 14px;border-radius:12px;border:1px solid #d5e0ec;font-size:16px;box-sizing:border-box",
       oninput: e => { arama = e.target.value.trim().toLocaleLowerCase("tr"); ciz(); }
     });
@@ -42,12 +52,12 @@
 
     function chipCiz() {
       chipler.innerHTML = "";
-      for (const s of siniflar) {
-        const aktif = s === seciliSinif;
+      for (const s of kademeler) {
+        const aktif = s === seciliKademe;
         chipler.append(el("button", {
           class: aktif ? "dugme" : "dugme ikincil",
           style: "padding:8px 12px;font-size:14px",
-          onclick: () => { seciliSinif = s; chipCiz(); ciz(); }
+          onclick: () => { seciliKademe = s; chipCiz(); ciz(); }
         }, s));
       }
     }
@@ -55,9 +65,10 @@
     function ciz() {
       liste.innerHTML = "";
       const eslesen = kayitlar.filter(([, d]) => {
-        if (seciliSinif !== "Tümü" && d.sinif !== seciliSinif) return false;
+        const k = kademeBul(d);
+        if (seciliKademe !== "Tümü" && k !== "Tüm Kademeler" && k !== seciliKademe) return false;
         if (!arama) return true;
-        const metin = `${d.baslik} ${d.unite} ${d.sinif} ${d.kitapSayfasi}`.toLocaleLowerCase("tr");
+        const metin = `${d.baslik} ${d.unite} ${d.sinif} ${d.kitapSayfasi} ${k}`.toLocaleLowerCase("tr");
         return metin.includes(arama);
       });
 
