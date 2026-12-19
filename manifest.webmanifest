@@ -1,0 +1,19 @@
+{
+  "name": "Kitabım Canlanıyor AR",
+  "short_name": "Kitabım AR",
+  "description": "Kurulumsuz karekodlu 3B ve El/Vücut/Kâğıt Takipli Eğitim AR Platformu",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b1526",
+  "theme_color": "#2f7de1",
+  "lang": "tr",
+  "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

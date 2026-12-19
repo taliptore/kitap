@@ -18,6 +18,7 @@ import {
   kiskacOrtasi
 } from "./el-takibi.js";
 import { JiroskopAR } from "./jiroskop-ar.js";
+import { kameraIzniOnayla } from "./gizlilik.js";
 
 export async function baslat(kap, dersId, ders) {
   const model = MODELLER[ders.model]();
@@ -134,6 +135,10 @@ export async function baslat(kap, dersId, ders) {
 
   async function kameraAc(toggle = true) {
     if (toggle && kameraAkis) { kameraKapat(); return; }
+    if (toggle) {
+      const onay = await kameraIzniOnayla();
+      if (!onay) return;
+    }
     if (!navigator.mediaDevices?.getUserMedia) {
       alert("Bu tarayıcıda canlı kamera erişimi desteklenmiyor.");
       return;

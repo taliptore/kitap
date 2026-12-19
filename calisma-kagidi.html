@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AR Çalışma Kâğıdı (A4 Yazdır)</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#2f7de1">
+  <link rel="stylesheet" href="css/style.css?v=21">
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+  <style>
+    .kagit { max-width: 780px; margin: 18px auto; background: #fff; border-radius: 18px; padding: 26px; box-shadow: 0 12px 36px rgba(10,20,40,.12); }
+    .hedef-kutu { border: 4px dashed #2563eb; border-radius: 16px; padding: 14px; text-align: center; background: #f8fafc; margin: 16px 0; }
+    .hedef-kutu img { width: 100%; max-width: 460px; border-radius: 10px; box-shadow: 0 6px 20px rgba(0,0,0,.15); display: block; margin: 0 auto; }
+    .alt-satir { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; margin-top: 16px; padding-top: 16px; border-top: 2px solid #e2e8f0; }
+    #qr-alan canvas { width: 140px; height: 140px; display: block; }
+    @media print {
+      body { background: #fff; }
+      .kagit { box-shadow: none; margin: 0; padding: 8px; }
+      .yazdirma-yok { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="kagit">
+    <div class="yazdirma-yok" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px">
+      <a href="index.html" style="font-weight:700;text-decoration:none;color:#2563eb">← Tüm Dersler</a>
+      <div class="dugmeler">
+        <button class="dugme kucuk" onclick="print()">🖨️ A4 Yazdır</button>
+        <a class="dugme kucuk" style="background:#16a34a;text-decoration:none" href="kagit-ar.html">📄 Kâğıttan AR Kamerayı Aç</a>
+      </div>
+    </div>
+
+    <div style="text-align:center">
+      <div style="font-size:13px;font-weight:800;color:#2563eb;letter-spacing:.08em;text-transform:uppercase">Kitabım Canlanıyor · Gerçek Resim Takipli AR (MindAR)</div>
+      <h1 style="margin:6px 0 8px;font-size:28px">📄 Kâğıttan Canlanan 3B Çalışma Kâğıdı</h1>
+      <p class="soluk" style="margin:0 auto;max-width:560px">
+        Bu sayfayı <strong>A4 yazdırın</strong> veya <strong>bilgisayar ekranında açık bırakın</strong>. Telefonunuzla aşağıdaki karekodu okutup kamerayı ortadaki resme tutunca 3B karakterler kâğıdın tam üstünden kalkıp canlanır!
+      </p>
+    </div>
+
+    <div class="hedef-kutu">
+      <img src="hedefler/kitap-hedef.png" alt="AR Hedef Görseli">
+      <div style="margin-top:10px;font-weight:800;color:#1e293b">▲ Telefon kamerasını bu resmin tamamına doğrultun ▲</div>
+    </div>
+
+    <div class="alt-satir">
+      <div style="flex:1;min-width:220px">
+        <h3 style="margin:0 0 8px">3 Adımda Deneyin</h3>
+        <ol style="margin:0;padding-left:20px;color:#334155;font-size:15px;line-height:1.65">
+          <li>Sağdaki karekodu telefonunuzun kamerasıyla okutun.</li>
+          <li><strong>"Kâğıttan AR"</strong> sayfasında kamera iznini onaylayın.</li>
+          <li>Kamerayı üstteki resme tutun; sayfayı çevirdikçe 3B karakterler kâğıtla birlikte dönecek!</li>
+        </ol>
+      </div>
+      <div style="text-align:center">
+        <div id="qr-alan"></div>
+        <small class="soluk" style="font-weight:700">Kâğıttan AR Kamerayı Aç</small>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const hedefUrl = location.href.replace(/calisma-kagidi\.html.*$/, "kagit-ar.html");
+    const qr = qrcode(0, "M");
+    qr.addData(hedefUrl);
+    qr.make();
+    const n = qr.getModuleCount(), k = 6, pad = 16;
+    const c = document.createElement("canvas");
+    c.width = n * k + pad * 2;
+    c.height = n * k + pad * 2;
+    const g = c.getContext("2d");
+    g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height);
+    g.fillStyle = "#0f172a";
+    for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (qr.isDark(y, x)) g.fillRect(pad + x * k, pad + y * k, k, k);
+    document.getElementById("qr-alan").appendChild(c);
+  </script>
+</body>
+</html>

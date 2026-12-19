@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Kâğıttan Canlanan AR (MindAR)</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#0b1526">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/",
+      "mindar-image-three": "https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-three.prod.js"
+    }
+  }
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #070d18; font-family: system-ui, -apple-system, sans-serif; color: #f8fafc; }
+    #ar-alan { position: fixed; inset: 0; width: 100vw; height: 100dvh; }
+    .hud-ust { position: fixed; top: max(12px, env(safe-area-inset-top)); left: 10px; right: 10px; z-index: 20; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .rozet { background: rgba(7,15,28,.82); border: 1px solid rgba(56,189,248,.48); color: #e0f2fe; padding: 8px 14px; border-radius: 99px; font-weight: 800; font-size: 13px; backdrop-filter: blur(8px); }
+    .rozet.kilitli { border-color: #22c55e; background: rgba(6,78,59,.86); color: #dcfce7; }
+    .btn { background: rgba(7,15,28,.82); color: #fff; border: 1px solid rgba(255,255,255,.28); border-radius: 99px; padding: 8px 12px; font-weight: 700; font-size: 13px; cursor: pointer; text-decoration: none; backdrop-filter: blur(8px); }
+    .btn.ana { background: linear-gradient(135deg,#0ea5e9,#2563eb); border-color: transparent; }
+    .hud-alt { position: fixed; bottom: max(14px, env(safe-area-inset-bottom)); left: 10px; right: 10px; z-index: 20; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+    .karakter-btn { background: rgba(15,23,42,.82); color: #e2e8f0; border: 1px solid rgba(255,255,255,.22); border-radius: 99px; padding: 8px 12px; font-size: 13px; font-weight: 700; cursor: pointer; backdrop-filter: blur(8px); }
+    .karakter-btn.aktif { background: #0ea5e9; border-color: #bae6fd; color: #fff; }
+    .baslat-perde { position: fixed; inset: 0; z-index: 30; display: flex; align-items: center; justify-content: center; padding: 18px; background: radial-gradient(circle at 50% 25%,#1e3a8a,#070d18 75%); }
+    .baslat-kart { max-width: 420px; width: 100%; background: rgba(15,23,42,.88); border: 1px solid rgba(255,255,255,.16); border-radius: 22px; padding: 26px; text-align: center; box-shadow: 0 20px 50px rgba(0,0,0,.45); }
+    .baslat-kart img { width: 180px; border-radius: 10px; margin: 10px auto 14px; display: block; border: 2px solid rgba(56,189,248,.6); }
+    .gizli { display: none !important; }
+  </style>
+</head>
+<body>
+  <div id="ar-alan"></div>
+
+  <div id="baslat-perde" class="baslat-perde">
+    <div class="baslat-kart">
+      <div style="font-size:38px">📄✨</div>
+      <h1 style="margin:6px 0;font-size:22px">Kâğıttan Canlanan 3B AR</h1>
+      <p style="font-size:14px;color:#cbd5e1;margin:0">
+        Gerçek <strong>Image Tracking (MindAR)</strong> ile 3B karakterler basılı çalışma kâğıdına kilitlenir! Sayfayı çevirdikçe karakter de birlikte döner.
+      </p>
+      <img src="hedefler/kitap-hedef.png" alt="Hedef Görsel">
+      <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+        <button id="baslat-btn" class="btn ana" style="font-size:15px;padding:12px 20px">📷 Kamerayı Başlat</button>
+        <a href="calisma-kagidi.html" class="btn" style="padding:12px 16px">🖨️ Çalışma Kâğıdı</a>
+        <a href="index.html" class="btn" style="padding:12px 16px">← Ana Sayfa</a>
+      </div>
+    </div>
+  </div>
+
+  <div id="hud-ust" class="hud-ust gizli">
+    <span id="durum" class="rozet">🔍 Çalışma kâğıdını kameraya göster</span>
+    <div style="display:flex;gap:6px;flex-wrap:wrap">
+      <button id="anim-btn" class="btn">🎬 Animasyon</button>
+      <a href="calisma-kagidi.html" class="btn">🖨️ Kâğıt</a>
+      <a href="index.html" class="btn">← Çık</a>
+    </div>
+  </div>
+
+  <div id="hud-alt" class="hud-alt gizli"></div>
+
+  <script type="module">
+    import * as THREE from "three";
+    import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+    import { MindARThree } from "mindar-image-three";
+    import { kameraIzniOnayla } from "./js/gizlilik.js";
+
+    const KARAKTERLER = [
+      { id: "robot", ad: "🤖 Robo-Dost", url: "modeller/RobotExpressive.glb", boy: 0.92, yonY: 0 },
+      { id: "tilki", ad: "🦊 Tilki", url: "modeller/Fox.glb", boy: 0.72, yonY: 0.45 },
+      { id: "papagan", ad: "🦜 Papağan", url: "modeller/Parrot.glb", boy: 0.65, yonY: 0.35, uc: 0.35 },
+      { id: "at", ad: "🐎 At", url: "modeller/Horse.glb", boy: 0.85, yonY: 0.6 },
+      { id: "flamingo", ad: "🦩 Flamingo", url: "modeller/Flamingo.glb", boy: 0.7, yonY: 0.35, uc: 0.35 },
+      { id: "kahraman", ad: "🏃 Kahraman", url: "modeller/Soldier.glb", boy: 0.95, yonY: Math.PI }
+    ];
+
+    const baslatPerde = document.getElementById("baslat-perde");
+    const baslatBtn = document.getElementById("baslat-btn");
+    const hudUst = document.getElementById("hud-ust");
+    const hudAlt = document.getElementById("hud-alt");
+    const durumEl = document.getElementById("durum");
+    const animBtn = document.getElementById("anim-btn");
+
+    let mindarThree = null;
+    let anchorGroup = null;
+    let modelGrubu = new THREE.Group();
+    let mixer = null;
+    let clipler = [];
+    let aktifClipIdx = 0;
+    const loader = new GLTFLoader();
+    const glbCache = new Map();
+
+    async function karakterYukle(cfg) {
+      if (mixer) { mixer.stopAllAction(); mixer = null; }
+      while (modelGrubu.children.length) modelGrubu.remove(modelGrubu.children[0]);
+      clipler = []; aktifClipIdx = 0;
+
+      if (!glbCache.has(cfg.url)) {
+        durumEl.textContent = `⏳ ${cfg.ad} yükleniyor…`;
+        glbCache.set(cfg.url, await loader.loadAsync(cfg.url));
+      }
+      const gltf = glbCache.get(cfg.url);
+      const m = gltf.scene.clone(true);
+      m.rotation.y = cfg.yonY || 0;
+      m.updateMatrixWorld(true);
+      const box = new THREE.Box3().setFromObject(m);
+      const sz = new THREE.Vector3(); box.getSize(sz);
+      m.scale.multiplyScalar(sz.y > 0.001 ? cfg.boy / sz.y : 1);
+      m.updateMatrixWorld(true);
+      const sb = new THREE.Box3().setFromObject(m);
+      const c = new THREE.Vector3(); sb.getCenter(c);
+      m.position.set(m.position.x - c.x, m.position.y - sb.min.y + (cfg.uc || 0), m.position.z - c.z);
+      modelGrubu.add(m);
+
+      if (gltf.animations?.length) {
+        mixer = new THREE.AnimationMixer(m);
+        clipler = gltf.animations;
+        mixer.clipAction(clipler[0]).play();
+        animBtn.textContent = `🎬 ${clipler[0].name}`;
+      } else {
+        animBtn.textContent = "🎬 Sabit";
+      }
+
+      document.querySelectorAll(".karakter-btn").forEach(b => b.classList.toggle("aktif", b.dataset.id === cfg.id));
+    }
+
+    animBtn.onclick = () => {
+      if (!mixer || !clipler.length) return;
+      mixer.stopAllAction();
+      aktifClipIdx = (aktifClipIdx + 1) % clipler.length;
+      mixer.clipAction(clipler[aktifClipIdx]).reset().play();
+      animBtn.textContent = `🎬 ${clipler[aktifClipIdx].name}`;
+    };
+
+    for (const k of KARAKTERLER) {
+      const b = document.createElement("button");
+      b.className = "karakter-btn";
+      b.dataset.id = k.id;
+      b.textContent = k.ad;
+      b.onclick = () => karakterYukle(k);
+      hudAlt.append(b);
+    }
+
+    baslatBtn.onclick = async () => {
+      const onay = await kameraIzniOnayla();
+      if (!onay) return;
+      baslatBtn.disabled = true;
+      baslatBtn.textContent = "⏳ AR Başlatılıyor…";
+
+      try {
+        mindarThree = new MindARThree({
+          container: document.getElementById("ar-alan"),
+          imageTargetSrc: "./hedefler/kitap-hedef.mind",
+          uiScanning: "no",
+          uiLoading: "no"
+        });
+        const { renderer, scene, camera } = mindarThree;
+        scene.add(new THREE.HemisphereLight(0xffffff, 0x334466, 1.8));
+        const dl = new THREE.DirectionalLight(0xffffff, 2.0);
+        dl.position.set(1, 2, 3);
+        scene.add(dl);
+
+        const anchor = mindarThree.addAnchor(0);
+        anchorGroup = anchor.group;
+        // MindAR hedef yüzeyi XY düzlemindedir; +Z kâğıttan yukarı çıkar.
+        // Karakterin kâğıt üstünde dik durması için X ekseninde 90° döndürülür.
+        const dikSarma = new THREE.Group();
+        dikSarma.rotation.x = Math.PI / 2;
+        dikSarma.position.set(0, -0.15, 0.02);
+        dikSarma.add(modelGrubu);
+
+        const zeminHalka = new THREE.Mesh(
+          new THREE.RingGeometry(0.32, 0.42, 36),
+          new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.72, side: THREE.DoubleSide })
+        );
+        zeminHalka.position.set(0, -0.15, 0.01);
+        anchorGroup.add(zeminHalka, dikSarma);
+
+        anchor.onTargetFound = () => {
+          durumEl.textContent = "✅ Kâğıt Kilitlendi! Sayfayı çevirebilirsin";
+          durumEl.classList.add("kilitli");
+        };
+        anchor.onTargetLost = () => {
+          durumEl.textContent = "🔍 Çalışma kâğıdını kameraya göster";
+          durumEl.classList.remove("kilitli");
+        };
+
+        await karakterYukle(KARAKTERLER[0]);
+        await mindarThree.start();
+
+        baslatPerde.classList.add("gizli");
+        hudUst.classList.remove("gizli");
+        hudAlt.classList.remove("gizli");
+
+        const clock = new THREE.Clock();
+        renderer.setAnimationLoop(() => {
+          const dt = Math.min(clock.getDelta(), 0.05);
+          if (mixer) mixer.update(dt);
+          renderer.render(scene, camera);
+        });
+      } catch (e) {
+        alert("Kâğıttan AR başlatılamadı (HTTPS ve kamera izni gerekli): " + e.message);
+        baslatBtn.disabled = false;
+        baslatBtn.textContent = "📷 Kamerayı Başlat";
+      }
+    };
+  </script>
+</body>
+</html>
