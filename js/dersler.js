@@ -377,5 +377,41 @@ window.DERSLER = {
       { soru: "Hangi hayvan kanatlarını çırparak gökyüzünde uçar?", secenekler: ["At", "Tilki", "Papağan"], dogru: 2 },
       { soru: "Doğadaki tüm canlıların yaşamlarını sürdürdüğü doğal ortama ne denir?", secenekler: ["Yaşam alanı (Habitat)", "Kısa devre", "Mıknatıs"], dogru: 0 }
     ]
+  },
+
+  penalti: {
+    sinif: "4. Sınıf Fen Bilimleri",
+    unite: "Kuvvet, Hız ve Yön",
+    baslik: "AR Ayakla Penaltı: Kaleci Robo-Dost",
+    simge: "⚽",
+    renk: "#10b981",
+    kitapSayfasi: "Oyun 3",
+    oyunOncelikli: true,
+    oyunDugme: "⚽ Ayakla Penaltı Oyununu Başlat",
+    video: {
+      youtube: "",
+      mp4: "",
+      ozet: "Kamerayı aç, geri çekil ve ayağını ekrandaki 3B topa savur! Kaleci Robo-Dost şutunu yakalamaya çalışacak. Kamera olmadan parmağınla kaydırarak da şut çekebilirsin!"
+    },
+    model: "penalti",
+    karakterGlb: "modeller/RobotExpressive.glb",
+    karakterBoy: 2.2,
+    karakterYonY: 0,
+    oyunMesaji: "Penaltı sahasındaki 4 noktayı sırayla bul! Kaleciden başla.",
+    parcalar: {
+      kaleci: { ad: "Kaleci Robo-Dost", ipucu: "Ortadaki mavi nokta: şutunu kurtarmaya çalışan karakter.", aciklama: "Kaleci, topun geldiği yönü tahmin ederek sağa veya sola atlayıp kuvvet uygulayarak topu durdurmaya çalışır." },
+      kale: { ad: "Kale Direkleri ve File", ipucu: "Üstteki beyaz nokta: topun geçmeye çalıştığı hedef.", aciklama: "Top direklere çarparsa yön değiştirir (yansıma). File ise hızlı gelen topun kinetik enerjisini emerek yavaşlatır." },
+      top: { ad: "Penaltı Topu", ipucu: "Alttaki sarı nokta: ayağınla kuvvet uyguladığın küre.", aciklama: "Ayağınla uyguladığın itme kuvveti duran topu hızlandırır. Ne kadar hızlı vurursan top o kadar uzağa gider." },
+      vurus: { ad: "Vuruş Açısı ve Yönü", ipucu: "Sağdaki yeşil nokta: topun hangi köşeye gideceğini belirler.", aciklama: "Kuvvetin yönü topun gideceği köşeyi belirler. Sağ köşeye ya da sol köşeye nişan alarak kaleciyi şaşırtabilirsin!" }
+    },
+    deney: "penalti",
+    test: [
+      { soru: "Duran bir futbol topuna ayağımızla vurduğumuzda ne uygulamış oluruz?", secenekler: ["İtme kuvveti", "Çekme kuvveti", "Isı enerjisi"], dogru: 0 },
+      { soru: "Topa daha güçlü vurursak topun hızı nasıl değişir?", secenekler: ["Azalır", "Artar", "Hiç değişmez"], dogru: 1 },
+      { soru: "Kale direğine çarpan topun geri sekmesi hangi etkiye örnektir?", secenekler: ["Yön değiştirme", "Hâl değişimi", "Kısa devre"], dogru: 0 },
+      { soru: "Kaleci topu yakaladığında hangi kuvvet etkisi gerçekleşir?", secenekler: ["Hızlandırma", "Durdurma", "Döndürme"], dogru: 1 },
+      { soru: "Kale filesi hızlı gelen topu nasıl durdurur?", secenekler: ["Sürtünme ve esneme ile yavaşlatır", "Topu daha da hızlandırır", "Topu eritir"], dogru: 0 },
+      { soru: "Kuvvetin büyüklüğü ve yönü değiştirilirse top ne yapar?", secenekler: ["Her zaman aynı yere gider", "Farklı hız ve yönde hareket eder", "Havada donar"], dogru: 1 }
+    ]
   }
 };
