@@ -3,6 +3,7 @@
 window.DERSLER = {
   dunya: {
     sinif: "4. Sınıf Fen Bilimleri",
+    kademe: "İlkokul",
     unite: "Yer Kabuğu ve Dünyamızın Hareketleri",
     baslik: "Dünyamızın Katmanları",
     simge: "🌍",
@@ -38,6 +39,7 @@ window.DERSLER = {
 
   elektrik: {
     sinif: "4. Sınıf Fen Bilimleri",
+    kademe: "İlkokul",
     unite: "Basit Elektrik Devreleri",
     baslik: "Ampul Nasıl Yanar?",
     simge: "💡",
@@ -73,6 +75,7 @@ window.DERSLER = {
 
   cisimler: {
     sinif: "3. Sınıf Matematik",
+    kademe: "İlkokul",
     unite: "Geometrik Cisimler ve Şekiller",
     baslik: "Küpü Açalım, Katlayalım",
     simge: "🎲",
@@ -106,6 +109,7 @@ window.DERSLER = {
 
   trafik: {
     sinif: "4. Sınıf Trafik Güvenliği",
+    kademe: "İlkokul",
     unite: "Trafikte Güvenli Yaya",
     baslik: "Işıklarda Güvenle Geçelim",
     simge: "🚦",
@@ -138,6 +142,7 @@ window.DERSLER = {
 
   miknatis: {
     sinif: "4. Sınıf Fen Bilimleri",
+    kademe: "İlkokul",
     unite: "Kuvvetin Etkileri",
     baslik: "Mıknatıs Neyi Çeker, Neden İter?",
     simge: "🧲",
@@ -173,6 +178,7 @@ window.DERSLER = {
 
   gunes: {
     sinif: "5. Sınıf Fen Bilimleri",
+    kademe: "Ortaokul",
     unite: "Gökyüzündeki Komşularımız ve Biz",
     baslik: "Güneş, Dünya ve Ay: Tutulmalar",
     simge: "🌑",
@@ -208,6 +214,7 @@ window.DERSLER = {
 
   robotik: {
     sinif: "5. Sınıf Bilişim Teknolojileri",
+    kademe: "Ortaokul",
     unite: "Problem Çözme ve Algoritma",
     baslik: "Robotlar ve Kodlama: Robo-Dost",
     simge: "🤖",
@@ -242,6 +249,7 @@ window.DERSLER = {
 
   canlilar: {
     sinif: "5. Sınıf Fen Bilimleri",
+    kademe: "Ortaokul",
     unite: "Canlılar Dünyası ve Ekosistem",
     baslik: "Orman Ekosistemi: Tilki ve Besin Zinciri",
     simge: "🦊",
@@ -276,6 +284,7 @@ window.DERSLER = {
 
   hareket: {
     sinif: "5. Sınıf Fen Bilimleri",
+    kademe: "Ortaokul",
     unite: "Kuvvetin Ölçülmesi ve Sürtünme",
     baslik: "Destek, Hareket ve Kuvvet Labı",
     simge: "🏃",
@@ -310,6 +319,7 @@ window.DERSLER = {
 
   okuloncesi: {
     sinif: "Okul Öncesi (4–6 Yaş)",
+    kademe: "Okul Öncesi",
     unite: "Renkler, Hayvanlar ve Sayılar",
     baslik: "AR Balon Avı: Renkler & Sayılar",
     simge: "🎈",
@@ -345,6 +355,7 @@ window.DERSLER = {
 
   safari: {
     sinif: "3. Sınıf Fen Bilimleri",
+    kademe: "İlkokul",
     unite: "Canlılar Dünyasına Yolculuk",
     baslik: "AR Doğa Safari: Hayvanlar & Yaşam Alanları",
     simge: "🦜",
@@ -381,6 +392,7 @@ window.DERSLER = {
 
   penalti: {
     sinif: "4. Sınıf Fen Bilimleri",
+    kademe: "İlkokul",
     unite: "Kuvvet, Hız ve Yön",
     baslik: "AR Ayakla Penaltı: Kaleci Robo-Dost",
     simge: "⚽",
@@ -417,6 +429,7 @@ window.DERSLER = {
 
   basketbol: {
     sinif: "4. Sınıf Fen Bilimleri",
+    kademe: "İlkokul",
     unite: "Yer Çekimi, Kuvvet ve Yörünge",
     baslik: "AR Basketbol: Potaya Şut",
     simge: "🏀",
@@ -453,6 +466,7 @@ window.DERSLER = {
 
   ingilizce: {
     sinif: "3. Sınıf İngilizce",
+    kademe: "İlkokul",
     unite: "Animals & Action Verbs (AR TPR)",
     baslik: "Canlı AR İngilizce: Dinle, Dokun & Yap!",
     simge: "🇬🇧",
@@ -489,6 +503,7 @@ window.DERSLER = {
 
   matematik: {
     sinif: "2. Sınıf Matematik",
+    kademe: "İlkokul",
     unite: "Sayılar, Toplama ve Eşit Paylaştırma",
     baslik: "AR Kovalara Taş Toplama Labı",
     simge: "🔢",
@@ -525,6 +540,7 @@ window.DERSLER = {
 
   fen_bitki: {
     sinif: "4. Sınıf Fen Bilimleri",
+    kademe: "İlkokul",
     unite: "Bitki Büyümesi ve Fotosentez",
     baslik: "AR Canlı Bitki & Fotosentez Labı",
     simge: "🔬",
@@ -558,6 +574,7 @@ window.DERSLER = {
 
   beden_spor: {
     sinif: "Beden Eğitimi (Tüm Sınıflar)",
+    kademe: "Tüm Kademeler",
     unite: "Aktif Yaşam ve Hareket Eğitimi",
     baslik: "AR Spor Koçu: Robo-Dost ile Spor!",
     simge: "🤸",

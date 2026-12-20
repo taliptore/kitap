@@ -1,0 +1,18 @@
+# Python derleme önbelleği ve yerel ortamlar
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Gizli anahtarlar ve yerel kimlik dosyaları (asla depoya eklenmemeli)
+.env
+.env.*
+*token*.json
+*secret*.json
+*credential*.json
+client_secret*.json
+
+# Node / Editör / İşletim sistemi geçici dosyaları
+node_modules/
+.DS_Store
+Thumbs.db

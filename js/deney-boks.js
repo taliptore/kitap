@@ -12,6 +12,7 @@ import {
 } from "./el-takibi.js";
 import { JiroskopAR } from "./jiroskop-ar.js";
 import { kameraIzniOnayla } from "./gizlilik.js";
+import { elKalibrasyonKontrol, kalibrasyonRozetiOlustur } from "./saglik-kalibrasyon.js";
 
 const RAUNDLAR = [
   { no: 1, ad: "Isınma", hedef: 6, komboSira: false, komut: "Birinci raund! Isınma başlıyor. İstediğin elinle altı yumruk at!" },
@@ -116,6 +117,7 @@ export async function baslat(kap, dersId) {
     "🥊 İki elini kameraya göster ve torbaya yumruk at! (Yedek: dokun veya A / D)");
 
   sarmalayici.append(elCanvas, hud, vurusCubugu, ipucu);
+  const kalibRozet = kalibrasyonRozetiOlustur(sarmalayici);
 
   const kameraBtn = el("button", {
     class: "dugme",
@@ -484,6 +486,7 @@ export async function baslat(kap, dersId) {
     jiro.kapat();
     elModu = false;
     elCanvas.classList.add("gizli");
+    kalibRozet.gizle();
     sarmalayici.classList.remove("tam-ekran");
     document.body.style.overflow = "";
     kameraBtn.textContent = "🥊 Çift El AR Kamerayı Aç";
@@ -552,6 +555,7 @@ export async function baslat(kap, dersId) {
     if (!res.landmarks?.length) {
       elCtx.clearRect(0, 0, w, h);
       yumrukTakipci.guncelle([], hedefEkran(), ms * 0.001);
+      kalibRozet.goster(elKalibrasyonKontrol([], 2));
       return;
     }
 
@@ -572,6 +576,7 @@ export async function baslat(kap, dersId) {
     }
 
     eldivenCiz(elCtx, eller, w, h);
+    kalibRozet.goster(elKalibrasyonKontrol(eller, 2));
     const sonuc = yumrukTakipci.guncelle(eller, hedefEkran(), ms * 0.001);
     for (const v of sonuc.vuruslar) {
       yumrukUygula(v.taraf, v.guc, v.vx);

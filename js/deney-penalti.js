@@ -4,6 +4,7 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { el, oku, ilerlemeYaz, tebrik } from "./ortak.js";
 import { kameraIzniOnayla } from "./gizlilik.js";
+import { pozKalibrasyonKontrol, kalibrasyonRozetiOlustur } from "./saglik-kalibrasyon.js";
 import { coverKoordinat } from "./el-takibi.js";
 import { JiroskopAR } from "./jiroskop-ar.js";
 import {
@@ -104,6 +105,7 @@ export async function baslat(kap, dersId) {
   }, "🔁 Yeni Penaltı Maçı");
 
   sarmalayici.append(ayakCanvas, hud, yeniMacBtn, ipucu);
+  const kalibRozet = kalibrasyonRozetiOlustur(sarmalayici);
 
   const kameraBtn = el("button", {
     class: "dugme",
@@ -403,6 +405,7 @@ export async function baslat(kap, dersId) {
     pozModu = false;
     ayakTakip.sifirla();
     ayakCanvas.classList.add("gizli");
+    kalibRozet.gizle();
     sarmalayici.classList.remove("tam-ekran");
     document.body.style.overflow = "";
     ayakCtx.clearRect(0, 0, ayakCanvas.width, ayakCanvas.height);
@@ -478,6 +481,7 @@ export async function baslat(kap, dersId) {
 
     if (!sonuc.landmarks || !sonuc.landmarks.length) {
       bacakIskeletCiz(ayakCtx, null, null, topEk, w, h, durum === "hazir", simdiMs);
+      kalibRozet.goster(pozKalibrasyonKontrol(null, "ayak"));
       return;
     }
 
@@ -486,6 +490,7 @@ export async function baslat(kap, dersId) {
       ...coverKoordinat(p, kameraVideo.videoWidth, kameraVideo.videoHeight, w, h, aynali),
       visibility: p.visibility ?? 1
     }));
+    kalibRozet.goster(pozKalibrasyonKontrol(lm, "ayak"));
     const iz = ayakTakip.guncelle(lm, durum === "hazir" ? topEk : null, simdiMs * 0.001);
     bacakIskeletCiz(ayakCtx, lm, iz, topEk, w, h, durum === "hazir", simdiMs);
 

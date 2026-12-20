@@ -1,4 +1,7 @@
 import { el, ilerlemeOku } from "./ortak.js";
+import { molaSayaciBaslat } from "./saglik-kalibrasyon.js";
+
+molaSayaciBaslat(15);
 
 const p = new URLSearchParams(location.search);
 const dersId = p.get("k");
@@ -104,7 +107,20 @@ function videoGoster(kap) {
   } else if (v.mp4) {
     kutu.append(el("video", { src: v.mp4, controls: "", playsinline: "", preload: "metadata" }));
   } else {
-    kutu.append(el("div", { class: "video-yok" }, el("div", {}, el("div", { class: "s" }, "🎬"), el("div", {}, "Bu dersin videosu yakında burada olacak."))));
+    kutu.style.aspectRatio = "auto";
+    kutu.append(el("div", { class: "video-yok" }, el("div", {}, el("div", { class: "s" }, "🎬"), el("div", {}, "3B sesli konu anlatımı hazırlanıyor…"))));
+    import("./canli-anlatim.js" + new URL(import.meta.url).search)
+      .then((m) => {
+        if (!kutu.isConnected) return;
+        return m.canliAnlatimKur(kutu, dersId, ders);
+      })
+      .then((temizle) => {
+        if (temizle) {
+          if (kutu.isConnected) durdur = temizle;
+          else temizle();
+        }
+      })
+      .catch(() => {});
   }
   kap.append(
     el("div", { class: "kart" }, el("h2", {}, "Konuyu izle"), kutu, el("p", {}, v.ozet || "")),

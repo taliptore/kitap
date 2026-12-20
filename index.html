@@ -7,8 +7,8 @@
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="theme-color" content="#2f7de1">
   <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/style.css?v=25">
-  <script src="js/dersler.js?v=25"></script>
+  <link rel="stylesheet" href="css/style.css?v=26">
+  <script src="js/dersler.js?v=26"></script>
 </head>
 <body>
   <header class="ust" style="padding-bottom:30px">
@@ -28,8 +28,16 @@
     </p>
   </main>
   <script type="module">
-    import { el, ilerlemeOku } from "./js/ortak.js";
-    import { gizlilikPenceresiAc } from "./js/gizlilik.js";
+    import { el, ilerlemeOku } from "./js/ortak.js?v=26";
+    import { gizlilikPenceresiAc } from "./js/gizlilik.js?v=26";
+    import {
+      AVATARLAR,
+      ilerlemeOzeti,
+      seviyeBul,
+      rozetleriHesapla,
+      profilOku,
+      profilKaydet
+    } from "./js/oyunlastirma.js?v=26";
 
     document.getElementById("kvkk-btn").onclick = () => gizlilikPenceresiAc();
 
@@ -53,6 +61,69 @@
     const ilerleme = ilerlemeOku();
     const liste = document.getElementById("liste");
     const kayitlar = Object.entries(window.DERSLER);
+
+    // --- Kahraman Kartım (Oyunlaştırma Paneli) ---
+    const kahramanKart = el("div", {
+      class: "kart",
+      style: "margin-bottom:14px;background:linear-gradient(135deg,#ffffff,#f0f7ff);border:1px solid #dbeafe"
+    });
+    liste.before(kahramanKart);
+
+    function kahramanCiz() {
+      kahramanKart.innerHTML = "";
+      const profil = profilOku();
+      const ozet = ilerlemeOzeti(ilerleme, profil);
+      const sev = seviyeBul(ozet.xp);
+      const rozetler = rozetleriHesapla(ilerleme, profil);
+      const acikSayi = rozetler.filter(r => r.acik).length;
+      const sonDers = profil.sonDers && window.DERSLER[profil.sonDers] ? [profil.sonDers, window.DERSLER[profil.sonDers]] : null;
+
+      const avatarBtn = el("button", {
+        title: "Avatarını değiştirmek için dokun",
+        style: "width:56px;height:56px;border-radius:16px;border:2px solid #93c5fd;background:#eff6ff;font-size:30px;cursor:pointer;flex-shrink:0",
+        onclick: () => {
+          const idx = (AVATARLAR.indexOf(profil.avatar) + 1) % AVATARLAR.length;
+          profil.avatar = AVATARLAR[idx];
+          profilKaydet(profil);
+          kahramanCiz();
+        }
+      }, profil.avatar);
+
+      const ustSatir = el("div", { style: "display:flex;align-items:center;gap:12px;flex-wrap:wrap" },
+        avatarBtn,
+        el("div", { style: "flex:1;min-width:180px" },
+          el("div", { style: "display:flex;align-items:center;gap:8px;flex-wrap:wrap" },
+            el("span", { style: "font-weight:900;font-size:17px;color:#0f172a" }, `Seviye ${sev.seviye} · ${sev.unvan}`),
+            el("span", { style: "background:#fef3c7;color:#b45309;font-weight:800;font-size:13px;padding:3px 9px;border-radius:999px" }, `🔥 ${profil.seri || 0} Gün Seri`),
+            el("span", { style: "background:#dcfce7;color:#15803d;font-weight:800;font-size:13px;padding:3px 9px;border-radius:999px" }, `⚡ ${ozet.xp} XP`)
+          ),
+          el("div", { class: "ilerleme", style: "margin:8px 0 4px;height:9px" },
+            el("i", { style: `width:${sev.oran}%` })
+          ),
+          el("div", { class: "soluk", style: "font-size:12px" },
+            (sev.sonrakiMinXp
+              ? `Sonraki seviyeye ${sev.sonrakiMinXp - ozet.xp} XP · `
+              : `En yüksek seviye! · `) +
+            `${ozet.dersSayisi}/${kayitlar.length} ders · ⭐ ${ozet.toplamYildiz} · 🏅 ${acikSayi}/${rozetler.length} rozet`
+          )
+        ),
+        sonDers ? el("a", {
+          class: "dugme kucuk",
+          href: `ders.html?k=${sonDers[0]}`,
+          style: "text-decoration:none;white-space:nowrap"
+        }, `▶️ Devam: ${sonDers[1].simge} ${sonDers[1].baslik.slice(0, 18)}${sonDers[1].baslik.length > 18 ? "…" : ""}`) : null
+      );
+
+      const rozetCubugu = el("div", { style: "display:flex;gap:6px;flex-wrap:wrap;margin-top:10px" },
+        ...rozetler.map(r => el("span", {
+          title: `${r.ad}: ${r.aciklama}`,
+          style: `font-size:12px;font-weight:700;padding:4px 9px;border-radius:999px;border:1px solid ${r.acik ? "#facc15" : "#e2e8f0"};background:${r.acik ? "#fefce8" : "#f8fafc"};color:${r.acik ? "#854d0e" : "#94a3b8"};opacity:${r.acik ? "1" : "0.65"}`
+        }, `${r.simge} ${r.ad}`))
+      );
+
+      kahramanKart.append(ustSatir, rozetCubugu);
+    }
+    kahramanCiz();
 
     const kademeBul = d => {
       if (d.kademe) return d.kademe;

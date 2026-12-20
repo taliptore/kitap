@@ -1,6 +1,6 @@
 ﻿// Kitabım Canlanıyor AR — PWA Service Worker
 // HTML/JS/CSS: Network-First (her zaman güncel) · Medya (.glb/.mind/.png/.mp3): Cache-First (hızlı & çevrimdışı)
-const CACHE_NAME = "kitap-ar-v25";
+const CACHE_NAME = "kitap-ar-v26";
 const PRECACHE = [
   "./",
   "./index.html",

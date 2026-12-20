@@ -6,6 +6,7 @@ import { el, oku, ilerlemeYaz, tebrik } from "./ortak.js";
 import { kameraIzniOnayla } from "./gizlilik.js";
 import { coverKoordinat } from "./el-takibi.js";
 import { JiroskopAR } from "./jiroskop-ar.js";
+import { pozKalibrasyonKontrol, kalibrasyonRozetiOlustur } from "./saglik-kalibrasyon.js";
 import {
   SporHareketSayaci,
   pozTakipciOlustur,
@@ -61,6 +62,7 @@ export async function baslat(kap, dersId) {
   }, "👆 Tekrar Say (+1)");
 
   sarmalayici.append(pozCanvas, hud, manuelBtn, ipucu);
+  const kalibRozet = kalibrasyonRozetiOlustur(sarmalayici);
 
   const kameraBtn = el("button", { class: "dugme", style: "background:#e11d48", onclick: () => kameraAc(true) }, "🤸 Kamerayla Robo-Dost ile Spor Yap!");
   const resetBtn = el("button", { class: "dugme ikincil", onclick: () => antrenmanBaslat() }, "🔁 Baştan Başla");
@@ -203,6 +205,7 @@ export async function baslat(kap, dersId) {
     if (kameraVideo) { kameraVideo.remove(); kameraVideo = null; }
     jiro.kapat();
     pozModu = false; pozCanvas.classList.add("gizli");
+    kalibRozet.gizle();
     kocGrubu.position.x = 0;
     sarmalayici.classList.remove("tam-ekran"); document.body.style.overflow = "";
     kameraBtn.textContent = "🤸 Kamerayla Robo-Dost ile Spor Yap!"; setTimeout(boyutla, 60);
@@ -242,8 +245,13 @@ export async function baslat(kap, dersId) {
     sonPozMs = ms; if (kameraVideo.currentTime === sonVideoT) return; sonVideoT = kameraVideo.currentTime;
     const res = pozTakipci.detectForVideo(kameraVideo, ms);
     const w = sarmalayici.clientWidth, h = sarmalayici.clientHeight;
-    if (!res.landmarks?.length) { pozCtx.clearRect(0, 0, w, h); return; }
+    if (!res.landmarks?.length) {
+      pozCtx.clearRect(0, 0, w, h);
+      kalibRozet.goster(pozKalibrasyonKontrol(null, "vucut"));
+      return;
+    }
     const lm = res.landmarks[0].map(p => ({ ...coverKoordinat(p, kameraVideo.videoWidth, kameraVideo.videoHeight, w, h, kameraYonu === "user"), visibility: p.visibility ?? 1 }));
+    kalibRozet.goster(pozKalibrasyonKontrol(lm, "vucut"));
     vucutIskeletCiz(pozCtx, lm, w, h, gecis ? "#34d399" : "#38bdf8");
     if (!gecis && !bitti && sayac.guncelle(EGZERSIZLER[setIdx].id, lm, ms * 0.001)) {
       tekrarKaydet();

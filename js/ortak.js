@@ -1,7 +1,10 @@
 // Küçük yardımcılar: ilerleme kaydı, sesli okuma, öğe oluşturma.
+import { etkinlikKaydet } from "./oyunlastirma.js";
+
 const ANAHTAR = "kk_ilerleme";
 
 export function ilerlemeOku() {
+  if (typeof localStorage === "undefined") return {};
   try { return JSON.parse(localStorage.getItem(ANAHTAR)) || {}; } catch { return {}; }
 }
 export function ilerlemeYaz(dersId, alan, deger) {
@@ -9,8 +12,13 @@ export function ilerlemeYaz(dersId, alan, deger) {
   t[dersId] = t[dersId] || {};
   if (alan === "test") deger = Math.max(deger, t[dersId].test || 0);
   t[dersId][alan] = deger;
-  localStorage.setItem(ANAHTAR, JSON.stringify(t));
-  document.dispatchEvent(new CustomEvent("ilerleme"));
+  if (typeof localStorage !== "undefined") {
+    localStorage.setItem(ANAHTAR, JSON.stringify(t));
+  }
+  etkinlikKaydet(dersId, t);
+  if (typeof document !== "undefined") {
+    document.dispatchEvent(new CustomEvent("ilerleme"));
+  }
 }
 
 let turkceSes = null;
@@ -18,12 +26,12 @@ function sesBul() {
   const sesler = speechSynthesis.getVoices();
   turkceSes = sesler.find(s => s.lang && s.lang.toLowerCase().startsWith("tr")) || null;
 }
-if ("speechSynthesis" in window) {
+if (typeof window !== "undefined" && "speechSynthesis" in window) {
   sesBul();
   speechSynthesis.onvoiceschanged = sesBul;
 }
 export function oku(metin) {
-  if (!("speechSynthesis" in window)) return;
+  if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
   speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(metin);
   u.lang = "tr-TR";
@@ -33,7 +41,7 @@ export function oku(metin) {
 }
 
 export function okuDil(metin, dil = "en-US", hiz = 0.88) {
-  if (!("speechSynthesis" in window)) return;
+  if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
   speechSynthesis.cancel();
   const sesler = speechSynthesis.getVoices();
   const onEk = dil.toLowerCase().slice(0, 2);
